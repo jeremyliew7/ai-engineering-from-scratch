@@ -1,6 +1,6 @@
 # My Paper Learning Path
 
-论文学习的独立记录与接续入口。结构参照 [LEARNING.md](LEARNING.md)，论文学习状态以本文件为准。
+论文学习的独立记录与接续入口，由 [learn-paper](skills/learn-paper/SKILL.md) 组织读前检查、精读、代码学习与课程交接。结构参照 [LEARNING.md](LEARNING.md)，论文学习状态以本文件为准。
 
 ## Mission
 
