@@ -11,7 +11,8 @@
 ## Placement
 
 - Date: 2026-11-24
-- Active paper: DL-DKD（ICCV 2023）
+- Active paper: Paper01 · DL-DKD（ICCV 2023）
+- Session naming: `PaperNN-论文短标题`；编号按论文递增，同一篇论文跨会话沿用。新论文取下方 Path 已登记的最大编号加一，至少两位；当前会话标题为 `Paper01-DL-DKD`。
 - Zotero workflow: Zotero 管理文献、PDF 和原始批注，本文件管理学习情况；通过文库、条目键和实际读取的页码／批注定位关联。本项目独立安装的 [zotero-cli 技能](skills/zotero-cli/SKILL.md) 与 CLI／MCP 的使用约定见 [AGENTS.override.md](AGENTS.override.md)。
 - Learning preferences: 中文分步讲解；先用具体例子建立直觉，再对应论文公式与代码。学习者先预测、解释或实现，助手根据实际表现反馈。
 - Preparation: 开始精读前核对论文及代码版本，对照课程记录与已有论文学习证据，用必要的短测确认准备程度，再区分“先补”“边读边补”“后续深入”。
@@ -24,13 +25,13 @@
 
 ## Path
 
-| Paper | Topic | Status | Current focus | Code practice |
-|---|---|---|---|---|
-| DL-DKD · ICCV 2023 | PRVR、动态知识蒸馏 | 进行中（学习者自述） | 读前准备度确认，KL 与原代码衔接 | 助手已静态定位；学习者独立阅读与运行证据待记录 |
+| ID | Short title | Paper | Topic | Status | Current focus | Code practice |
+|---|---|---|---|---|---|---|
+| Paper01 | DL-DKD | DL-DKD · ICCV 2023 | PRVR、动态知识蒸馏 | 进行中（学习者自述） | 读前准备度确认，KL 与原代码衔接 | 助手已静态定位；学习者独立阅读与运行证据待记录 |
 
 ## Paper details
 
-### DL-DKD
+### Paper01 · DL-DKD
 
 - Title: Dual Learning with Dynamic Knowledge Distillation for Partially Relevant Video Retrieval
 - Authors / venue: Jianfeng Dong 等，ICCV 2023。
