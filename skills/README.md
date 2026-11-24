@@ -2,7 +2,7 @@
 
 本目录保存 AI Engineering from Scratch 的技能源码，涵盖互动学习、项目实践、认证准备、图解与手册制作，以及课程仓库维护。Skill 是供 AI 助手按需读取的工作流程，可以附带参考资料、模板和脚本；注册技能本身不会启动课程、运行脚本或完成练习。
 
-截至 2026-11-15，本目录有 **19 个技能源码**，本机有对应的 **19 个项目级发现入口**。具体执行规则以各技能的 `SKILL.md` 为准，本地学习流程同时遵循 [AGENTS.md](../AGENTS.md) 和 [AGENTS.override.md](../AGENTS.override.md)。
+截至 2026-11-24，本目录有 **20 个技能源码**，本机有对应的 **20 个项目级发现入口**。具体执行规则以各技能的 `SKILL.md` 为准，本地学习流程同时遵循 [AGENTS.md](../AGENTS.md) 和 [AGENTS.override.md](../AGENTS.override.md)。
 
 ## 从哪里开始
 
@@ -13,6 +13,7 @@
 | 第一次制定通用课程学习计划 | `start-learning` |
 | 不确定自己的基础适合从哪里开始 | `find-your-level` |
 | 想找某个知识点对应的课程 | `course-guide` |
+| 检索 Zotero 文献、读取论文或学习批注 | `zotero-cli` |
 | 模拟面试、事故场景和面试薄弱项复盘 | `interview-prep` |
 | 检查一个阶段是否掌握 | `check-understanding` |
 | 分阶段动手做一个项目 | `build-project` |
@@ -106,6 +107,16 @@
 
 默认执行完整维护并提交本轮相关变更；可以限定“只检查”“维护已合入更新，不再拉取”“暂不提交”。新增技能仍先列清单供选择，已有明确授权则直接执行；推送仍需明确授权。
 
+## 5. 论文与文献库：1 个技能
+
+| 技能 | 用途 | 示例请求 |
+|---|---|---|
+| [zotero-cli](zotero-cli/SKILL.md) | 检索 Zotero 条目，读取论文全文、指定页码与批注，按请求管理文献库 | “使用 zotero-cli，找到我正在学习的 DL-DKD 论文。” |
+
+2026-11-24 将 ResHub 已安装版本的 `SKILL.md` 和 `reference.md` 完整安装到本项目，作为独立维护的技能源码。项目发现入口只指向本项目的 `skills/zotero-cli/`；此版本不会随 ResHub 技能修改而自动更新。运行时使用本机已有的 `zotero-cli`，已加载的 Zotero MCP 也可按需使用。
+
+Zotero 管理文献、PDF 与原始批注；论文学习准备度、读码进度、补课交接与断点保存在 [PAPERS.md](../PAPERS.md)。具体学习约定见 [AGENTS.override.md](../AGENTS.override.md)。
+
 ## 在 Codex 中怎样调用
 
 最直接的方式是在聊天中明确写出技能名和目标：
@@ -129,7 +140,9 @@ Codex CLI 和 IDE 扩展也支持通过 `/skills` 选择，或用 `$技能名` �
 | `.agents/skills/<name>/` | 本地 Codex 的项目级发现入口；当前为指向对应源码目录的 Windows Junction |
 | `.claude/skills/` | 仓库面向 Claude Code 的发现位置，不是本地 Codex 的注册入口 |
 
-本机的 19 个入口都指向本仓库的 `skills/`，不是另外复制的一套源码。修改或同步源码后，入口会读取对应文件；若新增一个技能目录，仍需为它建立发现入口。
+本机的 20 个入口都指向本仓库的 `skills/`，不是另外复制的一套源码。修改或同步源码后，入口会读取对应文件；若新增一个技能目录，仍需为它建立发现入口。
+
+2026-11-24 通过 Codex app-server 的 `skills/list`（`forceReload=true`）复核项目技能共 20 个；新增 `zotero-cli` 为 `scope=repo`、`enabled=true`，解析路径位于本项目 `skills/zotero-cli/SKILL.md`。技能格式校验通过，项目技能清单检查无漂移。
 
 2026-11-15 通过 Codex app-server 的 `initialize` → `initialized` → `skills/list`（`forceReload=true`）复核全部 19 个项目技能，均为 `scope=repo`、`enabled=true`，包括本次获选注册的 `interview-prep`。Junction 目标与源码哈希一致。
 
