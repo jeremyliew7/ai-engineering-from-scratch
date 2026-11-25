@@ -18,11 +18,13 @@
 - Verified WSL environment: /mnt/d/JeremyLiew/Documents/ResHub/10-Projects/ai-engineering-from-scratch/.venv，Python 3.12.14；sys.executable 指向该环境的 bin/python，sys.prefix 指向该 .venv，sys.base_prefix 为 /home/jeremyliew7/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu。仓库环境已通过课程 beginner --show-later 检查，Python/Git 2/2 必需项与 9 项后续工具均通过。NumPy 2.5.3；Node.js 22.23.3、pnpm 12.8.1 由 WSL 交互式 Bash 的 fnm 初始化；Rust/Cargo 1.98.1、Julia 1.13.1。PyTorch 2.6.0+cu124 实测 CUDA 可用，RTX 4060 Laptop GPU 张量位于 cuda:0，点积结果 14.0。
 - Path migration verified (2026-11-04): 仓库已迁至 D:\JeremyLiew\Documents\ResHub\10-Projects\ai-engineering-from-scratch；WSL 路径为 /mnt/d/JeremyLiew/Documents/ResHub/10-Projects/ai-engineering-from-scratch。已修复 Ubuntu-24.04 的 .venv 激活脚本与命令入口、.bashrc 中的项目自动激活条件，以及 Windows .venv-win 的激活脚本与 NumPy 命令启动器。新开 WSL 交互式 Bash 可自动激活项目环境；两端激活后解释器与环境前缀均指向新目录，NumPy 点积通过；WSL IPython、JupyterLab、torchrun 与 CUDA 点积复验通过。此为环境迁移记录，不改变课程断点与成绩。
 - Learning preferences: 中文分节讲解；环境操作由学习者按引导在 WSL 手动执行，助手可读取本聊天右侧终端核验输出。课后测验一次展示全部题目，学习者集中回答，再逐题反馈。
+- Conversation notes: 课末根据实际问答整理独立蓝色网页笔记，标记“会话整理”及来源，保留学习者原色和原注；核验后导出归档。详见 AGENTS.override.md。
+- Course page and notes: 每次用 `learn` 时在 Codex 右侧打开对应的本地课程原页。课后同步网页完课状态，并归档本课高亮和笔记，具体流程见 [AGENTS.override.md](AGENTS.override.md)。
 - Teaching cadence: 答对后直接推进下一小段，不反复要求说继续；预测与运行环节等待作答。WSL 运行时提供完整可复制命令；lesson-screen 实时同步并沿用统一样式。
 - Lesson-end Git workflow: 每学完一节课，集中保存学习记录后检查并提交本课相关变更，无需再次确认；仅暂存本课记录、练习产物及必要配置，排除虚拟环境、密钥和无关改动，遵循仓库提交与验证规则。默认仅本地提交，推送需用户明确要求。
 - Restart: 用户明确选择重新开始全量学习；本轮不继承旧分级成绩、旧完成记录或旧断点。
-- Next lesson: phases/01-math-foundations/04-calculus-for-ml
-- Current checkpoint: 2026-11-19，Day11 01/03 Matrix Transformations 完成。完整中文译文已在聊天交付并保存。课后测验 3/3（独立作答；第 2 题改为明确条件的固定线性递推），随后按学习者要求强化特征分解与反复变换，能解释零分量不增长、负分量及特征基坐标。三道练习均由学习者在 WSL 运行助手提供的代码，并读取终端核验。下次暖身先按 [Review queue](#review-queue) 复测特征分解和固定线性递推，再按课程流程开始 01/04。Phase 0 综合测验和 00/13 的 5 道扩展练习已于 2026-11-19 完成，见 [Progress log](#progress-log)。
+- Next lesson: phases/01-math-foundations/05-chain-rule-and-autodiff
+- Current checkpoint: 2026-11-25，Day11 01/04 Calculus for Machine Learning 完成，完整中文译文已交付并保存，课后测验独立选择 D/B/C，3/3。完成逐段代码讲解、NumPy 同初始化对照和三道引导练习，实际 WSL 输出已核验；未声称独立实现完整训练器。网页已标记完成（Phase 01 为 4/22），本课 1 条高亮已导出。下次先以新例子复测 Review queue，再进入 01/05。详见 learning-artifacts/01-04-calculus-for-ml/session-notes.md。
 - Source snapshot: 1bafaa88bb4668356791150bec3a6d7df38387eb
 - Estimates: 下表采用 ROADMAP.md 各阶段标题的工时，合计 1,128 小时；与其开头及结尾总数不一致，仅作粗略参考，不承诺完课日期。
 
@@ -71,9 +73,11 @@
 | 2026-11-15 | 01/01 | 3/3 (100%, 独立作答) | 完成线性代数概念、引导代码运行与六道练习核验；纠正行列混淆，澄清投影直线与残差、梯度；完整库尚未独立实现。 |
 | 2026-11-18 | 01/02 | 2/2 (100%, 独立作答) | 能解释广播轴与计算意图，手算代数余子式与伴随矩阵索引；WSL 验证三个 2×2 逆及奇异输入、3×3 逆与 NumPy 对照、3→4→2 网络前向传播。 |
 | 2026-11-19 | 01/03 | 3/3 (100%, 独立作答) | 完成三道引导练习：正方形变换与距离、特征值 5/2 的手算和双实现对照、8 点复合变换与 det=1.2；测验后补强特征分解和特征方向分量的指数变化。 |
+| 2026-11-25 | 01/04 | 3/3 (100%, 独立选择，未附理由) | 完成数值导数、Hessian/Taylor、链式法则与 Jacobian、线性回归逐段阅读；WSL 核验 NumPy 同初始化结果及三道引导练习。混合偏导与平移碗首步独立推导正确；多分支反传、Newton 曲率缩放及动量转向需隔日复测。 |
 
 - 2026-11-19，Phase 0 综合测验独立作答 8/8（Mastered）。
 
 ## Review queue
 
-- 01/03 Matrix Transformations：第 2、3 题当堂已补讲和练习。01/04 暖身用新的可对角化矩阵和初始向量独立复测特征基坐标转换、按特征值缩放并换回原坐标，以及固定线性递推中分量的增长、符号和初始零分量的表现。
+- 01/03 Matrix Transformations：01/04 开课暖身已独立通过特征基坐标 (2,1)、两次缩放后 (8,1)、标准坐标 (9,1)，以及负特征值翻转和初始零分量保持为零。移出待复测项。
+- 01/04：下次用新例子独立复测多路径链式法则（先漏乘局部导数，补讲后 46 正确）、Jacobian 列的变化量与变化率及 Jᵀg、Hessian 混合偏导与 Newton 曲率缩放。另检查更新前后损失打印时机、动量转向中 grad 与 v 的区别（先答 −1，拆解后新例 0.055 向右正确）。

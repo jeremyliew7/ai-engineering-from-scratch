@@ -285,9 +285,26 @@
       "status": "new-translation-code-blocks-verified",
       "updated_on": "2026-11-18",
       "verified_on": "2026-11-18"
+    },
+    {
+      "lesson": "01/04",
+      "title": "面向机器学习的微积分",
+      "source": "phases/01-math-foundations/04-calculus-for-ml/docs/en.md",
+      "source_commit": "e6014b07fd44bc36f2a8e21ca9f64ce9d9309cf9",
+      "source_last_commit": "e6014b07fd44bc36f2a8e21ca9f64ce9d9309cf9",
+      "source_sha256": "026ef098b0d57e79d611ba10046c2c2db884e71e3349e4bf6c2f199050325b4d",
+      "source_text_sha256_lf": "026ef098b0d57e79d611ba10046c2c2db884e71e3349e4bf6c2f199050325b4d",
+      "translation": "01-04-calculus-for-ml-zh.md",
+      "translation_sha256": "0de1790780b312c00271bf7f2efc7c80e04945e963ccd09753717e9c6ad6a8fd",
+      "code_blocks": 34,
+      "section_count": 30,
+      "upstream_hints": 3,
+      "status": "new-translation-code-blocks-verified",
+      "updated_on": "2026-11-19",
+      "verified_on": "2026-11-19"
     }
   ],
   "initial_source_commit": "68bf421db044a906121a3ef0a2eb8ec689d45045",
   "update_method": "upstream-delta-translation: 45 exercise hints across existing 00/01-00/12 plus two 00/08 editor path corrections; existing translator notes preserved; 2026-10-30: sync upstream changes in 00/03, 00/10 and 00/11",
-  "latest_added_lesson": "01/03"
+  "latest_added_lesson": "01/04"
 }
