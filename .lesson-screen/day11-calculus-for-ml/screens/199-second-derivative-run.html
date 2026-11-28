@@ -1,0 +1,9 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 练习 1：运行验证</p>
+<h2>传入函数，才能在两个位置求值</h2>
+<div class="ls-card"><pre><code>def numerical_second_derivative(f, x, h=1e-4):
+    def g(t):
+        return numerical_derivative(f, t, h)
+    return numerical_derivative(g, x, h)</code></pre>
+<p>外层计算 (g(x+h) − g(x−h)) / (2h)。g 是函数；g(x) 是一次调用返回的数值。</p>
+<p>验证 f(x)=x³：解析一阶导数为 3x²，二阶导数为 6x，在 x=2 处为 12。</p>
+<p>执行聊天里的完整 WSL 命令，观察数值结果是否接近 12。两层差分都使用 h=1e-4，以减少过小步长带来的舍入误差放大。</p></div>

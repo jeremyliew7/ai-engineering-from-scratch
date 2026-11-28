@@ -1,0 +1,63 @@
+<style>
+  :root { --font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace; }
+  body { font-size: 18px; line-height: 1.62; }
+  .ls-page { max-width: 1080px; padding: 22px 28px 28px; }
+  h1 { font-family: var(--font-display); font-weight: 400; color: var(--blueprint); font-size: 2rem; line-height: 1.15; letter-spacing: .02em; }
+  .ls-eyebrow, .ls-note, .ls-rail li, .ls-rail li::before { color: var(--ink-soft); }
+  .ls-eyebrow { margin-bottom: 8px; }
+  .ls-rail { margin: 12px 0 16px; gap: 6px; }
+  .ls-rail li { padding: 5px 10px; }
+  .ls-rail li.is-done { opacity: 1; }
+  .paper-feedback { border-left: 3px solid var(--blueprint); padding-left: 14px; }
+  .paper-inputs { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 14px 0; }
+  .paper-code { border: 1px solid var(--rule-soft); background: var(--bg-surface); padding: 14px 18px; font-family: var(--font-mono); font-size: .96rem; line-height: 1.9; }
+  .paper-code code { font-family: inherit; }
+  .paper-map { width: 100%; border-collapse: collapse; margin: 14px 0; }
+  .paper-map th, .paper-map td { text-align: left; font-weight: 400; padding: 8px 12px; border: 1px solid var(--rule-soft); }
+  .paper-map th { background: var(--bg-surface); }
+  .paper-formula { padding: 12px 18px; background: var(--blueprint-tint); border: 1px solid var(--blueprint); }
+  .paper-formula p { margin: 4px 0; }
+  .paper-formula math { font-size: 1.3rem; }
+  .paper-note { font-size: .9rem; color: var(--ink-soft); }
+  .paper-question { margin: 14px 0; padding: 12px 18px; border: 1px solid var(--rule-soft); }
+  .paper-question p { margin: 4px 0; }
+  .paper-footer { font-size: .78rem; color: var(--ink-soft); line-height: 1.6; }
+  .paper-footer a { overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .ls-page { padding: 18px 12px 24px; }
+    h1 { font-size: 1.65rem; }
+    .paper-code { padding: 10px; font-size: .82rem; }
+    .paper-map th, .paper-map td { padding: 7px 6px; }
+    .paper-map code { font-size: .8rem; }
+    .paper-formula math { font-size: 1.1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · ICCV 2023 · 05</p>
+<h1>三行代码，完成分布蒸馏的计算</h1>
+<ol class="ls-rail" aria-label="论文学习步骤">
+  <li class="is-done">帧级匹配</li><li class="is-done">分布与 KL</li><li class="is-now" aria-current="step">官方函数</li><li>动态权重</li>
+</ol>
+<p class="paper-feedback">你的判断正确：学生的 0.98 相对于老师的 0.80 偏高，蒸馏目标会推动它降低。</p>
+<div class="paper-inputs"><span><code>p</code>：学生的逐帧相似度分数</span><span><code>q</code>：老师的逐帧相似度分数</span></div>
+<pre class="paper-code"><code>logp_x = F.log_softmax(p / self.tempeture, dim=-1)
+p_y = F.softmax(q / self.tempeture, dim=-1)
+loss += F.kl_div(logp_x, p_y, reduction='sum')</code></pre>
+<table class="paper-map" aria-label="代码变量与概率分布的对应关系">
+  <thead><tr><th scope="col">代码中的值</th><th scope="col">数学中的含义</th><th scope="col">做了什么</th></tr></thead>
+  <tbody>
+    <tr><td><code>logp_x</code></td><td>ln S</td><td>学生分数归一化，再取对数</td></tr>
+    <tr><td><code>p_y</code></td><td>T</td><td>老师分数归一化</td></tr>
+    <tr><td><code>F.kl_div(...)</code></td><td>KL(T ∥ S)</td><td>逐帧计算，再求和</td></tr>
+  </tbody>
+</table>
+<div class="paper-formula">
+  <p>这次调用中，KL 函数收到的第一个输入已经是 ln S。</p>
+  <math display="block" aria-label="逐帧求和，老师权重乘以老师权重的自然对数减去学生权重的自然对数"><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>T</mi><mi>i</mi></msub><mo>·</mo><mrow><mo>(</mo><mi>ln</mi><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><mi>ln</mi><msub><mi>S</mi><mi>i</mi></msub><mo>)</mo></mrow></mrow></math>
+</div>
+<p class="paper-note">F 是 PyTorch 的函数模块。原版温度 self.tempeture = 0.2。此处 p、q 已取出同一配对视频的有效帧，dim=-1 沿帧维度计算。温度的作用下一步再展开。</p>
+<div class="paper-question">
+  <p><b>读码检查：</b>如果把第一行的 <code>F.log_softmax</code> 改成 <code>F.softmax</code>，后两行不变，还能正确计算这个 KL 吗？为什么？</p>
+</div>
+<footer class="paper-footer">静态阅读：<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model_components.py#L79-L97" target="_blank" rel="noopener">ICCV 原版 clip_kl_only_pos</a> · <a href="https://docs.pytorch.org/docs/2.15/generated/torch.nn.KLDivLoss.html" target="_blank" rel="noopener">PyTorch KL 定义</a>。尚未执行本段 PyTorch 代码。本页由导师制作，未经课程作者审阅。</footer>

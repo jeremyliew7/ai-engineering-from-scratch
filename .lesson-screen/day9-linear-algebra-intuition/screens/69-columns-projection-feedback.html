@@ -1,0 +1,22 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 列向量与投影直线</p>
+<h1>矩阵按列读；投影落在 b 张成的直线上</h1>
+<div class="ls-card"><pre>A = [[1, 0, 0],
+     [0, 1, 0],
+     [1, 1, 0]]
+
+c₁ = [1, 0, 1]ᵀ
+c₂ = [0, 1, 1]ᵀ
+c₃ = [0, 0, 0]ᵀ
+
+c₃ = 0*c₁ + 0*c₂
+α*c₁ + β*c₂ = [α, β, α+β]ᵀ</pre></div>
+<p>该矩阵的秩确实是 2，列空间是平面 z = x + y。第三行等于前两行之和；第三列是零向量，不是前两列之和。</p>
+<div class="ls-card"><pre>b = [1, 1, 1]
+L = {t*b : t 为实数} = {[t, t, t]}
+
+a = [1, 2, 3]
+p = [2, 2, 2] ∈ L
+r = a - p = [-1, 0, 1]
+r · b = 0</pre></div>
+<p>投影直线 L 经过原点、沿 b 方向，其点满足 x = y = z。p 是 a 到 L 的垂足。从 p 到 a 的箭头是残差 r，与 L 垂直。它所在的垂线可写为 p + s*r，经过 p 和 a。</p>
+<div class="ls-question" data-question="projection-line-check"><p class="ls-prompt">点 [3, 3, 3] 是否在投影直线 L 上？点 [2, 2, 3] 是否在 L 上？用 x = y = z 判断。</p></div>

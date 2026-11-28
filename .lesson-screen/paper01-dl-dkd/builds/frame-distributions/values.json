@@ -1,0 +1,28 @@
+{
+  "kind": "synthetic teaching example, not an experiment",
+  "temperature": 0.2,
+  "scores": {
+    "teacher": [
+      0,
+      0.4158883083359672,
+      0
+    ],
+    "student": [
+      0,
+      0.05753641449035617,
+      0
+    ]
+  },
+  "distributions": {
+    "teacher": [
+      0.10000000000000002,
+      0.8,
+      0.10000000000000002
+    ],
+    "student": [
+      0.3,
+      0.4,
+      0.3
+    ]
+  }
+}

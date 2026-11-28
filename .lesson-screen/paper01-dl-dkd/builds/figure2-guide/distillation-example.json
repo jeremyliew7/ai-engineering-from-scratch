@@ -1,0 +1,25 @@
+{
+  "kind": "teaching example, not model outputs",
+  "student_scores": [
+    0.6,
+    0.8,
+    1.0
+  ],
+  "teacher_scores": [
+    0.6,
+    1.0,
+    0.8
+  ],
+  "temperature": 0.2,
+  "student_distribution": [
+    0.09003057317038042,
+    0.24472847105479767,
+    0.6652409557748219
+  ],
+  "teacher_distribution": [
+    0.09003057317038042,
+    0.6652409557748219,
+    0.24472847105479767
+  ],
+  "code_direction_KL_teacher_student": 0.4205124847200242
+}

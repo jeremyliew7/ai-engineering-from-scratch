@@ -1,0 +1,24 @@
+<p class="ls-eyebrow">Day11 · 01/04 面向机器学习的微积分 · WSL 读代码</p>
+<h2>二维梯度下降的第一次更新</h2>
+<div class="ls-trace">
+  <pre class="ls-code"><code><span class="ls-line is-done">for step in range(30):</span>
+<span class="ls-line is-done">    grad = numerical_gradient(f, point)</span>
+<span class="ls-line is-now">    point = [p - lr * g for p, g in zip(point, grad)]</span>
+<span class="ls-line">    loss = f(point)</span>
+<span class="ls-line">    if step % 5 == 0 or step == 29:</span>
+<span class="ls-line">        print(f"  step {step:2d}  ({point[0]:7.4f}, {point[1]:7.4f})  f={loss:.6f}")</span></code></pre>
+  <table class="ls-vars">
+    <thead><tr><th scope="col">坐标</th><th scope="col">旧值 p</th><th scope="col">梯度 g（约）</th><th scope="col">更新后的值（约）</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">x</th><td>4.0</td><td>8.0</td><td>3.2</td></tr>
+      <tr><th scope="row">y</th><td>3.0</td><td>6.0</td><td>2.4</td></tr>
+    </tbody>
+  </table>
+  <pre class="ls-out">step  0  ( 3.2000,  2.4000)  f=16.000000
+step 29  ( 0.0050,  0.0037)  f=0.000038</pre>
+  <p class="ls-note">输出来自当前 WSL 终端。学习率是 0.1。</p>
+</div>
+<div class="ls-card">
+  <p class="ls-card-label">读代码检查</p>
+  <p>如果把 loss = f(point) 挪到更新 point 之前，第一次打印的坐标和损失各是多少？</p>
+</div>

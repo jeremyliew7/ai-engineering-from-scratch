@@ -1,0 +1,15 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 练习 5–6：运行核对</p>
+<h1>验证秩、投影与垂直残差</h1>
+<div class="ls-card"><pre>A = np.array([[1, 0, 0],
+              [0, 1, 0],
+              [1, 1, 0]], dtype=float)
+np.linalg.matrix_rank(A)
+A[:, 0]  # 第一列：所有行，第 0 列
+
+a = np.array([1, 2, 3], dtype=float)
+b = np.array([1, 1, 1], dtype=float)
+p = (a @ b) / (b @ b) * b
+r = a - p
+r @ b</pre></div>
+<p>列空间是平面 z = x + y。投影目标是另一道题中的直线 L = {[t, t, t]}。投影点 p 在 L 上；残差 r 是从 p 到原来的点 a 的位移，与 L 垂直。</p>
+<p>运行聊天中的完整 WSL 命令，核对秩为 2、列关系、投影与残差、垂直性以及 p + r = a。这里使用 NumPy 的 matrix_rank 验证秩。</p>

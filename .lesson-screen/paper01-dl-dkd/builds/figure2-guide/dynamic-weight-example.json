@@ -1,0 +1,28 @@
+{
+  "kind": "teaching example with fixed losses, not a training run",
+  "initial_weight": 1.0,
+  "decay_factor": 0.5,
+  "self_loss": 0.6,
+  "kd_loss": 0.4,
+  "epochs": [
+    {
+      "epoch": 0,
+      "weight": 1.0,
+      "weighted_kd": 0.4,
+      "inheritance_loss": 1.0
+    },
+    {
+      "epoch": 1,
+      "weight": 0.5,
+      "weighted_kd": 0.2,
+      "inheritance_loss": 0.8
+    },
+    {
+      "epoch": 2,
+      "weight": 0.25,
+      "weighted_kd": 0.1,
+      "inheritance_loss": 0.7
+    }
+  ],
+  "pending": "manually set the distillation coefficient to zero and explain remaining learning signal"
+}

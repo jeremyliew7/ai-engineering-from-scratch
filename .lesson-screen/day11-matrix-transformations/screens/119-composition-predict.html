@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>先转还是先缩放？</title>
+<style>
+:root{color-scheme:light;--paper:#faf7ef;--ink:#202a33;--soft:#50606e;--rule:#c9c9be;--blue:#225a92;--prev:#927337}
+:root[data-theme=dark]{color-scheme:dark;--paper:#20262c;--ink:#e9e8df;--soft:#bdc6cd;--rule:#47535b;--blue:#88c6ff;--prev:#d4b66f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:960px;padding:clamp(12px,3vw,34px);margin:auto}h1{font-size:clamp(23px,4vw,35px);margin:0}p{margin:5px 0 14px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}button{font:inherit;padding:5px 14px;border:1px solid var(--rule);border-radius:5px;background:var(--paper);color:var(--ink);cursor:pointer}button[aria-pressed=true]{background:var(--blue);color:var(--paper);border-color:var(--blue)}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{border:1px solid var(--rule);border-radius:10px;padding:12px 15px}h2{font-size:20px;margin:0}.read{font-size:17px;font-weight:650;margin:0}svg{display:block;width:100%;max-height:300px}svg text{font:14px system-ui,sans-serif;fill:var(--soft)}small,footer{color:var(--soft)}footer{margin-top:18px;font-size:12px}@media(max-width:640px){section{grid-template-columns:1fr}svg{max-height:200px}}
+</style><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{--font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace;
+--font-body: 'Source Serif 4', 'Source Serif Pro', 'Iowan Old Style', Georgia, serif;
+--font-mono: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+--font-heading: var(--font-display); --m-font-mono:var(--font-mono)}body{font:18px/1.62 var(--font-body);hyphens:none}p,figcaption{font:1rem/1.62 var(--font-body)}h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:var(--blueprint,#205484);overflow-wrap:break-word}h1{font-size:clamp(min(2.4rem,12vw),6vw,4.4rem)}h2{font-size:clamp(min(1.8rem,9vw),4vw,2.6rem)}figure b,button,small,svg text,.eyebrow,code{font-family:var(--font-mono)}figure b{font-size:.72rem;font-weight:500;letter-spacing:.12em}small{font-size:.78rem;letter-spacing:.06em}</style><main><h1>先转还是先缩放？</h1><p>从同一点 (1, 0) 出发。旋转均为逆时针 90°，缩放均为横向 ×2、纵向 ×0.5。</p>
+<nav aria-label="比较步骤"><button data-s="0">起点</button><button data-s="1">第一步</button><button data-s="2">第二步</button></nav><p>从图中的两个中间点出发：左图再做缩放，右图再做旋转。两个终点分别在哪里？</p>
+<section><article><h2>先旋转 → 再缩放</h2><div id="a"></div></article><article><h2>先缩放 → 再旋转</h2><div id="b"></div></article></section>
+<p id="why" aria-live="polite"></p><small>实心点是当前的位置，空心点是上一步的位置。两幅图中每一格都是 0.5。</small>
+<footer>01/03 Matrix Transformations · 本课辅导配图，未经课程作者审阅。</footer></main>
+<script>
+const operations={rotate:([x,y])=>[-y,x],scale:([x,y])=>[2*x,y/2]};
+const start=[1,0],labels={rotate:"逆时针旋转 90°",scale:"横向 ×2，纵向 ×0.5"};
+const paths=[["rotate","scale"],["scale","rotate"]];
+const coords=p=>"("+p.join(", ")+")";
+const cx=x=>63+x*86,cy=y=>218-y*86;
+function line(x,y,xx,yy,color,w=1){return '<line x1="'+x+'" y1="'+y+'" x2="'+xx+'" y2="'+yy+'" stroke="'+color+'" stroke-width="'+w+'"/>'}
+function dot(p,old){return '<circle cx="'+cx(p[0])+'" cy="'+cy(p[1])+'" r="'+(old?5:6)+'" fill="'+(old?'var(--paper)':'var(--blue)')+'" stroke="'+(old?'var(--prev)':'var(--blue)')+'" stroke-width="2.5"/>'}
+function draw(el,ops,s){
+ const history=[start];for(const op of ops)history.push(operations[op](history.at(-1)));
+ const p=history[s],prev=s?history[s-1]:null;
+ let g='';for(let n=-.5;n<=2.5;n+=.5){g+=line(cx(n),cy(-.5),cx(n),cy(2.5),'var(--rule)')+line(cx(-.5),cy(n),cx(2.5),cy(n),'var(--rule)')}
+ g+=line(cx(-.5),cy(0),cx(2.55),cy(0),'var(--soft)',1.5)+line(cx(0),cy(-.5),cx(0),cy(2.55),'var(--soft)',1.5);
+ for(const n of [0,1,2])g+='<text x="'+cx(n)+'" y="239" text-anchor="middle">'+n+'</text>';
+ for(const n of [1,2])g+='<text x="41" y="'+(cy(n)+4)+'">'+n+'</text>';
+ g+='<text x="295" y="222">x</text><text x="48" y="15">y</text>';
+ if(prev){
+  const curve=ops[s-1]==="rotate"?' A '+(86*prev[0])+' '+(86*prev[0])+' 0 0 0 ':' L ';
+  g+='<path d="M '+cx(prev[0])+' '+cy(prev[1])+curve+cx(p[0])+' '+cy(p[1])+'" stroke="var(--prev)" fill="none" stroke-width="3" stroke-dasharray="5 3"/>';
+ }
+ g+=line(cx(0),cy(0),cx(p[0]),cy(p[1]),'var(--blue)',3);
+ if(prev)g+=dot(prev,true);
+ g+=dot(p,false);
+ const read=s?coords(prev)+' → '+coords(p):coords(start);
+ el.innerHTML='<svg role="img" aria-label="'+read+'" viewBox="0 0 320 268">'+g+'</svg><p class="read">'+read+'</p><small>'+(s?labels[ops[s-1]]:'同一起点')+'</small>';
+}
+function step(s){draw(document.querySelector('#a'),paths[0],s);draw(document.querySelector('#b'),paths[1],s);document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.s)===s));document.querySelector('#why').textContent=['两个蓝点都在原点向右 1 个单位处。','先旋转的点转到了 y 轴上。先缩放的点仍在 x 轴上，距原点已经翻倍。','先旋转，点落在 y 轴上，随后的缩放让它离原点只剩 0.5。先缩放，点沿 x 轴拉长到 2，随后的旋转保持这个距离。'][s]}
+function theme(){document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}
+theme();addEventListener('storage',theme);document.querySelectorAll('button').forEach(b=>b.onclick=()=>step(Number(b.dataset.s)));const initial=new URLSearchParams(location.search).get('step');step(['0','1','2'].includes(initial)?Number(initial):1);
+</script></html>

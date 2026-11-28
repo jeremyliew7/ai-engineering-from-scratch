@@ -1,0 +1,14 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 线性无关判断</p>
+<h1>把向量按行排列，再计算秩</h1>
+<div class="ls-card"><pre>n = len(vectors)
+dim = len(vectors[0].components)
+mat = Matrix([v.components[:] for v in vectors])
+rows = [row[:] for row in mat.rows]
+rank = 0</pre></div>
+<p>n 是向量个数，dim 是每个向量的维数。这里按行排列，与此前按列的展示不同；行秩等于列秩。rows 是用于消元的工作副本。</p>
+<p>rank 从 0 开始，每找到一个主元就加 1。完成消元后，rank == n 表示所有输入向量线性无关。此片段假设输入非空、向量维数一致。</p>
+<div class="ls-question" data-question="independence-setup"><pre>vectors = [
+    Vector([1, 0, 0]),
+    Vector([0, 1, 0]),
+    Vector([2, 1, 0]),
+]</pre><p class="ls-prompt">n 和 dim 分别是多少？消元完成后 rank 应是多少？rank == n 会得到 True 还是 False？请说明向量之间的关系。</p><p>本页只是函数内的数据准备片段，尚未运行消元。</p></div>

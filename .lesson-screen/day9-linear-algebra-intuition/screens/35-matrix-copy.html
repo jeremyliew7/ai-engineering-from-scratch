@@ -1,0 +1,13 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 矩阵存储与引用</p>
+<h1>直接赋值可以，但会共享列表</h1>
+<div class="ls-card"><pre>self.rows = rows                       # 共享外层与各行
+self.rows = list(rows)                 # 新外层，共享各行
+self.rows = [list(row) for row in rows] # 新外层，每一行也是新列表</pre></div>
+<p>本课的设计让矩阵拥有自己的行列表，避免修改调用方的数值列表时连带改变矩阵；同时把可迭代的行转换为列表。</p>
+<p>这不是任意深度的深拷贝：行内元素仍共享引用。对整数、浮点数这种不可变元素，替换一个单元格不会影响原列表。复制 m×n 个数值元素的引用需要 O(mn) 时间与额外存储。</p>
+<div class="ls-question" data-question="matrix-copy"><pre>source = [[1, 2], [3, 4]]
+shared = source
+outer_only = list(source)
+copied = [list(row) for row in source]
+
+source[0][0] = 99</pre><p class="ls-prompt">shared[0][0]、outer_only[0][0]、copied[0][0] 分别是多少？</p><p>先在聊天中预测。</p></div>

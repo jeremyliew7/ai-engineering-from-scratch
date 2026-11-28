@@ -1,0 +1,14 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 二阶导数</p>
+<h2>坡度变化量再除以距离</h2>
+<div class="ls-card">
+<p>固定 x = 0，f(0, y) = −y²。</p>
+<table class="ls-vars">
+<tr><th>小段</th><th>中点位置</th><th>坡度</th></tr>
+<tr><td>−0.1 到 0</td><td>−0.05</td><td>+0.1</td></tr>
+<tr><td>0 到 0.1</td><td>+0.05</td><td>−0.1</td></tr>
+</table>
+<p>两段中点相距 0.1。坡度变化 −0.2，所以二阶导数为 −0.2 ÷ 0.1 = −2。</p>
+<pre><code>fyy = (−0.01 − 2 × 0 + (−0.01)) / (0.1 ** 2)
+    = −2</code></pre>
+</div>
+<div class="ls-card"><p>如果把函数改成 +y²，曲线变成开口向上的碗。二阶导数会是 +2 还是 −2？</p></div>

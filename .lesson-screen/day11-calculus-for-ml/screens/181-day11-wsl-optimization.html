@@ -1,0 +1,19 @@
+<p class="ls-eyebrow">Day11 · 01/04 面向机器学习的微积分 · WSL 实践</p>
+<h2>把数值梯度接进更新循环</h2>
+<div class="ls-trace">
+  <pre class="ls-code"><code><span class="ls-line">point = [4.0, 3.0]</span>
+<span class="ls-line">lr = 0.1</span>
+<span class="ls-line is-done">for step in range(30):</span>
+<span class="ls-line is-done">    grad = numerical_gradient(f, point)</span>
+<span class="ls-line is-now">    point = [p - lr * g for p, g in zip(point, grad)]</span>
+<span class="ls-line">    loss = f(point)</span></code></pre>
+  <table class="ls-vars">
+    <tr><th scope="row">第一次更新前的位置</th><td>[4.0, 3.0]</td></tr>
+    <tr><th scope="row">该位置的解析梯度</th><td>[8.0, 6.0]</td></tr>
+  </table>
+</div>
+<div class="ls-card">
+  <p class="ls-card-label">在 WSL 运行</p>
+  <pre><code>python phases/01-math-foundations/04-calculus-for-ml/code/derivatives.py | sed -n '/GRADIENT DESCENT: f(x)/,/GRADIENT DESCENT: LINEAR REGRESSION/p'</code></pre>
+  <p>核对二维的最后一步，以及鞍形、碗形函数各自的 Hessian 特征值。</p>
+</div>

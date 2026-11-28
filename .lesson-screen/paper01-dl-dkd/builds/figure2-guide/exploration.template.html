@@ -1,0 +1,58 @@
+<style>
+  .paper-focus { position:absolute;inset:0;width:100%;height:100%;pointer-events:none; }
+  .image-wrap { max-width:680px; }
+  #exploration-view { max-width:800px; }
+  .branch-table { width:100%;border-collapse:collapse;font-size:.94rem;margin:10px 0; }
+  .branch-table th,.branch-table td { text-align:left;border-bottom:1px solid var(--rule-soft);padding:9px 12px; }
+  .branch-table th { background:var(--bg-surface); }
+  .branch-formula { color:var(--blueprint);font-size:1.25rem;margin:10px 0; }
+  .branch-note { padding:9px 14px;border-left:3px solid var(--blueprint);background:var(--blueprint-tint);margin:10px 0; }
+  .branch-note p { margin:4px 0; }
+  .paper-code pre { white-space:pre-wrap;overflow-wrap:anywhere; }
+  @media(max-width:650px) { .branch-table { font-size:.83rem; } .branch-table th,.branch-table td { padding:7px 5px; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · Figure 2 · 绿色探索分支</p>
+<h1>给学生保留一条直接从数据学习的路径</h1>
+<p class="paper-intro">绿色分支也编码视频与查询、计算匹配分数；它自己的训练目标从开始就不直接加入老师的 KL 蒸馏项。</p>
+<div class="paper-controls" aria-label="原图视图选择">
+  <button type="button" id="view-full" aria-pressed="true">完整图 2</button>
+  <button type="button" id="view-exploration" aria-pressed="false">放大探索分支</button>
+</div>
+<figure class="paper-figure">
+  <div class="image-wrap" id="full-view"><img src="{{FIGURE2}}" alt="原论文图 2，蓝框标出下方绿色探索分支的视频编码、查询编码与余弦相似度计算。"/>{{FIGURE2_FOCUS}}</div>
+  <div class="image-wrap" id="exploration-view" hidden><img src="{{EXPLORATION}}" alt="绿色探索分支局部：视频侧 Transformer 与 FC、逐帧特征、余弦相似度，以及文字侧 Attention 与 Transformer。"/>{{EXPLORATION_FOCUS}}</div>
+  <figcaption>原论文图 2，PDF 第 3 页。探索分支的设计动机与训练目标见第 3.2.2 节。</figcaption>
+</figure>
+<table class="branch-table"><thead><tr><th>学生分支</th><th>直接学习的目标</th><th>分支损失</th></tr></thead><tbody>
+  <tr><td>粉色：继承分支</td><td>训练集配对 + 老师的逐帧匹配分布</td><td>L<sub>I</sub> = L<sub>s</sub> + wL<sub>c</sub></td></tr>
+  <tr><td>绿色：探索分支</td><td>训练集中的查询–视频配对</td><td>L<sub>E</sub></td></tr>
+</tbody></table>
+<p class="branch-formula">联合训练：L = L<sub>I</sub> + L<sub>E</sub> = L<sub>s</sub> + wL<sub>c</sub> + L<sub>E</sub></p>
+<div class="branch-note">
+  <p>作者考虑：老师在目标数据上可能因领域差异而判断不佳。绿色分支的目标保留了直接适应这些数据的空间。</p>
+  <p>粉色分支后期减小 w，会减弱新的蒸馏指导；此前训练已经形成的参数状态仍然保留。</p>
+</div>
+<div class="paper-question"><p>假设老师在当前数据上给出了一些错误的逐帧匹配判断：当 w &gt; 0 时，哪个分支的目标仍要求靠近这些判断？哪个分支自己的目标没有这项约束？</p></div>
+<details class="paper-code"><summary>对照官方代码：两组损失相加</summary>
+<pre><code>loss = c_tri_loss + c_guide_loss + c_nce_loss
+if self.double_branch:
+    loss += frame_nce_loss + frame_trip_loss</code></pre>
+<p>第一行是继承分支：配对监督加带系数的蒸馏。第二、三行在启用双分支时，加上探索分支的配对监督。</p>
+<p>论文中的 L<sub>s</sub> 和 L<sub>E</sub> 都包含 triplet ranking 与 InfoNCE，分别用于两个分支；具体损失公式留到读训练代码时展开。</p>
+<p>这里比较的是直接损失目标。两条分支的输入和部分模块存在共用，不据此声称它们之间完全没有梯度影响。</p>
+</details>
+<footer class="paper-footer">来源：论文第 3.2.2、3.4 节与式 8；<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L115-L134" target="_blank" rel="noopener">官方训练损失组合</a>。原图保留，蓝框和中文讲解由导师添加。</footer>
+<script>
+(() => {
+  const full=document.getElementById('full-view'),detail=document.getElementById('exploration-view');
+  const fullButton=document.getElementById('view-full'),detailButton=document.getElementById('view-exploration');
+  function show(view,notify=false) {
+    const zoom=view==='exploration';full.hidden=zoom;detail.hidden=!zoom;
+    fullButton.setAttribute('aria-pressed',String(!zoom));detailButton.setAttribute('aria-pressed',String(zoom));
+    if(notify&&window.lessonScreen)window.lessonScreen.send({type:'part',part:view,label:zoom?'放大绿色探索分支':'完整图 2'});
+  }
+  fullButton.addEventListener('click',()=>show('full',true));
+  detailButton.addEventListener('click',()=>show('exploration',true));
+  show(new URLSearchParams(location.search).get('view')==='exploration'?'exploration':'full');
+})();
+</script>

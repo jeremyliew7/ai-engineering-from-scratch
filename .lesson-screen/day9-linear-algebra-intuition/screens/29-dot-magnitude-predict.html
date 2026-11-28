@@ -1,0 +1,11 @@
+<p class="ls-eyebrow">Day9 · 01/01 · Python 向量实现</p>
+<h1>点积与长度：把公式写成代码</h1>
+<div class="ls-card"><pre>def dot(self, other):
+    return sum(a * b for a, b in zip(self.components, other.components))
+
+def magnitude(self):
+    return sum(x**2 for x in self.components) ** 0.5</pre></div>
+<p>这两个方法定义在 Vector 类中。dot 将对应分量配对、相乘，再求和；magnitude 将所有分量平方、求和，最后开平方。</p>
+<p>sum 接收生成器表达式，逐项消费；** 是幂运算，** 0.5 表示开平方。点积示例假设维数一致。</p>
+<div class="ls-question" data-question="dot-magnitude-predict"><pre>a = Vector([3, 4])
+b = Vector([1, -2])</pre><p class="ls-prompt">a.dot(b)、a.magnitude()、a.dot(a) 分别是多少？a.dot(a) 和 a.magnitude() 有什么关系？</p><p>先在聊天中预测，再运行完整代码验证。</p></div>

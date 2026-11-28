@@ -1,0 +1,33 @@
+<p class="ls-eyebrow">Day9 · 01/01 · WSL 验证</p>
+<h1>运行矩阵乘向量</h1>
+<p>预测正确：两行分别得到 −2，输出维数为 2。实际运行待验证。</p>
+<div class="ls-card"><pre>python - &lt;&lt;'PY'
+class Vector:
+    def __init__(self, components):
+        self.components = list(components)
+        self.dim = len(self.components)
+
+
+class Matrix:
+    def __init__(self, rows):
+        self.rows = [list(row) for row in rows]
+        self.shape = (len(self.rows), len(self.rows[0]))
+
+    def __matmul__(self, other):
+        return Vector([
+            sum(self.rows[i][j] * other.components[j]
+                for j in range(self.shape[1]))
+            for i in range(self.shape[0])
+        ])
+
+
+M = Matrix([[1, 2, 3], [4, 5, 6]])
+v = Vector([1, 0, -1])
+result = M @ v
+
+print("M.shape =", M.shape)
+print("result.components =", result.components)
+print("result.dim =", result.dim)
+print("v.components =", v.components)
+PY</pre></div>
+<p>当前仅实现 Matrix @ Vector，假设输入维数匹配。复制到 WSL 终端运行后，在聊天中说“check terminal”。</p>

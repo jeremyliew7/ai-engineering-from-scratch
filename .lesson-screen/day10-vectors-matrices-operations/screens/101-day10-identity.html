@@ -1,0 +1,13 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · 单位矩阵</p>
+<h2>行列索引相等的位置填 1</h2>
+<pre class="ls-code"><code>@staticmethod
+def identity(n):
+    return Matrix([
+        [1 if i == j else 0 for j in range(n)]
+        for i in range(n)
+    ])</code></pre>
+<p>i == j 对应主对角线。其他位置填 0。staticmethod 不自动接收 self，直接用 Matrix.identity(n) 创建矩阵。</p>
+<div class="ls-question" data-question="day10-identity"><p class="ls-prompt">Matrix.identity(3).data 是什么？如果 A 的形状为 (2,3)，A.matmul(Matrix.identity(3)) 的形状和内容会怎样？</p></div>
+<div class="ls-card"><p class="ls-card-label">WSL 实际输出 · 已核验</p><pre class="ls-out">1×1 行列式: 7
+2×2 行列式: -2
+3×3 行列式: 22</pre></div>

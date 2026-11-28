@@ -1,0 +1,34 @@
+{
+  "scores": [
+    0,
+    0.2,
+    0.4
+  ],
+  "baseline": {
+    "temperature": 1,
+    "scaledScores": [
+      0,
+      0.2,
+      0.4
+    ],
+    "exp": [
+      1,
+      1.2214027581601699,
+      1.4918246976412703
+    ],
+    "probabilities": [
+      0.2693074991777379,
+      0.3289329222889067,
+      0.4017595785333555
+    ]
+  },
+  "prediction": {
+    "temperature": 0.2,
+    "scaledScores": [
+      0,
+      1,
+      2
+    ]
+  },
+  "kind": "synthetic teaching example, not a model experiment"
+}

@@ -1,0 +1,29 @@
+<p class="ls-eyebrow">Day12 · 01/09 Information Theory · 教材与暖身</p>
+<p class="ls-lead">概率基础通过，接下来连接到信息论。</p>
+<ol class="ls-rail"><li class="is-done">概率短测</li><li class="is-now">完整中文教材</li><li>熵与交叉熵</li><li>KL 与代码</li><li>返回 DL-DKD</li></ol>
+<section class="ls-card">
+  <p class="ls-card-label">已核验 · 独立作答 3/3</p>
+  <p>概率分布：A 合法。B 的总和是 1.1；C 含负概率。</p>
+  <p>加权平均：1 × 0.7 + 2 × 0.2 + 4 × 0.1 = 1.5。</p>
+  <p>对数：log₂(1/4) = −2，−log₂(1/4) = 2。概率改为 1/8 后，负对数变大。</p>
+</section>
+<p class="ls-note">完整中文教材在聊天中交付。以下两题回顾上一课，不计入本课成绩。</p>
+<div class="ls-question" data-question="calculus-recall-gradient">
+  <p class="ls-prompt">暖身 1：机器学习中的梯度是什么？</p>
+  <div class="ls-choices">
+    <button type="button" class="ls-choice" data-choice="A">A. 预测值与实际值之差</button>
+    <button type="button" class="ls-choice" data-choice="B">B. 模型准确率的度量</button>
+    <button type="button" class="ls-choice" data-choice="C">C. 由各偏导数组成、指向局部最陡上升方向的向量</button>
+    <button type="button" class="ls-choice" data-choice="D">D. 训练时使用的学习率</button>
+  </div>
+</div>
+<div class="ls-question" data-question="calculus-recall-update">
+  <p class="ls-prompt">暖身 2：w = w − lr × dL/dw 这条更新规则的作用是什么？</p>
+  <div class="ls-choices">
+    <button type="button" class="ls-choice" data-choice="A">A. 把权重归一化为模长 1</button>
+    <button type="button" class="ls-choice" data-choice="B">B. 增大损失以检验模型的鲁棒性</button>
+    <button type="button" class="ls-choice" data-choice="C">C. 把权重重设为初始值减去梯度</button>
+    <button type="button" class="ls-choice" data-choice="D">D. 按学习率缩放，沿使损失下降的方向调整权重</button>
+  </div>
+</div>
+<p class="ls-note">请在聊天集中回答两个选项。第 2 题按足够小的正学习率理解；任意大步长不保证实际损失下降。</p>

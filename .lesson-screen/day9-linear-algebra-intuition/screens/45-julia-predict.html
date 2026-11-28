@@ -1,0 +1,17 @@
+<p class="ls-eyebrow">Day9 · 01/01 · Julia 版本</p>
+<h1>同样的数学，用数组直接表达</h1>
+<div class="ls-card"><pre>using LinearAlgebra
+
+a = [1.0, 2.0, 3.0]
+b = [4.0, 5.0, 6.0]
+
+println(a + b)
+println(dot(a, b))
+println(sqrt(dot(a, a)))
+
+W = [0.1 -0.2 0.3; 0.4 0.5 -0.1]
+x = [1.0, 0.5, -0.3]
+println(W * x)</pre></div>
+<p>Julia 的数值向量直接支持逐元素加法；dot 来自 LinearAlgebra，等价于教材的 ⋅。sqrt 对应教材的 √。矩阵字面量中空格分列，分号分行；* 表示矩阵乘法。</p>
+<p>对照 Python 列表：列表 + 是拼接。前面自定义 Vector 的 __add__ 才实现了向量加法。这里 Julia 已提供这些数组运算。</p>
+<div class="ls-question" data-question="julia-vector"><p class="ls-prompt">前三个 println 分别输出什么数值？W 有几行几列？W * x 的结果包含几个分量？</p><p>长度可以用根号表示。先预测，运行时会提供完整 WSL 命令。</p></div>

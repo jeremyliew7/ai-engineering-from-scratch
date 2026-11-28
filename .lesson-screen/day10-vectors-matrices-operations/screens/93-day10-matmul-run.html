@@ -1,0 +1,10 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · WSL 验证</p>
+<h2>验证矩阵乘法的形状与数值</h2>
+<div class="ls-card"><p class="ls-card-label">已作答的手算</p><p>C[0][1] = 1 × 20 + 2 × 40 + 3 × 60 = 280。</p><p>k 依次取 0、1、2。</p></div>
+<pre class="ls-code"><code>A = Matrix([[1, 2, 3], [4, 5, 6]])
+B = Matrix([[10, 20], [30, 40], [50, 60]])
+C = A.matmul(B)
+print("形状:", C.shape)
+print("结果:", C.data)
+print("第一行第二列:", C.data[0][1])</code></pre>
+<p class="ls-note">等待 WSL 实际运行。请使用聊天中的完整命令。</p>

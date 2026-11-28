@@ -1,0 +1,14 @@
+<p class="ls-eyebrow">Day9 · 01/01 · PyTorch 自动求导运行</p>
+<h1>验证梯度，并区分求导与参数更新</h1>
+<div class="ls-card"><pre>x = torch.tensor([2.0, 3.0, 4.0], requires_grad=True)
+y = torch.tensor([2.0, -1.0, 0.5])
+before = x.detach().clone()
+s = torch.dot(x, y)
+s.backward()
+
+print(s.item())
+print(x.grad)
+print(torch.equal(x.detach(), before))</pre></div>
+<p>本例梯度为 y。x₁ 增加 0.1，点积减少 0.1，从 3.0 变为 2.9。backward 计算并累加梯度，不会自动更新 x。</p>
+<p>detach() 得到不跟踪梯度的张量视图，仍共享数据；clone() 再复制数据，得到独立的比较快照。torch.equal 检查前后数值完全相同。</p>
+<p>使用聊天中的完整 WSL 命令运行两个例子；每个例子新建 x，因此不会混入上一个例子的梯度。运行后说 check terminal。</p>

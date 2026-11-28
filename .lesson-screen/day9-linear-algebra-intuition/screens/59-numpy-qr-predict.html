@@ -1,0 +1,21 @@
+<p class="ls-eyebrow">Day9 · 01/01 · NumPy：秩、投影与 QR</p>
+<h1>验证方向正交，也验证能够重建</h1>
+<div class="ls-card"><pre>A = np.array([[1, 2], [2, 4]], dtype=float)
+rank = np.linalg.matrix_rank(A)
+
+a = np.array([3, 1], dtype=float)
+b = np.array([1, 1], dtype=float)
+p = (a @ b) / (b @ b) * b
+
+V = np.array([[1, 1, 1],
+              [0, 1, 2],
+              [0, 0, 3]], dtype=float)
+Q, R = np.linalg.qr(V)
+
+np.allclose(Q.T @ Q, np.eye(3))
+np.allclose(R, np.triu(R))
+np.allclose(Q @ R, V)</pre></div>
+<p>V 的各列是之前的三个输入向量。Q 的列保存单位正交方向，R 保存用这些方向重建原向量的系数。</p>
+<p>Q.T 是转置；np.eye(3) 是 3×3 单位矩阵；np.triu(R) 保留上三角（含对角线），将下三角置零；np.allclose 判断数值是否在容差内接近。</p>
+<p>Q、R 中某些符号可能与手算不同；应验证正交性、上三角结构和重建结果，不要求逐元素与手算完全一样。</p>
+<div class="ls-question" data-question="qr-checks"><p class="ls-prompt">这三项 allclose 分别检查什么？如果只验证 Q.T @ Q 接近单位矩阵，能否保证 Q、R 是 V 的正确分解？为什么？</p></div>

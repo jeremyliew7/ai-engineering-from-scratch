@@ -1,0 +1,9 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Use it · NumPy</p>
+<h2>相同的数学，交给数组运算实现</h2>
+<div class="ls-compare"><div class="ls-card"><p class="ls-card-label">自制 Matrix · 已运行</p><pre><code>pre_activation = weights.matmul(inputs) + bias
+output = relu_matrix(pre_activation)</code></pre><pre class="ls-out">激活前: [[0.4], [-0.7000000000000001]]
+激活后: [[0.4], [0]]
+输出形状: (2, 1)</pre></div><div class="ls-card"><p class="ls-card-label">NumPy · 待运行</p><pre><code>pre_activation = weights @ inputs + bias
+output = np.maximum(0, pre_activation)</code></pre></div></div>
+<p>@ 执行矩阵乘法；+ 执行数组相加；np.maximum 对每个元素与 0 取较大值。</p>
+<div class="ls-question" data-question="day10-numpy-role"><p class="ls-prompt">运行后比较结果：NumPy 替你完成了原来哪些手写循环？</p></div>

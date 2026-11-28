@@ -1,0 +1,18 @@
+<p class="ls-eyebrow">Day11 · 01/04 面向机器学习的微积分 · 反向传播</p>
+<h2>三条输出梯度，怎样汇回两个输入？</h2>
+<div class="ls-card">
+  <p class="ls-card-label">沿路径相乘，汇合时相加</p>
+  <table class="ls-vars">
+    <thead><tr><th scope="col">输出</th><th scope="col">损失对该输出的梯度</th><th scope="col">输出对 x₁ 的斜率</th><th scope="col">输出对 x₂ 的斜率</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">z₁</th><td>1</td><td>1</td><td>2</td></tr>
+      <tr><th scope="row">z₂</th><td>2</td><td>0</td><td>3</td></tr>
+      <tr><th scope="row">z₃</th><td>3</td><td>1</td><td>−1</td></tr>
+    </tbody>
+  </table>
+  <p>对每个输入，用对应的一列分别乘上三条输出梯度，再相加。</p>
+</div>
+<div class="ls-card">
+  <p class="ls-card-label">预测</p>
+  <p>损失对 x₁、x₂ 的梯度各是多少？</p>
+</div>

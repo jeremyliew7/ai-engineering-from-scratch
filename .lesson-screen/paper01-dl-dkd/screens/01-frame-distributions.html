@@ -1,0 +1,99 @@
+<style>
+  :root { --font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace; }
+  body { font-size: 18px; line-height: 1.62; }
+  .ls-page { max-width: 1080px; padding: 22px 28px 28px; }
+  h1 { font-family: var(--font-display); font-weight: 400; color: var(--blueprint); font-size: 2rem; letter-spacing: .02em; line-height: 1.15; }
+  .ls-eyebrow, .ls-note, .ls-rail li, .ls-rail li::before { color: var(--ink-soft); }
+  .ls-eyebrow { margin-bottom: 8px; }
+  .ls-rail { margin: 12px 0 16px; gap: 6px; }
+  .ls-rail li { padding: 5px 10px; }
+  .paper-query { background: var(--blueprint-tint); border-left: 3px solid var(--blueprint); padding: 9px 16px; margin: 12px 0; }
+  .paper-query span { font-family: var(--font-mono); color: var(--ink-soft); font-size: .78rem; margin-right: 12px; }
+  .paper-intro { margin: 8px 0 12px; }
+  .paper-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 10px 0; }
+  .paper-table th, .paper-table td { border: 1px solid var(--rule-soft); padding: 9px 14px; vertical-align: middle; }
+  .paper-table thead { background: var(--bg-surface); }
+  .paper-table th { font-weight: 400; }
+  .paper-table th:first-child { width: 150px; text-align: left; }
+  .paper-frame { display: block; font-family: var(--font-mono); font-size: .74rem; color: var(--ink-soft); letter-spacing: .08em; }
+  .paper-role { font-family: var(--font-mono); font-size: .9rem; }
+  .paper-role small { display: block; font-family: var(--font-body); font-size: .85rem; color: var(--ink-soft); }
+  .paper-value { font-family: var(--font-mono); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .paper-meter { display: block; width: 100%; height: 12px; }
+  .paper-teacher { color: var(--blueprint); }
+  .paper-student { color: var(--ink); }
+  .paper-scale { margin: 4px 0 12px; color: var(--ink-soft); font-size: .9rem; }
+  .paper-idea { margin: 12px 0; padding: 0 0 0 14px; border-left: 3px solid var(--blueprint); }
+  .ls-question { margin-top: 12px; padding: 12px 16px; }
+  .ls-prompt { margin: 0 0 10px; font-size: 1rem; }
+  .ls-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .ls-choice { min-height: 44px; padding: 10px; font-size: .8rem; line-height: 1.6; text-align: left; }
+  .paper-footer { margin-top: 12px; color: var(--ink-soft); font-size: .78rem; line-height: 1.6; }
+  .paper-footer p { margin: 4px 0; }
+  .paper-footer summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--blueprint); }
+  .paper-footer a { overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .ls-page { padding: 18px 12px 24px; }
+    h1 { font-size: 1.65rem; }
+    .paper-table th, .paper-table td { padding: 7px 5px; }
+    .paper-table th:first-child { width: 84px; }
+    .paper-role { font-size: .8rem; }
+    .paper-role small { font-size: .78rem; }
+    .paper-frame { font-size: .67rem; }
+    .paper-value { font-size: 1.15rem; }
+    .ls-choices { grid-template-columns: 1fr; }
+    .paper-query span { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · ICCV 2023 · 01</p>
+<h1>老师传给学生的“知识”是什么？</h1>
+<ol class="ls-rail" aria-label="论文学习步骤">
+  <li class="is-now" aria-current="step">帧级匹配</li>
+  <li>分布与 KL</li>
+  <li>官方函数</li>
+  <li>动态权重</li>
+</ol>
+<p class="paper-intro">同一段视频、同一句查询，分别交给 CLIP 老师和继承分支学生。</p>
+<p class="paper-query"><span>文本查询</span>“一个人在切苹果。”</p>
+<table class="paper-table" aria-label="教学示例：三帧之间的相对匹配权重">
+  <thead><tr>
+    <th scope="col">视频帧</th>
+    <th scope="col"><span class="paper-frame">FRAME 1</span>洗苹果</th>
+    <th scope="col"><span class="paper-frame">FRAME 2</span>切苹果</th>
+    <th scope="col"><span class="paper-frame">FRAME 3</span>放下盘子</th>
+  </tr></thead>
+  <tbody>
+    <tr class="paper-teacher">
+      <th scope="row" class="paper-role">老师 T<small>CLIP · 固定</small></th>
+      <td><span class="paper-value">0.10</span><svg class="paper-meter" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="var(--rule-soft)"/><rect width="10" height="6" fill="var(--blueprint)"/></svg></td>
+      <td><span class="paper-value">0.80</span><svg class="paper-meter" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="var(--rule-soft)"/><rect width="80" height="6" fill="var(--blueprint)"/></svg></td>
+      <td><span class="paper-value">0.10</span><svg class="paper-meter" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="var(--rule-soft)"/><rect width="10" height="6" fill="var(--blueprint)"/></svg></td>
+    </tr>
+    <tr class="paper-student">
+      <th scope="row" class="paper-role">学生 S<small>继承分支 · 学习</small></th>
+      <td><span class="paper-value">0.30</span><svg class="paper-meter" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="var(--rule-soft)"/><rect width="30" height="6" fill="var(--ink)"/></svg></td>
+      <td><span class="paper-value">0.40</span><svg class="paper-meter" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="var(--rule-soft)"/><rect width="40" height="6" fill="var(--ink)"/></svg></td>
+      <td><span class="paper-value">0.30</span><svg class="paper-meter" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="var(--rule-soft)"/><rect width="30" height="6" fill="var(--ink)"/></svg></td>
+    </tr>
+  </tbody>
+</table>
+<p class="paper-scale">每行先有三个相似度分数，再经过 softmax。表中每行合计为 1，表示三帧之间的相对匹配权重。</p>
+<p class="paper-idea"><b>这一轮的目标：</b>用 KL 约束学生的这组权重，让它靠近老师的判断。</p>
+<div class="ls-question" data-question="paper01-frame-weight-direction">
+  <p class="ls-prompt">只看这项蒸馏目标：学生的三个权重应该朝哪个方向变化？请在聊天中解释。</p>
+  <div class="ls-choices">
+    <button class="ls-choice" type="button" data-choice="A">A. 第 2 帧降低<br>第 1、3 帧提高</button>
+    <button class="ls-choice" type="button" data-choice="B">B. 第 2 帧提高<br>第 1、3 帧降低</button>
+    <button class="ls-choice" type="button" data-choice="C">C. 三帧都提高<br>继续增大所有权重</button>
+  </div>
+</div>
+<footer class="paper-footer">
+  <p>教学示例：数值来自构造分数的 softmax 计算，未经真实模型推理。这里的权重不代表经过校准的逐帧正确率。</p>
+  <details><summary>查看原文与实现定位</summary>
+    <p><a href="https://openaccess.thecvf.com/content/ICCV2023/papers/Dong_Dual_Learning_with_Dynamic_Knowledge_Distillation_for_Partially_Relevant_Video_ICCV_2023_paper.pdf#page=4" target="_blank" rel="noopener">论文第 4 页 · 3.2.1 节</a>：对齐老师和学生的逐帧相似度分布。</p>
+    <p><a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model_components.py#L81-L99" target="_blank" rel="noopener">ICCV 原版代码 · clip_kl_only_pos</a>：在有效帧上先归一化，再计算 KL。公式方向将在下一步逐项对照。</p>
+    <p>本页由导师制作，用于论文学习，未经课程作者审阅。</p>
+  </details>
+</footer>

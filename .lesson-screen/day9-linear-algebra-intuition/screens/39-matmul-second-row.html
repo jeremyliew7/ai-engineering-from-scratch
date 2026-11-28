@@ -1,0 +1,15 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 矩阵乘矩阵</p>
+<h1>完成一行，再创建下一行</h1>
+<p>第一行预测正确：[1,2,3] 与 B 的两列做点积，得到 [4,5]。C.shape = (2,2)。以下为手工推演，尚未运行。</p>
+<div class="ls-card"><pre>A = [[1, 2, 3], [4, 5, 6]]
+B = [[1, 0], [0, 1], [1, 1]]
+
+# i = 0 完成后
+rows = [[4, 5]]
+
+# i = 1 开始时，新建第二行
+row = []
+# j = 0：用 [4,5,6] 与 [1,0,1] 做点积
+# j = 1：用 [4,5,6] 与 [0,1,1] 做点积
+# 第二行完成后执行 rows.append(row)</pre></div>
+<div class="ls-question" data-question="matmul-second-row"><p class="ls-prompt">第二行是什么？最终 C.rows 是什么？</p><p>return Matrix(rows) 会创建新的 Matrix 实例，由 __init__ 保存行列表并计算 shape。</p></div>

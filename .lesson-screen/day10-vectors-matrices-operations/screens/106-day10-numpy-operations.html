@@ -1,0 +1,11 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Use it · NumPy 运算对照</p>
+<h2>从手写方法到数组接口</h2>
+<table><tr><th>自制 Matrix</th><th>NumPy 数组</th></tr><tr><td>A.transpose()</td><td>A.T</td></tr><tr><td>A.determinant()</td><td>np.linalg.det(A)</td></tr><tr><td>A.inverse_2x2()</td><td>np.linalg.inv(A)</td></tr><tr><td>Matrix.identity(2)</td><td>np.eye(2)</td></tr><tr><td>A.element_wise_multiply(B)</td><td>A * B</td></tr></table>
+<pre class="ls-code"><code>A = np.array([[1., 2.], [3., 4.]])
+A_inv = np.linalg.inv(A)
+print(A.T)
+print(np.linalg.det(A))
+print(A_inv)
+print(np.allclose(A @ A_inv, np.eye(2)))</code></pre>
+<p>np.allclose 按容差比较浮点结果；np.linalg.inv 也能处理更大的可逆方阵。</p>
+<p class="ls-note">等待 WSL 实际运行。广播形状预测已答对：(2,1) 与 (2,) 相加得到 (2,2)。</p>

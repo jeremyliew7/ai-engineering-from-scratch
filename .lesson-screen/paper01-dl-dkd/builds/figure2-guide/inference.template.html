@@ -1,0 +1,62 @@
+<style>
+  .paper-focus { position:absolute;inset:0;width:100%;height:100%;pointer-events:none; }
+  .image-wrap { max-width:580px; }
+  #student-view { max-width:680px; }
+  .inference-steps { margin:8px 0; }
+  .inference-steps li { margin:3px 0; }
+  .inference-formula { color:var(--blueprint);font-size:1.23rem;margin:7px 0; }
+  .inference-table { width:100%;border-collapse:collapse;font-size:.88rem;margin:10px 0; }
+  .inference-table th,.inference-table td { text-align:left;padding:8px;border-bottom:1px solid var(--rule-soft); }
+  .inference-table th { background:var(--bg-surface); }
+  .inference-note { font-size:.88rem;margin:5px 0; }
+  .inference-worked { padding:8px 14px;background:var(--blueprint-tint);border-left:3px solid var(--blueprint); }
+  .paper-code pre { white-space:pre-wrap;overflow-wrap:anywhere; }
+  @media(max-width:650px) { .inference-table { font-size:.72rem; } .inference-table th,.inference-table td { padding:6px 3px; } .inference-formula { font-size:1.05rem; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · 从框架到检索 · 推理阶段</p>
+<h1>只用学生：分别打分，再融合排序</h1>
+<p class="paper-intro">训练完成后，检索阶段使用学生的继承与探索分支。老师提供的指导已经通过训练影响了学生参数。</p>
+<div class="paper-controls" aria-label="原图视图选择">
+  <button type="button" id="view-full" aria-pressed="true">完整图 2</button>
+  <button type="button" id="view-student" aria-pressed="false">放大学生部分</button>
+</div>
+<figure class="paper-figure">
+  <div class="image-wrap" id="full-view"><img src="{{FIGURE2}}" alt="原论文图 2，蓝框圈出推理时使用的学生两条分支。"/>{{FIGURE2_FOCUS}}</div>
+  <div class="image-wrap" id="student-view" hidden><img src="{{STUDENT}}" alt="学生两分支局部：粉色继承分支与绿色探索分支分别编码视频和查询并计算相似度。"/>{{STUDENT_FOCUS}}</div>
+  <figcaption>原论文图 2 的学生部分。视频级分数的最终融合写在第 3.4 节式 9 中。</figcaption>
+</figure>
+<ol class="inference-steps">
+  <li>每个分支分别计算逐帧余弦分数，<b>先取有效帧中的最大值</b>，得到该分支的视频级分数。</li>
+  <li>将继承分支得分 S<sub>I</sub> 与探索分支得分 S<sub>E</sub> 加权相加，再按最终得分从高到低排列候选视频。</li>
+</ol>
+<p class="inference-formula">最终得分 = (1 − β)S<sub>I</sub> + βS<sub>E</sub></p>
+<p class="inference-note">β 调节两个学生分支的融合比例。本例取 β = 0.3，与这份代码的双分支测试路径一致；下面的帧分数是教学设定。</p>
+<table class="inference-table"><thead><tr><th>候选视频</th><th>继承：逐帧分数</th><th>探索：逐帧分数</th><th>S<sub>I</sub></th><th>S<sub>E</sub></th><th>最终得分</th></tr></thead><tbody>{{ROWS}}</tbody></table>
+<div class="inference-worked">视频 A：0.7 × 0.8 + 0.3 × 0.6 = {{WORKED}}</div>
+<div class="paper-question"><p>固定同一句查询：视频 B 的最终得分是多少？视频 A 和 B，哪个应该排在前面？</p></div>
+<details class="paper-code"><summary>对照代码：先取最大值，再融合</summary>
+<pre><code># model.py：逐帧分数变成视频分数
+query_context_scores, indices = torch.max(
+    clip_level_query_context_scores, dim=1
+)
+
+# eval.py：双分支测试路径中的融合表达式
+0.3 * scores + 0.7 * clip_scores</code></pre>
+<p><code>scores</code> 对应探索分支；这里的 <code>clip_scores</code> 是继承分支的学生得分。模型返回路径已经核对。</p>
+<p>检索打分沿用余弦分数；前面按帧做 softmax 的分布用于 KL 蒸馏。训练系数 w 与这里的融合比例 β 承担不同作用。</p>
+</details>
+<footer class="paper-footer">来源：论文第 3.4 节式 9；<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L218-L220" target="_blank" rel="noopener">最大帧分数</a>与<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/eval.py#L235-L237" target="_blank" rel="noopener">双分支测试融合</a>。已展示的教学结果由本地脚本计算。</footer>
+<script>
+(() => {
+  const full=document.getElementById('full-view'),detail=document.getElementById('student-view');
+  const fullButton=document.getElementById('view-full'),detailButton=document.getElementById('view-student');
+  function show(view,notify=false) {
+    const zoom=view==='student';full.hidden=zoom;detail.hidden=!zoom;
+    fullButton.setAttribute('aria-pressed',String(!zoom));detailButton.setAttribute('aria-pressed',String(zoom));
+    if(notify&&window.lessonScreen)window.lessonScreen.send({type:'part',part:view,label:zoom?'放大学生推理部分':'完整图 2'});
+  }
+  fullButton.addEventListener('click',()=>show('full',true));
+  detailButton.addEventListener('click',()=>show('student',true));
+  show(new URLSearchParams(location.search).get('view')==='student'?'student':'full');
+})();
+</script>

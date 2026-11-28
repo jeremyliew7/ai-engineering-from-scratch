@@ -1,0 +1,14 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 行化简：交换与归一化</p>
+<h1>把主元行放到位，再让主元变成 1</h1>
+<div class="ls-card"><pre>rows[rank], rows[pivot] = rows[pivot], rows[rank]
+scale = rows[rank][col]
+rows[rank] = [x / scale for x in rows[rank]]</pre></div>
+<p>第一行：右侧先取出两行，再交换它们的位置。rank 指向本轮安排主元的位置，pivot 是找到的候选行索引。</p>
+<p>第二行：保存交换后的主元值。第三行：整行的每个元素都除以这个值，使主元变成 1，方便后续消去其他行在这一列的元素。</p>
+<p>这里的“归一化”是让主元等于 1；与向量除以长度、得到单位向量的操作不同。交换行和整行除以非零数都不改变秩。</p>
+<div class="ls-question" data-question="swap-normalize"><pre>rows = [[0, 1, 0],
+        [2, 0, 0],
+        [4, 1, 0]]
+rank = 0
+col = 0
+pivot = 1</pre><p class="ls-prompt">先预测：交换后 rows 是什么？scale 是多少？第三行代码执行后 rows[0] 是什么？</p><p>在聊天里回答后，接着用逐行回放核对变量变化。</p></div>

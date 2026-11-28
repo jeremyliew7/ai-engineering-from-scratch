@@ -1,0 +1,7 @@
+<p class="ls-eyebrow">Day10 · 01/02 · 练习 1 · 逆矩阵验证</p>
+<h2>先判断是否可逆，再验证乘积</h2>
+<div class="ls-card"><p>验证目标：A @ A_inv 的每个元素，与单位矩阵对应元素相差小于 1e-9。</p><p>不可逆输入应明确抛出 ValueError。</p></div>
+<div class="ls-question" data-question="day10-inverse-exercise"><pre><code>P = [[2, 0], [0, 4]]
+Q = [[1, 2], [3, 5]]
+R = [[0, 1], [1, 0]]</code></pre><p class="ls-prompt">分别计算三个行列式。哪些矩阵可逆？R @ R 会得到什么，R 的逆矩阵是什么？</p></div>
+<p class="ls-note">练习准备：手算预测，尚未运行。接下来用三个矩阵验证教材求逆方法。</p>

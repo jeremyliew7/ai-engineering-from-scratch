@@ -1,0 +1,66 @@
+<style>
+  :root { --font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace; }
+  body { font-size: 18px; line-height: 1.62; }
+  .ls-page { max-width: 1120px; padding: 18px 26px 26px; }
+  h1 { font-family: var(--font-display); font-weight: 400; color: var(--blueprint); font-size: 2rem; line-height: 1.15; letter-spacing: .02em; }
+  .ls-eyebrow, .ls-note { color: var(--ink-soft); }
+  .ls-eyebrow { margin-bottom: 8px; }
+  .paper-intro { margin: 8px 0; }
+  .paper-regions { margin: 8px 0 12px; font-size: .93rem; color: var(--ink-soft); }
+  .paper-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .paper-controls button { min-height: 44px; font: inherit; font-size: .9rem; padding: 8px 14px; color: var(--ink); background: var(--bg-surface); border: 1px solid var(--rule-soft); cursor: pointer; }
+  .paper-controls button[aria-pressed="true"] { color: var(--blueprint); border-color: var(--blueprint); background: var(--blueprint-tint); }
+  .paper-figure { margin: 8px 0 12px; }
+  .image-wrap { position: relative; width: min(100%, 880px); margin: 0 auto; }
+  .image-wrap img { display: block; width: 100%; height: auto; }
+  .teacher-outline { position: absolute; left: 15.66%; top: 1.04%; width: 67.22%; height: 22.4%; outline: 3px solid var(--blueprint); pointer-events: none; }
+  [hidden] { display: none !important; }
+  .paper-figure figcaption { color: var(--ink-soft); font-size: .76rem; margin: 6px auto; max-width: 880px; }
+  .paper-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+  .paper-step { padding: 10px 14px; border-top: 2px solid var(--blueprint); background: var(--bg-surface); }
+  .paper-step p { margin: 4px 0; }
+  .paper-step .step-title { font-size: 1rem; }
+  .paper-step .detail { font-size: .9rem; }
+  .paper-step code { font-size: .86rem; }
+  .paper-question { padding: 10px 14px; border: 1px solid var(--rule-soft); margin: 12px 0; }
+  .paper-question p { margin: 3px 0; }
+  .paper-code summary { min-height: 44px; display: flex; align-items: center; color: var(--blueprint); cursor: pointer; }
+  .paper-code pre { background: var(--bg-surface); border: 1px solid var(--rule-soft); padding: 12px 16px; font-size: .88rem; }
+  .paper-code p { font-size: .9rem; }
+  .paper-footer { font-size: .76rem; color: var(--ink-soft); line-height: 1.6; }
+  .paper-footer a { overflow-wrap: anywhere; }
+  @media (max-width: 650px) {
+    body { font-size: 16px; }
+    .ls-page { padding: 16px 12px 24px; }
+    h1 { font-size: 1.65rem; }
+    .paper-steps { grid-template-columns: 1fr; gap: 8px; }
+    .paper-code pre { font-size: .78rem; padding: 10px; }
+    .teacher-outline { outline-width: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<style>
+  .fixed-callout { border-left: 3px solid var(--blueprint); background: var(--blueprint-tint); padding: 10px 14px; margin: 10px 0; }
+  .fixed-callout p { margin: 3px 0; }
+  .fixed-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; }
+  .fixed-card { border: 1px solid var(--rule-soft); background: var(--bg-surface); padding: 12px 18px; }
+  .fixed-card h2 { font-size: 1.2rem; margin: 0 0 6px; }
+  .fixed-card p { margin: 4px 0; }
+  .fixed-number { font-family: 'JetBrains Mono', monospace; font-size: .95rem; }
+  .fixed-result { border-top: 1px solid var(--rule-soft); padding-top: 7px; color: var(--blueprint); }
+  .fixed-caption { font-size: .9rem; color: var(--ink-soft); }
+  @media(max-width:650px) { .fixed-compare { grid-template-columns: 1fr; gap: 10px; } .fixed-number { font-size: .86rem; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · Attention · 参数与计算结果</p>
+<h1>冻结打分参数，仍要根据输入算权重</h1>
+<div class="fixed-callout"><p>固定 u = [1, 0]，打分规则就是：<b>取词元特征的第一个数</b>。下面两次计算使用同一个规则。</p></div>
+<div class="fixed-compare"><section class="fixed-card"><h2>输入 A</h2><p>同一个打分参数 u = [1, 0]</p><p class="fixed-number">h1 = [1, 0]；分数 = 1</p><p class="fixed-number">h2 = [0, 2]；分数 = 0</p><p class="fixed-number">h3 = [2, 2]；分数 = 2</p><p class="fixed-result">softmax 权重<br>[0.245, 0.090, 0.665]</p></section><section class="fixed-card"><h2>输入 B</h2><p>同一个打分参数 u = [1, 0]</p><p class="fixed-number">h1 = [2, 0]；分数 = 2</p><p class="fixed-number">h2 = [1, 2]；分数 = 1</p><p class="fixed-number">h3 = [0, 2]；分数 = 0</p><p class="fixed-result">softmax 权重<br>[0.665, 0.245, 0.090]</p></section></div>
+<p class="fixed-caption">输入特征变化，分数和 softmax 权重可以变化。这里没有更新 u，也没有重新训练。</p>
+<p><b>图中的 Attention 方框包含三个步骤：</b></p>
+<div class="paper-steps">
+  <div class="paper-step"><p><b>① FC 打分</b></p><p class="detail">每个词元向量变成一个分数 eᵢ。FC 的参数 u 由训练学习。</p></div>
+  <div class="paper-step"><p><b>② softmax</b></p><p class="detail">把这一句的有效词元分数变成分配比例 αᵢ。softmax 本身没有待训练的参数。</p></div>
+  <div class="paper-step"><p><b>③ 加权汇总</b></p><p class="detail">q = Σᵢ αᵢhᵢ。按刚算出的比例，汇总为整句查询向量。</p></div>
+</div>
+<div class="paper-question"><p>回到输入 A，只把第二个词元的特征改为 [3, 2]，打分参数仍是 [1, 0]：它的分数会从 0 变成多少？其他词元分数不变时，它的 softmax 权重会增大还是减小？</p></div>
+<footer class="paper-footer">来源：ICCV 原版 <a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L44" target="_blank" rel="noopener">FC 打分器</a>与<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L183-L196" target="_blank" rel="noopener">三步汇总过程</a>。两组特征为教学设定；展示数值由脚本计算，权重保留三位小数。</footer>

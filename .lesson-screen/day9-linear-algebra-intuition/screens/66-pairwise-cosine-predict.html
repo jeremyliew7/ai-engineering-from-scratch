@@ -1,0 +1,17 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 练习 3：寻找最相似的一对</p>
+<h1>每对只比较一次，保留最大的余弦相似度</h1>
+<div class="ls-card"><pre>rng = np.random.default_rng(42)
+vectors = rng.standard_normal((5, 50))
+best_score = -float("inf")
+best_pair = None
+
+for i in range(len(vectors)):
+    for j in range(i + 1, len(vectors)):
+        a, b = vectors[i], vectors[j]
+        score = (a @ b) / (np.linalg.norm(a) * np.linalg.norm(b))
+        if score &gt; best_score:
+            best_score = score
+            best_pair = (i, j)</pre></div>
+<p>每行是一个 50 维向量。固定随机种子便于复现。本例只练习数值比较；随机向量并不代表真实词语含义。</p>
+<p>best_score 从负无穷开始，以便接受第一个有效分数。j 从 i + 1 开始，排除自身并避免重复比较。</p>
+<div class="ls-question" data-question="pairwise-cosine"><p class="ls-prompt">i = 1 时，j 取哪些值？五个向量一共比较多少对？如果 best_score 初始化为 0，而所有候选相似度都是负数，会发生什么？</p></div>

@@ -1,0 +1,11 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 矩阵转置</p>
+<h1>原来的列，变成新的行</h1>
+<p>T = Aᵀ 时，T[i][j] = A[j][i]。m×n 矩阵转置后变成 n×m；只是重排元素，不进行乘法。</p>
+<div class="ls-card"><pre>def transpose(self):
+    return Matrix([
+        [self.rows[j][i] for j in range(self.shape[0])]
+        for i in range(self.shape[1])
+    ])</pre></div>
+<p>外层 i 遍历原矩阵的列，每一列生成一个新行；内层 j 遍历原矩阵的行，取出这一列的各个元素。返回新 Matrix，原矩阵不变。</p>
+<div class="ls-question" data-question="transpose-code"><pre>A = Matrix([[1, 2, 3], [4, 5, 6]])
+T = A.transpose()</pre><p class="ls-prompt">T.rows 和 T.shape 分别是什么？i = 1 时，内层列表依次取出哪两个元素？</p><p>先在聊天中预测，再运行完整 WSL 代码。</p></div>

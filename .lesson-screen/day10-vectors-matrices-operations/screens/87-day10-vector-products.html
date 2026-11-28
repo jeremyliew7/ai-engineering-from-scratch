@@ -1,0 +1,10 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · 标量乘法与点积</p>
+<h2>同样有乘法，返回值不同</h2>
+<div class="ls-compare">
+<div class="ls-card"><p class="ls-card-label">标量乘法 · 返回 Vector</p><pre><code>def __mul__(self, scalar):
+    return Vector([x * scalar for x in self.data])</code></pre><p>每个分量乘同一个数，保留各分量。</p></div>
+<div class="ls-card"><p class="ls-card-label">点积 · 返回一个数</p><pre><code>def dot(self, other):
+    return sum(a * b for a, b in zip(self.data, other.data))</code></pre><p>对应分量相乘，再用 sum 汇总。</p></div>
+</div>
+<div class="ls-question" data-question="day10-vector-products"><p class="ls-prompt">v = Vector([3,4])，w = Vector([1,2])。print(v * 2) 与 print(v.dot(w)) 分别输出什么？</p></div>
+<p class="ls-note">预测题，尚未运行。本类的 * 只实现标量乘法；点积使用 .dot(...)。</p>

@@ -1,0 +1,56 @@
+<style>
+  .paper-focus { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #video-view { max-width: 520px; }
+  .paper-route { padding: 8px 14px; border-left: 3px solid var(--blueprint); background: var(--blueprint-tint); margin: 10px 0; }
+  .paper-route p { margin: 3px 0; }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · Figure 2 · 继承分支的视频侧</p>
+<h1>学生怎样得到自己的逐帧特征？</h1>
+<p class="paper-intro">沿着灰色 CNN、FC，进入粉色的 Transformer、FC。本轮只走视频这一侧，下一步再看查询文字。</p>
+<div class="paper-controls" aria-label="原图视图选择">
+  <button type="button" id="view-full" aria-pressed="true">完整图 2</button>
+  <button type="button" id="view-video" aria-pressed="false">放大视频侧</button>
+</div>
+<figure class="paper-figure">
+  <div class="image-wrap" id="full-view"><img src="{{FIGURE2}}" alt="原论文图 2，蓝色外框定位灰色 CNN 和 FC，以及粉色继承分支的 Transformer、FC 和逐帧特征。"/>{{FIGURE2_FOCUS}}</div>
+  <div class="image-wrap" id="video-view" hidden><img src="{{VIDEO}}" alt="学生视频侧局部：CNN 与 FC 之后分为粉色继承路径和绿色探索路径，蓝框标出本轮的继承路径。"/>{{VIDEO_FOCUS}}</div>
+  <figcaption>原论文图 2，PDF 第 3 页。蓝框沿灰色输入模块与粉色继承路径标出本轮位置。</figcaption>
+</figure>
+<div class="paper-steps">
+  <div class="paper-step"><p class="step-title"><b>① CNN：描述每帧画面</b></p><p class="detail">先为每帧提取基础视觉特征。到了训练代码这里，它们已经作为 <code>frame_video_feat</code> 传入。</p></div>
+  <div class="paper-step"><p class="step-title"><b>② FC、Transformer、FC</b></p><p class="detail">FC 对特征做可学习的映射。Transformer 让每一帧参考同段视频里的其他帧，加入视频上下文。</p></div>
+  <div class="paper-step"><p class="step-title"><b>③ 仍然每帧一个向量</b></p><p class="detail">输出是学生的帧特征 f<sub>1</sub><sup>s</sup>、f<sub>2</sub><sup>s</sup>、…、f<sub>k</sub><sup>s</sup>。接下来才与学生的查询特征比较。</p></div>
+</div>
+<div class="paper-route"><p><b>这一段加入的东西：</b>学生描述某一帧时，可以结合它在视频中的上下文。</p></div>
+<div class="paper-question"><p>保持同一张画面和它的位置不变，只换掉前后帧。经过这里的 Transformer 后，这一帧的特征有没有可能改变？为什么？</p></div>
+<details class="paper-code"><summary>对照官方代码：继承分支的视频编码</summary>
+  <pre><code>B_encoded_frame_feat = self.encode_input(
+    frame_video_feat, video_mask,
+    self.B_frame_input_proj,
+    self.B_frame_encoder,
+    self.B_frame_pos_embed
+)
+B_encoded_frame_feat = self.B_mapping_linear(B_encoded_frame_feat)</code></pre>
+  <p>这个版本用 <code>B</code> 命名继承分支。<code>B_frame_input_proj</code> 对应输入 FC，<code>B_frame_encoder</code> 对应 Transformer，<code>B_mapping_linear</code> 对应输出 FC。</p>
+  <p><code>B_frame_pos_embed</code> 提供帧位置信息。这里只核对模块与数据流，尚未运行这段代码。</p>
+</details>
+<footer class="paper-footer">来源：Zotero 英文附件 HLEE742H，图 2 与第 3.2.1 节式 2；<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L156-L165" target="_blank" rel="noopener">ICCV 原版 encode_context</a>。原图保持原样，中文说明及定位外框由导师添加，未经论文及课程作者审阅。</footer>
+<script>
+  (() => {
+    const full = document.getElementById('full-view');
+    const video = document.getElementById('video-view');
+    const fullButton = document.getElementById('view-full');
+    const videoButton = document.getElementById('view-video');
+    function show(view, notify = false) {
+      const zoom = view === 'video';
+      full.hidden = zoom;
+      video.hidden = !zoom;
+      fullButton.setAttribute('aria-pressed', String(!zoom));
+      videoButton.setAttribute('aria-pressed', String(zoom));
+      if (notify && window.lessonScreen) window.lessonScreen.send({ type: 'part', part: view, label: zoom ? '放大继承分支视频侧' : '完整图 2' });
+    }
+    fullButton.addEventListener('click', () => show('full', true));
+    videoButton.addEventListener('click', () => show('video', true));
+    show(new URLSearchParams(location.search).get('view') === 'video' ? 'video' : 'full');
+  })();
+</script>

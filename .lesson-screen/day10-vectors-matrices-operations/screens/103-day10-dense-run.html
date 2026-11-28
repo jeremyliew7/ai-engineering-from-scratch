@@ -1,0 +1,9 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · 运行全连接层</p>
+<h2>验证加权和、偏置与激活</h2>
+<pre class="ls-code"><code>pre_activation = weights.matmul(inputs) + bias
+output = relu_matrix(pre_activation)
+print("激活前:", pre_activation.data)
+print("激活后:", output.data)
+print("输出形状:", output.shape)</code></pre>
+<div class="ls-card"><p class="ls-card-label">已完成的手算</p><p>激活前：0.4、−0.7。</p><p>ReLU 后：0.4、0。形状为 (2,1)。</p></div>
+<p class="ls-note">等待 WSL 实际运行。二进制浮点表示可能产生小数尾差。</p>

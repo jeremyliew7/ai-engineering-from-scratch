@@ -1,0 +1,32 @@
+<p class="ls-eyebrow">Day12 · 01/09 Information Theory · KL 的差值与方向</p>
+<p class="ls-lead">KL：扣除 P 自身的不确定性，剩下分布不匹配的额外成本。</p>
+<ol class="ls-rail"><li class="is-done">概率短测</li><li class="is-done">完整中文教材</li><li class="is-done">熵与交叉熵</li><li class="is-now">KL 与代码</li><li>返回 DL-DKD</li></ol>
+<div class="ls-chips">
+  <span class="ls-chip">H(P) <b>1.5 bit</b></span>
+  <span class="ls-chip">H(P,Q) <b>1.75 bit</b></span>
+  <span class="ls-chip">KL(P ‖ Q) <b>0.25 bit</b></span>
+</div>
+<section class="ls-card">
+  <p class="ls-card-label">从刚才的差值出发</p>
+  <p>KL(P ‖ Q) = H(P,Q) − H(P)</p>
+  <p>= Σ p(x) [−log₂ q(x) + log₂ p(x)]</p>
+  <p>= Σ p(x) log₂[p(x) / q(x)]</p>
+  <p>P 决定加权频率。Q 是用来评价 P 所产生结果的分布。</p>
+</section>
+<section class="ls-card">
+  <p class="ls-card-label">沿用 P = [1/2, 1/4, 1/4]，Q = [1/4, 1/4, 1/2]</p>
+  <table class="ls-vars">
+    <tr><th>结果</th><th>p / q</th><th>log₂(p / q)</th><th>乘上 p 后</th></tr>
+    <tr><td>1</td><td>2</td><td>1</td><td>0.5 bit</td></tr>
+    <tr><td>2</td><td>1</td><td>0</td><td>0 bit</td></tr>
+    <tr><td>3</td><td>1/2</td><td>−1</td><td>−0.25 bit</td></tr>
+  </table>
+  <p>合计：0.5 + 0 − 0.25 = 0.25 bit。</p>
+  <p>单项可以为负；对于合法分布，总 KL 非负。</p>
+</section>
+<section class="ls-card">
+  <p class="ls-card-label">把含义说清楚</p>
+  <p>1. 若 Q 完全变成 P，H(P,Q) 和 KL(P ‖ Q) 分别是多少？为什么？</p>
+  <p>2. 若把方向改成 KL(Q ‖ P)，求和时外面的权重来自哪份分布，对数里的比值是什么？</p>
+</section>
+<p class="ls-note">表中数值已按本轮 P、Q 实算。请在聊天作答，第 2 题只写结构，不必计算。</p>

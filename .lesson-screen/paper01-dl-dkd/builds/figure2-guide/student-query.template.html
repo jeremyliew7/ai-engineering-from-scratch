@@ -1,0 +1,64 @@
+<style>
+  .paper-focus { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .image-wrap { max-width: 700px; }
+  #query-view { max-width: 410px; }
+  .paper-steps { margin: 8px 0; }
+  .query-example { padding: 8px 14px; border-left: 3px solid var(--blueprint); background: var(--blueprint-tint); }
+  .query-example p { margin: 3px 0; }
+  .query-numbers { font-family: 'JetBrains Mono', monospace; font-size: .95rem; }
+  .paper-code pre { white-space: pre-wrap; overflow-x: auto; }
+  @media(max-width:650px) { .query-numbers { font-size: .83rem; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · Figure 2 · 继承分支的文字侧</p>
+<h1>一句查询，怎样变成一个向量？</h1>
+<p class="paper-intro">从右侧的 RoBERTa 往左，经过 FC、粉色 Transformer，最后到 Attention。</p>
+<div class="paper-controls" aria-label="原图视图选择">
+  <button type="button" id="view-full" aria-pressed="true">完整图 2</button>
+  <button type="button" id="view-query" aria-pressed="false">放大文字侧</button>
+</div>
+<figure class="paper-figure">
+  <div class="image-wrap" id="full-view"><img src="{{FIGURE2}}" alt="原论文图 2，蓝框标出灰色 RoBERTa 和 FC，再向左到粉色 Transformer、Attention 和查询向量。"/>{{FIGURE2_FOCUS}}</div>
+  <div class="image-wrap" id="query-view" hidden><img src="{{QUERY}}" alt="学生文字侧局部，从右往左经过 RoBERTa、FC、Transformer、Attention，输出一个查询向量。"/>{{QUERY_FOCUS}}</div>
+  <figcaption>原论文图 2，PDF 第 3 页。蓝框标出本轮的文字路径。</figcaption>
+</figure>
+<div class="paper-steps">
+  <div class="paper-step"><p><b>① RoBERTa 与 FC</b></p><p class="detail">RoBERTa 提取各词元的特征，FC 将它们映射为学生使用的表示。词元可先理解为文字片段。</p></div>
+  <div class="paper-step"><p><b>② Transformer</b></p><p class="detail">让词元结合句子中的上下文进一步加工。此时仍然是每个词元一个向量。</p></div>
+  <div class="paper-step"><p><b>③ Attention 汇总</b></p><p class="detail">给各词元分配权重，再加权相加，得到整句查询的一个向量 q<sup>s</sup>。</p></div>
+</div>
+<div class="query-example">
+  <p><b>教学例子：</b>假设 Transformer 输出三个词元向量，Attention 权重对应这三个词元。</p>
+  <p class="query-numbers">h₁ = [1, 0]；h₂ = [0, 2]；h₃ = [2, 2]</p>
+  <p class="query-numbers">q = 0.2 h₁ + 0.3 h₂ + 0.5 h₃</p>
+  <p class="query-numbers">第一个数：0.2×1 + 0.3×0 + 0.5×2 = {{FIRST}}</p>
+</div>
+<div class="paper-question"><p>整句查询向量 q = [{{FIRST}}, ?]。你来算第二个数，并写出完整向量。</p></div>
+<details class="paper-code"><summary>对照官方代码：词元特征与整句特征</summary>
+  <pre><code>B_encoded_query = self.encode_input(
+    query_feat, query_mask, self.B_query_input_proj,
+    self.B_query_encoder, self.B_query_pos_embed
+)
+B_video_query = self.get_modularized_queries(
+    B_encoded_query, query_mask, t=False
+)</code></pre>
+  <p><code>query_feat</code> 已是预提取的文字特征。第一段得到各词元的学生特征，第二段通过 Attention 汇总出整句特征；内部用 softmax 得到词元权重，再做加权求和。</p>
+</details>
+<footer class="paper-footer">来源：原论文图 2、第 3.2.1 节式 3；<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L143-L147" target="_blank" rel="noopener">官方 encode_query</a> 与 <a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L183-L196" target="_blank" rel="noopener">Attention 汇总</a>。数值为教学设定，已计算展示的坐标。中文讲解与蓝框由导师添加。</footer>
+<script>
+(() => {
+  const full = document.getElementById('full-view');
+  const query = document.getElementById('query-view');
+  const fullButton = document.getElementById('view-full');
+  const queryButton = document.getElementById('view-query');
+  function show(view, notify=false) {
+    const zoom = view === 'query';
+    full.hidden = zoom; query.hidden = !zoom;
+    fullButton.setAttribute('aria-pressed', String(!zoom));
+    queryButton.setAttribute('aria-pressed', String(zoom));
+    if (notify && window.lessonScreen) window.lessonScreen.send({type:'part', part:view, label: zoom ? '放大继承分支文字侧' : '完整图 2'});
+  }
+  fullButton.addEventListener('click', () => show('full', true));
+  queryButton.addEventListener('click', () => show('query', true));
+  show(new URLSearchParams(location.search).get('view') === 'query' ? 'query' : 'full');
+})();
+</script>

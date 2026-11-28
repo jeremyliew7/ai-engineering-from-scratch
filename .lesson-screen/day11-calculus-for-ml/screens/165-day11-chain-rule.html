@@ -1,0 +1,14 @@
+<p class="ls-eyebrow">Day11 · 01/04 面向机器学习的微积分 · 链式法则</p>
+<h2>参数经过两层计算，损失会怎么变？</h2>
+<div class="ls-card">
+  <p class="ls-card-label">前向计算 · 当前 w = 1</p>
+  <table class="ls-vars">
+    <thead><tr><th scope="col">参数</th><th scope="col">预测 u = 3w + 1</th><th scope="col">损失 L = u²</th></tr></thead>
+    <tbody><tr><td>w = 1</td><td>u = 4</td><td>L = 16</td></tr></tbody>
+  </table>
+</div>
+<div class="ls-card">
+  <p class="ls-card-label">反向计算</p>
+  <p>L 对 w 的变化率 = L 对 u 的变化率 × u 对 w 的变化率。</p>
+  <p>在当前点，两段的局部斜率各是多少？L 对 w 的导数是多少？</p>
+</div>

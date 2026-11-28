@@ -1,0 +1,3 @@
+<h2>三维旋转：先找转轴</h2><p>想象桌面是 xy 平面，z 轴竖直向上。点 (1, 0, 0) 在桌面上，位于原点沿 x 轴一格的位置。</p><pre>point_3d = np.array([1.0, 0.0, 0.0])
+rotated_z = rotation_3d_z(np.pi / 2) @ point_3d
+rotated_x = rotation_3d_x(np.pi / 2) @ point_3d</pre><p>绕 z 轴按右手规则旋转 90°，正 x 方向转向正 y 方向。绕 x 轴旋转时，x 轴上的点保持原位。</p><p>两行代码分别得到哪个三维坐标？</p>

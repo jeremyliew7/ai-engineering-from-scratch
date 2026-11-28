@@ -1,0 +1,4 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 扩展练习：动量</p>
+<h2>保留上一轮移动的一部分</h2>
+<div class="ls-card"><pre><code>v = momentum * v - lr * grad
+x = x + v</code></pre><p>v 表示本轮移动量。momentum 决定保留多少上一轮移动量；−lr * grad 是当前梯度带来的新贡献。</p><p>手算教学例：上一轮 v=−0.2，momentum=0.9，当前 grad=1，lr=0.1，当前位置 x=2。</p><p>新的 v 是多少？更新后的 x 是多少？</p></div>

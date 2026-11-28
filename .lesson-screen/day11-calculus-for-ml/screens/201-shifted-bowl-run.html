@@ -1,0 +1,12 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 练习 2：运行验证</p>
+<h2>从 (0,0) 走向 (3,−1)</h2>
+<div class="ls-card"><p>已独立推导：梯度为 (2(x−3), 2(y+1))，起点梯度为 (−6,2)，学习率 0.1 的第一步为 (0.6,−0.2)。</p>
+<pre><code>def f(point):
+    x, y = point
+    return (x - 3)**2 + (y + 1)**2
+
+point, history = gradient_descent_nd(
+    f, [0.0, 0.0], lr=0.1, steps=100
+)</code></pre>
+<p>复用课程函数，它在内部用数值差分估计梯度。history 的每一项是 (step, 更新后的坐标, 更新后的损失)。</p>
+<p>运行聊天中的完整命令。检查第 1 步是否接近手算结果，以及最后的位置和损失。</p></div>

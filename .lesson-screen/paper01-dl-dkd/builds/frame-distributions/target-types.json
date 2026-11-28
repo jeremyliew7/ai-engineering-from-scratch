@@ -1,0 +1,23 @@
+{
+  "teacher": [
+    0.10000000000000002,
+    0.8,
+    0.10000000000000002
+  ],
+  "hardTarget": [
+    0,
+    1,
+    0
+  ],
+  "studentScores": [
+    0,
+    0.9169934957341145,
+    0
+  ],
+  "student": [
+    0.009999999999999995,
+    0.98,
+    0.009999999999999995
+  ],
+  "kind": "synthetic teaching example, not a model experiment"
+}

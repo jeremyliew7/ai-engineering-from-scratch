@@ -1,0 +1,37 @@
+<p class="ls-eyebrow">Day12 · 01/09 Information Theory · 联合熵与对称性</p>
+<p class="ls-lead">把分组和编号一起确定，需要多少信息？</p>
+<ol class="ls-rail"><li class="is-done">熵与 KL</li><li class="is-now">互信息</li><li>分类损失与困惑度</li><li>代码练习</li><li>返回 DL-DKD</li></ol>
+<section class="ls-card">
+  <p class="ls-card-label">沿用 8 张等可能的编号卡</p>
+  <p>X 是所在组，Y 是编号。H(X) = 1 bit，H(Y) = 3 bit。</p>
+  <p>你已算出：H(Y|X) = 2 bit，I(X;Y) = 1 bit。</p>
+</section>
+<div class="ls-grid">
+  <section class="ls-card">
+    <p class="ls-card-label">先分组，再编号</p>
+    <p>先确定 X：1 bit。</p>
+    <p>已知 X，再确定 Y：2 bit。</p>
+    <p>合计 H(X,Y) = 1 + 2 = 3 bit。</p>
+  </section>
+  <section class="ls-card">
+    <p class="ls-card-label">先编号，再分组</p>
+    <p>先确定 Y：3 bit。</p>
+    <p>编号已经决定组，不再有组的不确定性。</p>
+    <p>合计 H(X,Y) = 3 + 0 = 3 bit。</p>
+  </section>
+</div>
+<section class="ls-card">
+  <p class="ls-card-label">联合熵 · 两个变量整体的不确定性</p>
+  <p>H(X,Y) = H(X) + H(Y|X) = H(Y) + H(X|Y)</p>
+  <p>互信息：I(X;Y) = H(X) + H(Y) − H(X,Y) = 1 + 3 − 3 = 1 bit。</p>
+  <p>交换 X、Y，最后一个式子不变，因此 I(X;Y) = I(Y;X)。</p>
+  <p>知道组能减少编号的 1 bit 不确定性；知道编号也能消除组的 1 bit 不确定性。</p>
+</section>
+<section class="ls-card">
+  <p class="ls-card-label">换成独立变量</p>
+  <p>仍然等概率抽 8 张卡之一，编号为 Y。另抛一枚独立公平硬币，结果为 Z。</p>
+  <p>已知 H(Y) = 3 bit，H(Z) = 1 bit。</p>
+  <p>1. 联合熵 H(Y,Z) 是多少 bit？</p>
+  <p>2. 互信息 I(Y;Z) 是多少 bit？为什么？</p>
+</section>
+<p class="ls-note">卡片与硬币均为教学设定。请在聊天集中作答。</p>

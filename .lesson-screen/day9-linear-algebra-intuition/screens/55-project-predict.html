@@ -1,0 +1,10 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 投影函数</p>
+<h1>先算倍数，再构造投影向量</h1>
+<div class="ls-card"><pre>def project(a, b):
+    scalar = a.dot(b) / b.dot(b)
+    return Vector([scalar * x for x in b.components])</pre></div>
+<p>把 a 投影到 b 张成的直线上。scalar 是缩放 b 的系数；b.dot(b) 是 b 的长度平方。列表推导式计算每个分量，Vector(...) 创建并返回新向量，a 和 b 不变。</p>
+<p>b 必须是非零向量；课程这段代码没有显式检查，传入零向量会除以零。</p>
+<div class="ls-question" data-question="project-code"><pre>a = Vector([3, 1])
+b = Vector([1, 1])
+p = project(a, b)</pre><p class="ls-prompt">scalar 是多少？列表推导式生成什么？p 是什么类型，p.components 是什么？如果把 b 换成 [2, 2]，scalar 和最终投影分别会怎样变化？</p></div>

@@ -1,0 +1,10 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · 行列式</p>
+<h2>2×2 行列式：ad − bc</h2>
+<div class="ls-card"><pre><code>[[a, b],
+ [c, d]]</code></pre><p>det(A) = a × d − b × c</p></div>
+<pre class="ls-code"><code>if self.shape == (2, 2):
+    return self.data[0][0] * self.data[1][1] - self.data[0][1] * self.data[1][0]</code></pre>
+<p>行列式的绝对值是面积缩放倍数；符号表示定向是否翻转。行列式为零，说明二维面积被压成零，矩阵不可逆。</p>
+<div class="ls-question" data-question="day10-det-zero"><pre><code>A = [[1, 2], [3, 4]]
+B = [[1, 2], [2, 4]]</code></pre><p class="ls-prompt">分别计算 det(A)、det(B)。哪个矩阵不可逆？</p></div>
+<p class="ls-note">手算预测，尚未运行。这里讨论方阵的普通逆。</p>

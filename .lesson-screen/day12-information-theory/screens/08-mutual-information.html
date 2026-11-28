@@ -1,0 +1,27 @@
+<p class="ls-eyebrow">Day12 · 01/09 Information Theory · 互信息与条件熵</p>
+<p class="ls-lead">知道 X 之后，关于 Y 少了多少不确定性？</p>
+<ol class="ls-rail"><li class="is-done">熵与 KL</li><li class="is-now">互信息</li><li>分类损失与困惑度</li><li>代码练习</li><li>返回 DL-DKD</li></ol>
+<section class="ls-card">
+  <p class="ls-card-label">先建立直觉</p>
+  <p>Y 是一枚公平硬币的结果：正面或反面各占 1/2。</p>
+  <p>不知道任何线索时，H(Y) = 1 bit。</p>
+</section>
+<div class="ls-grid">
+  <section class="ls-card">
+    <p class="ls-card-label">情形 A · 完全准确的线索</p>
+    <p>看见正面就发“红”，看见反面就发“蓝”。</p>
+    <p>X 是你收到的颜色消息。</p>
+  </section>
+  <section class="ls-card">
+    <p class="ls-card-label">情形 B · 无关的线索</p>
+    <p>X 是另一枚独立公平硬币的结果。</p>
+    <p>这枚硬币与 Y 没有关系。</p>
+  </section>
+</div>
+<section class="ls-card">
+  <p class="ls-card-label">先回答，再写公式</p>
+  <p>分别对 A、B 判断：</p>
+  <p>1. 知道 X 后，关于 Y 还剩多少不确定性：0 bit 还是 1 bit？</p>
+  <p>2. 这条线索帮你消除了多少不确定性？</p>
+</section>
+<p class="ls-note">以上为离散变量的教学设定。请在聊天集中回答两个情形。</p>

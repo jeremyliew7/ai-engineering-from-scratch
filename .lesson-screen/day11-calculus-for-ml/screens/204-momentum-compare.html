@@ -1,0 +1,4 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 动量实验</p>
+<h2>比较实际步数，不预设动量一定更快</h2>
+<div class="ls-card"><p>课程练习函数 f(x)=x⁴−3x²，梯度为 4x³−6x。</p><p>统一起点 x=0.5、学习率 0.01、最多 5000 步。比较 momentum=0 和 0.9。</p><pre><code>v = momentum * v - lr * grad
+x = x + v</code></pre><p>停止条件：当前梯度绝对值和上一轮移动量绝对值都小于 1e-6。动量为 0 时，上式就是普通梯度下降。</p><p>运行聊天里的命令，观察两种方法的 steps、最终 x、loss 和 converged。</p></div>

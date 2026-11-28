@@ -1,0 +1,13 @@
+<p class="ls-eyebrow">Day9 · 01/01 · QR 分解</p>
+<h1>Q 保存正交方向，R 保存重建系数</h1>
+<p>教学例子：v₁ = [1,0,0]ᵀ，v₂ = [1,1,0]ᵀ，v₃ = [1,2,3]ᵀ。</p>
+<div class="ls-card"><pre>u₁ = [1,0,0]ᵀ，u₂ = [0,1,0]ᵀ，u₃ = [0,0,1]ᵀ
+
+v₁ = u₁
+v₂ = u₁ + u₂
+v₃ = u₁ + 2u₂ + 3u₃
+
+A = [v₁ v₂ v₃]，Q = [u₁ u₂ u₃]
+A = QR</pre></div>
+<p>R 的第 j 列记录重建 vⱼ 所需的系数。这个例子中 Q 恰好是单位矩阵，一般情况下不一定。</p>
+<div class="ls-question" data-question="qr-columns"><p class="ls-prompt">R 的三列分别是什么？把它们拼成完整的 3×3 矩阵。</p><p>请在聊天中回答。</p></div>

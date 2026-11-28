@@ -1,0 +1,16 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · Vector</p>
+<h2>把输入数据保存到向量对象</h2>
+<div class="ls-card"><pre><code>class Vector:
+    def __init__(self, data):
+        self.data = list(data)
+        self.size = len(self.data)
+
+    def __repr__(self):
+        return f"Vector({self.data})"</code></pre></div>
+<p>list(data) 创建一个新的列表；size 记录元素个数；__repr__ 定义对象的文字表示。</p>
+<div class="ls-question" data-question="day10-vector-copy"><p class="ls-prompt">先预测这段代码的两个打印结果：</p><pre><code>values = [3, 4]
+v = Vector(values)
+values[0] = 99
+print(v)
+print(v.size)</code></pre></div>
+<p class="ls-note">尚未运行。请在聊天中回答，再在 WSL 验证。</p>

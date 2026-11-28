@@ -1,0 +1,13 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 矩阵乘向量</p>
+<h1>外层遍历行，内层计算点积</h1>
+<div class="ls-card"><pre>def __matmul__(self, other):
+    return Vector([
+        sum(self.rows[i][j] * other.components[j]
+            for j in range(self.shape[1]))
+        for i in range(self.shape[0])
+    ])</pre></div>
+<p>当前只实现 Matrix @ Vector。M @ v 调用 M.__matmul__(v)。i 是行索引，j 是列索引；每行产生一个输出分量，再构造新的 Vector。</p>
+<p>本例假设矩阵非空且各行等长，输入向量维数等于矩阵列数。</p>
+<div class="ls-question" data-question="matvec-code"><pre>M = Matrix([[1, 2, 3], [4, 5, 6]])
+v = Vector([1, 0, -1])
+result = M @ v</pre><p class="ls-prompt">i 和 j 分别遍历哪些值？result.components 是什么？result.dim 为什么等于矩阵行数？</p><p>先在聊天中预测，再运行完整 WSL 代码。</p></div>

@@ -1,0 +1,18 @@
+<p class="ls-eyebrow">Day11 · 01/04 面向机器学习的微积分 · Jacobian</p>
+<h2>两个输入、三个输出，怎么记录斜率？</h2>
+<div class="ls-card">
+  <p class="ls-card-label">输入 (x₁, x₂) = (1, 2)</p>
+  <table class="ls-vars">
+    <thead><tr><th scope="col">输出</th><th scope="col">公式</th><th scope="col">当前值</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">z₁</th><td>x₁ + 2x₂</td><td>5</td></tr>
+      <tr><th scope="row">z₂</th><td>3x₂</td><td>6</td></tr>
+      <tr><th scope="row">z₃</th><td>x₁ − x₂</td><td>−1</td></tr>
+    </tbody>
+  </table>
+  <p>Jacobian 每行对应一个输出，每列对应一个输入。</p>
+</div>
+<div class="ls-card">
+  <p class="ls-card-label">预测</p>
+  <p>只把 x₂ 增加 0.1。三个输出各变了多少？把变化量除以 0.1，写出 Jacobian 的第二列。</p>
+</div>

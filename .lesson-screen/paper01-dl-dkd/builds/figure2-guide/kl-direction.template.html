@@ -1,0 +1,49 @@
+<style>
+  .direction-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:12px 0; }
+  .direction-card { border:1px solid var(--rule-soft); background:var(--bg-surface); padding:12px 18px; }
+  .direction-card h2 { font-size:1.15rem; margin:0 0 8px; }
+  .direction-card p { margin:6px 0; }
+  .direction-card img { display:block; width:100%; height:auto; max-width:500px; margin:10px auto; }
+  .direction-formula { color:var(--blueprint); font-size:1.2rem; }
+  .direction-card pre { font-size:.88rem; white-space:pre-wrap; padding:10px; border:1px solid var(--rule-soft); }
+  .direction-note { font-size:.88rem; color:var(--ink-soft); }
+  .direction-verdict { border-left:3px solid var(--blueprint); background:var(--blueprint-tint); padding:10px 14px; margin:12px 0; }
+  .direction-verdict p { margin:4px 0; }
+  .direction-table { width:100%; border-collapse:collapse; margin:8px 0; }
+  .direction-table th,.direction-table td { padding:8px 12px; text-align:left; border-bottom:1px solid var(--rule-soft); }
+  @media(max-width:650px) { .direction-grid { grid-template-columns:1fr; gap:10px; } .direction-formula { font-size:1.05rem; } .direction-table { font-size:.88rem; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · KL 方向 · 论文与实现对照</p>
+<h1>与代码一致，应当把老师写在 KL 前面</h1>
+<p>上一题判断正确：S = T 时，这个 KL 项为 0；它不会额外比较老师和学生的特征向量。</p>
+<p class="direction-note">下文用 T、S 表示归一化后的老师、学生概率分布；代码通过温度缩放和 softmax 从余弦分数得到它们。</p>
+<div class="direction-grid">
+  <section class="direction-card">
+    <h2>原论文公式 5：学生在前</h2>
+    <img src="{{EQUATION5}}" alt="原论文公式 5：Lc = DKL(Cs || Ct) = 对各帧求和 Csi log(Csi / Cti)。"/>
+    <p class="direction-formula">KL(S ∥ T) = Σᵢ Sᵢ log(Sᵢ / Tᵢ)</p>
+    <p>KL 记号与后面的求和展开一致，都按学生的概率加权。</p>
+    <p class="direction-note">原文截取：PDF 第 4 页，印刷页 11305。</p>
+  </section>
+  <section class="direction-card">
+    <h2>官方 ICCV 代码：老师在前</h2>
+    <pre><code># 用 logS、T 代指官方变量
+F.kl_div(logS, T, reduction='sum')</code></pre>
+    <p>PyTorch 默认逐项计算：</p>
+    <p>Tᵢ × (log Tᵢ − log Sᵢ)</p>
+    <p class="direction-formula">结果是 KL(T ∥ S)</p>
+    <p class="direction-note">函数参数的先后，与数学 KL 记号的先后不同。</p>
+  </section>
+</div>
+<div class="direction-verdict">
+  <p><b>已确认：</b>原文公式与官方代码的 KL 方向不一致。</p>
+  <p><b>读码采用：</b>KL(T ∥ S)。要让公式描述这份代码，就应改成老师在前。</p>
+  <p><b>判断边界：</b>KL(S ∥ T) 本身也是合法的分布差异指标；仅凭方向，不能断定作者一定写了笔误。</p>
+</div>
+<p>用一组新分布看区别：T = [0.8, 0.2]，S = [0.6, 0.4]。</p>
+<table class="direction-table"><thead><tr><th>方向</th><th>计算结果（自然对数）</th></tr></thead><tbody>
+  <tr><td>KL(T ∥ S)</td><td>{{FORWARD}}</td></tr>
+  <tr><td>KL(S ∥ T)</td><td>{{REVERSE}}</td></tr>
+</tbody></table>
+<p class="direction-note">两个方向在 S = T 时都为 0；分布不同时，数值和梯度通常不同，不能随意互换。</p>
+<footer class="paper-footer">来源：原论文式 5；<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L124-L126" target="_blank" rel="noopener">训练中的调用</a>、<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model_components.py#L79-L97" target="_blank" rel="noopener">KL 函数</a>、<a href="https://docs.pytorch.org/docs/2.15/generated/torch.nn.KLDivLoss.html" target="_blank" rel="noopener">PyTorch 计算定义</a>。例子由本地脚本计算。</footer>

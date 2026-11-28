@@ -1,0 +1,25 @@
+<p class="ls-eyebrow">Day9 · 01/01 · WSL 验证</p>
+<h1>点积与长度：运行核对</h1>
+<p>预测正确：a · b = −5，‖a‖ = 5，a · a = 25 = ‖a‖²。下面的输出尚待你在 WSL 中验证。</p>
+<div class="ls-card"><pre>python - &lt;&lt;'PY'
+class Vector:
+    def __init__(self, components):
+        self.components = list(components)
+        self.dim = len(self.components)
+
+    def dot(self, other):
+        return sum(a * b for a, b in zip(self.components, other.components))
+
+    def magnitude(self):
+        return sum(x**2 for x in self.components) ** 0.5
+
+
+a = Vector([3, 4])
+b = Vector([1, -2])
+
+print("a.dot(b) =", a.dot(b))
+print("a.magnitude() =", a.magnitude())
+print("a.dot(a) =", a.dot(a))
+print("a.magnitude() ** 2 =", a.magnitude() ** 2)
+PY</pre></div>
+<p>复制到 WSL 终端运行，完成后在聊天中说“check terminal”。本例为整数分量；浮点数据的同一数学关系可能存在舍入误差。</p>

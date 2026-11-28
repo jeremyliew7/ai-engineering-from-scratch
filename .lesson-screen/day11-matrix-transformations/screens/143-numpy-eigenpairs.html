@@ -1,0 +1,7 @@
+<h2>用 NumPy 读出特征向量</h2><pre>import numpy as np
+A = np.array([[2, 1], [1, 2]], dtype=float)
+eigenvalues, eigenvectors = np.linalg.eig(A)
+print(eigenvalues)
+print(eigenvectors)</pre><pre>[3.+0.j 1.+0.j]
+[[ 0.70710678+0.j -0.70710678+0.j]
+ [ 0.70710678+0.j  0.70710678+0.j]]</pre><p>每一列是一支单位箭头。eigenvalues[i] 与 eigenvectors[:, i] 配对。</p><p>要取特征值 1 对应的向量，应把 i 写成多少？与手写函数相比，np.linalg.eig 替你完成了哪些计算？</p>

@@ -1,0 +1,90 @@
+[
+  {
+    "line": 1,
+    "variables": {
+      "rank": 0,
+      "col": 0
+    }
+  },
+  {
+    "line": 2,
+    "variables": {
+      "rank": 0,
+      "col": 0,
+      "pivot": null
+    }
+  },
+  {
+    "line": 3,
+    "variables": {
+      "rank": 0,
+      "col": 0,
+      "row": 0,
+      "pivot": null
+    }
+  },
+  {
+    "line": 2,
+    "variables": {
+      "rank": 0,
+      "col": 0,
+      "row": 0,
+      "pivot": null
+    }
+  },
+  {
+    "line": 3,
+    "variables": {
+      "rank": 0,
+      "col": 0,
+      "row": 1,
+      "pivot": null
+    }
+  },
+  {
+    "line": 4,
+    "variables": {
+      "rank": 0,
+      "col": 0,
+      "row": 1,
+      "pivot": null
+    }
+  },
+  {
+    "line": 5,
+    "variables": {
+      "rank": 0,
+      "col": 0,
+      "row": 1,
+      "pivot": 1
+    }
+  },
+  {
+    "line": 6,
+    "variables": {
+      "rank": 0,
+      "col": 0,
+      "row": 1,
+      "pivot": 1
+    }
+  },
+  {
+    "line": 9,
+    "variables": {
+      "rank": 0,
+      "col": 0,
+      "row": 1,
+      "pivot": 1
+    }
+  },
+  {
+    "line": 0,
+    "variables": {
+      "rank": 0,
+      "col": 0,
+      "row": 1,
+      "pivot": 1,
+      "outcome": "已找到候选行，下一阶段交换行并消元"
+    }
+  }
+]

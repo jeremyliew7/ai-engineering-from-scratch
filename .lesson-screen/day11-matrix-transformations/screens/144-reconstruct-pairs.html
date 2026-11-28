@@ -1,0 +1,3 @@
+<h2>把 NumPy 的结果重新拼成 A</h2><pre>eigenvalues, V = np.linalg.eig(A)
+D = np.diag(eigenvalues)
+reconstructed = V @ D @ np.linalg.inv(V)</pre><p>V 的列顺序与 D 对角线上的特征值一一对应。本次第 0 列对应 3，第 1 列对应 1。</p><p>如果把 V 的两列交换，为了仍然重建同一个 A，D 的对角线应该怎样调整？</p>

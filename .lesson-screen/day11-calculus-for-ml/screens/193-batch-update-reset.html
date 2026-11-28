@@ -1,0 +1,18 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 一轮训练与下一轮</p>
+<h2>取平均，再更新一次参数</h2>
+<div class="ls-card"><p>手算示例：w=1，b=0，lr=0.01。两个样本的平均损失为 6.5，dw=−8，db=−5。</p>
+<pre><code>w -= lr * dw  # 1 − 0.01 × (−8) = 1.08
+b -= lr * db  # 0 − 0.01 × (−5) = 0.05</code></pre>
+<p>6.5 是更新前的平均损失。更新后的损失需要用新参数重新预测并计算。</p></div>
+<div class="ls-card"><h3>下一轮从这里开始</h3>
+<pre><code>for epoch in range(200):
+    total_loss = 0.0
+    dw = 0.0
+    db = 0.0
+    for x, y in zip(xs, ys):
+        pred = w * x + b
+        error = pred - y
+        total_loss += error ** 2
+        dw += 2 * error * x
+        db += 2 * error</code></pre>
+<p>为什么每轮开头把 total_loss、dw、db 清零，却不把 w、b 也重置为初始值？</p></div>

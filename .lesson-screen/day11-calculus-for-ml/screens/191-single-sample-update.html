@@ -1,0 +1,17 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 线性回归参数更新</p>
+<h2>预测偏低时，参数会往哪边调整？</h2>
+<div class="ls-card">
+<p>手算单样本：x=2，y=5；当前 w=1，b=0。</p>
+<table class="ls-vars">
+<tr><th>pred</th><td>2</td></tr>
+<tr><th>error</th><td>−3</td></tr>
+<tr><th>error ** 2</th><td>9</td></tr>
+<tr><th>dw</th><td>−12</td></tr>
+<tr><th>db</th><td>−6</td></tr>
+</table>
+<pre><code>lr = 0.01
+w -= lr * dw
+b -= lr * db</code></pre>
+<p>这一步只使用这个样本的梯度。课程完整循环会先对五个样本取平均。</p>
+</div>
+<div class="ls-card"><p>更新后的 w、b 各是多少？再用新参数预测 x=2，得到多少？</p></div>

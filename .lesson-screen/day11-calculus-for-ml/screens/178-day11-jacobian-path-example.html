@@ -1,0 +1,18 @@
+<p class="ls-eyebrow">Day11 · 01/04 面向机器学习的微积分 · 反向传播</p>
+<h2>只动一个输入，算三条路对损失的影响</h2>
+<div class="ls-card">
+  <p class="ls-card-label">示例 · 只把 x₁ 增加 0.1</p>
+  <table class="ls-vars">
+    <thead><tr><th scope="col">输出</th><th scope="col">输出变了多少</th><th scope="col">损失对输出的斜率</th><th scope="col">损失约变多少</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">z₁</th><td>+0.1</td><td>1</td><td>+0.1</td></tr>
+      <tr><th scope="row">z₂</th><td>0</td><td>2</td><td>0</td></tr>
+      <tr><th scope="row">z₃</th><td>+0.1</td><td>3</td><td>+0.3</td></tr>
+    </tbody>
+  </table>
+  <p>三条路合计约 +0.4。除以输入的步长 0.1，损失对 x₁ 的斜率是 4。</p>
+</div>
+<div class="ls-card">
+  <p class="ls-card-label">换 x₂ 试一次</p>
+  <p>只把 x₂ 增加 0.1，三个输出分别变化 +0.2、+0.3、−0.1。总损失约变多少？它对 x₂ 的斜率是多少？</p>
+</div>

@@ -1,0 +1,12 @@
+<p class="ls-eyebrow">Day10 · 01/02 · 两种乘法</p>
+<h2>相同的矩阵，两种不同的运算</h2>
+<div class="ls-grid">
+<div class="ls-card"><p class="ls-card-label">A</p><table><tr><td style="color:var(--blueprint)">1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></table></div>
+<div class="ls-card"><p class="ls-card-label">B</p><table><tr><td style="color:var(--blueprint)">5</td><td>6</td></tr><tr><td>7</td><td>8</td></tr></table></div>
+</div>
+<div class="ls-compare">
+<div class="ls-card"><h3>逐元素乘法 A * B</h3><p>同一位置相乘，每个结果保留在原位置。</p><table><tr><td style="color:var(--blueprint)">1 × 5</td><td>2 × 6</td></tr><tr><td>3 × 7</td><td>4 × 8</td></tr></table></div>
+<div class="ls-card"><h3>矩阵乘法 A @ B</h3><p>行与列做点积，每个结果包含乘积之和。</p><table><tr><td>19</td><td>22</td></tr><tr><td>43</td><td>50</td></tr></table></div>
+</div>
+<div class="ls-question" data-question="day10-mask"><p class="ls-prompt">一个 2×2 特征矩阵需要保留对角线元素，其他位置置零。使用掩码 [[1,0],[0,1]]，应选逐元素乘法还是矩阵乘法？</p><div class="ls-choices"><button class="ls-choice" data-choice="elementwise">逐元素乘法</button><button class="ls-choice" data-choice="matmul">矩阵乘法</button></div></div>
+<p class="ls-note">本页 * 和 @ 使用 NumPy 数组的运算约定。请在聊天中说明理由。</p>

@@ -1,0 +1,33 @@
+<p class="ls-eyebrow">Day12 · 01/09 Information Theory · 条件熵与互信息</p>
+<p class="ls-lead">条件熵看“还剩多少”，互信息看“减少多少”。</p>
+<ol class="ls-rail"><li class="is-done">熵与 KL</li><li class="is-now">互信息</li><li>分类损失与困惑度</li><li>代码练习</li><li>返回 DL-DKD</li></ol>
+<section class="ls-card">
+  <p class="ls-card-label">刚才两种线索</p>
+  <table class="ls-vars">
+    <tr><th>情形</th><th>原有 H(Y)</th><th>剩余 H(Y|X)</th><th>减少 I(X;Y)</th></tr>
+    <tr><td>A · 准确颜色</td><td>1 bit</td><td>0 bit</td><td>1 bit</td></tr>
+    <tr><td>B · 独立硬币</td><td>1 bit</td><td>1 bit</td><td>0 bit</td></tr>
+  </table>
+  <p>A 中变成 0 的是剩余不确定性。线索帮你消除了 1 bit 不确定性。</p>
+</section>
+<section class="ls-card">
+  <p class="ls-card-label">把你的判断写成公式</p>
+  <p>I(X;Y) = H(Y) − H(Y|X)</p>
+  <p>互信息 = 没有线索时的不确定性 − 知道线索后的平均剩余不确定性。</p>
+</section>
+<section class="ls-card">
+  <p class="ls-card-label">新例子 · 只有部分线索</p>
+  <p>等概率抽取 8 张编号卡之一，Y 是抽到的编号。原有 H(Y) = 3 bit。</p>
+  <table class="ls-vars">
+    <tr><th>线索 X</th><th>可能的编号</th></tr>
+    <tr><td>前组</td><td>1、2、3、4</td></tr>
+    <tr><td>后组</td><td>5、6、7、8</td></tr>
+  </table>
+  <p>你只知道所在组，组内每个编号仍然等可能。</p>
+</section>
+<section class="ls-card">
+  <p class="ls-card-label">请区分剩余量与减少量</p>
+  <p>1. 知道 X 后，H(Y|X) 是多少 bit？</p>
+  <p>2. 线索 X 与编号 Y 的互信息 I(X;Y) 是多少 bit？</p>
+</section>
+<p class="ls-note">8 张卡为教学设定，H(Y) = log₂ 8 = 3 bit。请在聊天集中作答。</p>

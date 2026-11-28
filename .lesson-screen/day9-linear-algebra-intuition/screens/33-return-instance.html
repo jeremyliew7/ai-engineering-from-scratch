@@ -1,0 +1,15 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 类与实例</p>
+<h1>return Vector(...) 返回新实例</h1>
+<p>WSL 已验证：unit.components = [0.6, 0.8]；原 a 为 [3, 4]；单位向量长度 1.0；相似度 1.0；返回类型分别为 Vector 和 float。</p>
+<div class="ls-card"><pre>def normalize(self):
+    mag = self.magnitude()
+    new_components = [x / mag for x in self.components]
+    new_vector = Vector(new_components)
+    return new_vector</pre></div>
+<p>以上是执行顺序的等价展开。先算列表，再调用 Vector 创建实例并执行 __init__，最后返回该实例。</p>
+<div class="ls-card"><pre>def __init__(self, components):
+    self.components = list(components)
+    self.dim = len(self.components)</pre></div>
+<p>这里的 self 指新对象。只有代码明确写出的 components 与 dim 会被初始化；magnitude 等方法不会自动执行，mag 是 normalize 的局部变量。</p>
+<p>return Vector 返回类本身；return Vector(...) 返回调用类后得到的实例；return self 返回当前对象。</p>
+<div class="ls-question" data-question="constructor-dim"><p class="ls-prompt">若 __init__ 只保留 self.components 的赋值，删去 self.dim = ...，新对象会自动拥有 dim 吗？</p></div>

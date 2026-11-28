@@ -1,0 +1,71 @@
+<style>
+  .paper-focus { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .image-wrap { max-width:680px; }
+  #matching-view { max-width:400px; }
+  .match-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:10px 0; }
+  .match-card { padding:10px 14px; background:var(--bg-surface); border-top:2px solid var(--blueprint); }
+  .match-card p { margin:4px 0; }
+  .match-table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  .match-table th,.match-table td { padding:5px 8px; border-bottom:1px solid var(--rule-soft); text-align:left; }
+  .match-formula { color:var(--blueprint); }
+  .match-note { font-size:.9rem; }
+  .paper-code pre { white-space:pre-wrap; }
+  @media(max-width:650px) { .match-grid { grid-template-columns:1fr; gap:8px; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · Figure 2 · 学生的逐帧匹配分数</p>
+<h1>把帧特征和整句查询接起来</h1>
+<p class="paper-intro">粉色分支的圆圈表示余弦相似度：每一帧，都与同一个整句查询向量比较。</p>
+<div class="paper-controls" aria-label="原图视图选择">
+  <button type="button" id="view-full" aria-pressed="true">完整图 2</button>
+  <button type="button" id="view-matching" aria-pressed="false">放大匹配处</button>
+</div>
+<figure class="paper-figure">
+  <div class="image-wrap" id="full-view"><img src="{{FIGURE2}}" alt="原论文图 2，蓝框定位学生继承分支的帧特征、余弦相似度圆圈和整句查询特征。"/>{{FIGURE2_FOCUS}}</div>
+  <div class="image-wrap" id="matching-view" hidden><img src="{{MATCHING}}" alt="继承分支局部：左侧多个帧向量与右侧一个整句查询向量，通过余弦相似度得到逐帧分数。"/>{{MATCHING_FOCUS}}</div>
+  <figcaption>原论文图 2，PDF 第 3 页。蓝框标出本轮的比较位置。</figcaption>
+</figure>
+<div class="match-grid">
+  <div class="match-card">
+    <p><b>沿用已算过的整句向量</b></p>
+    <p>q<sup>s</sup> = [1.2, 1.6]，长度为 2。</p>
+    <p>除以长度后：q̂<sup>s</sup> = [0.6, 0.8]。</p>
+    <p>右侧三个示例帧向量的长度都为 1。</p>
+    <p class="match-formula">第 1 帧：1×0.6 + 0×0.8 = {{SCORE1}}</p>
+  </div>
+  <div class="match-card">
+    <table class="match-table"><thead><tr><th>帧</th><th>学生特征</th><th>余弦分数</th></tr></thead><tbody>
+      <tr><td>1</td><td>[1, 0]</td><td>{{SCORE1}}</td></tr>
+      <tr><td>2</td><td>[0, 1]</td><td>{{SCORE2}}</td></tr>
+      <tr><td>3</td><td>[0.6, 0.8]</td><td>待计算</td></tr>
+    </tbody></table>
+    <p>C<sup>s</sup> = [{{SCORE1}}, {{SCORE2}}, ?]</p>
+  </div>
+</div>
+<p class="match-note">C<sup>s</sup> 里的每个位置对应一帧。它目前是原始相似度分数；进入代码中的蒸馏计算时，还会经过温度缩放与 softmax。</p>
+<div class="paper-question"><p>第 3 帧的余弦分数是多少？这三个帧中，学生认为哪一帧与查询最匹配？</p></div>
+<details class="paper-code"><summary>对照计算：先单位化，再做点积</summary>
+<pre><code># 单视频、单查询的等价教学写法
+frames = F.normalize(frames, dim=-1)  # 每帧一个向量
+query = F.normalize(query, dim=-1)    # 整句一个向量
+scores = frames @ query              # 每帧一个分数</code></pre>
+<p>官方 <code>get_clip_scale_scores</code> 对批量数据执行对应计算，还处理有效帧遮罩。本页只看一段视频和一句查询。</p>
+</details>
+<footer class="paper-footer">来源：原论文图 2、第 3.2.1 节式 4；<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L199-L220" target="_blank" rel="noopener">官方逐帧相似度计算</a>。向量是教学示例，已展示的分数由本地脚本计算。</footer>
+<script>
+(() => {
+  const full = document.getElementById('full-view');
+  const matching = document.getElementById('matching-view');
+  const fullButton = document.getElementById('view-full');
+  const matchingButton = document.getElementById('view-matching');
+  function show(view, notify=false) {
+    const zoom = view === 'matching';
+    full.hidden=zoom; matching.hidden=!zoom;
+    fullButton.setAttribute('aria-pressed', String(!zoom));
+    matchingButton.setAttribute('aria-pressed', String(zoom));
+    if (notify && window.lessonScreen) window.lessonScreen.send({type:'part', part:view, label:zoom?'放大学生逐帧匹配':'完整图 2'});
+  }
+  fullButton.addEventListener('click',()=>show('full',true));
+  matchingButton.addEventListener('click',()=>show('matching',true));
+  show(new URLSearchParams(location.search).get('view')==='matching'?'matching':'full');
+})();
+</script>

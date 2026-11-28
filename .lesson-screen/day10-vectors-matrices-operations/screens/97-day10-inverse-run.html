@@ -1,0 +1,10 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · 验证逆矩阵</p>
+<h2>检查变换与逆变换的乘积</h2>
+<div class="ls-card"><p class="ls-card-label">已完成的手算</p><pre>A = [[1, 2], [3, 4]]
+A⁻¹ = [[-2, 1], [1.5, -0.5]]</pre></div>
+<pre class="ls-code"><code>A_inv = A.inverse_2x2()
+print("逆矩阵:", A_inv.data)
+print("A @ A_inv:", A.matmul(A_inv).data)
+print("A_inv @ A:", A_inv.matmul(A).data)</code></pre>
+<p>2×2 单位矩阵的对角线为 1，其他位置为 0。</p>
+<p class="ls-note">等待 WSL 实际运行。聊天命令中的 determinant 暂只实现 2×2 版本，随后讲教材的递归扩展。</p>

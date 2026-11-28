@@ -1,0 +1,80 @@
+<style>
+  :root { --font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace; }
+  body { font-size: 18px; line-height: 1.62; }
+  .ls-page { max-width: 1080px; padding: 20px 28px 28px; }
+  h1 { font-family: var(--font-display); font-weight: 400; color: var(--blueprint); font-size: 2rem; line-height: 1.15; letter-spacing: .02em; }
+  .ls-eyebrow, .ls-note, .ls-rail li, .ls-rail li::before { color: var(--ink-soft); }
+  .ls-eyebrow { margin-bottom: 8px; }
+  .ls-rail { margin: 12px 0 16px; gap: 6px; }
+  .ls-rail li { padding: 5px 10px; }
+  .ls-rail li.is-done { opacity: 1; }
+  .paper-feedback { border-left: 3px solid var(--blueprint); padding-left: 14px; font-size: .95rem; }
+  .paper-feedback code { font-size: .88rem; }
+  .paper-shape { background: var(--blueprint-tint); border: 1px solid var(--blueprint); padding: 10px 16px; margin: 12px 0; }
+  .paper-shape p { margin: 3px 0; }
+  .paper-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start; }
+  .paper-code { background: var(--bg-surface); border: 1px solid var(--rule-soft); padding: 12px 14px; margin: 10px 0; font-size: .9rem; line-height: 1.8; }
+  .paper-table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  .paper-table th, .paper-table td { border: 1px solid var(--rule-soft); padding: 7px 10px; text-align: left; font-weight: 400; }
+  .paper-table th { background: var(--bg-surface); }
+  .paper-table td { font-family: var(--font-mono); }
+  .paper-table caption { text-align: left; font-size: .95rem; padding-bottom: 6px; }
+  .paper-table .pad { font-family: var(--font-body); color: var(--ink-soft); }
+  .paper-explain { margin: 8px 0; font-size: .92rem; }
+  .paper-inputs { font-size: .95rem; }
+  .paper-inputs p { margin: 3px 0; }
+  .paper-question { margin: 12px 0; padding: 12px 16px; border: 1px solid var(--rule-soft); }
+  .paper-question p { margin: 3px 0; }
+  .paper-footer { font-size: .76rem; color: var(--ink-soft); line-height: 1.6; }
+  .paper-footer a { overflow-wrap: anywhere; }
+  @media (max-width: 700px) {
+    body { font-size: 16px; }
+    .ls-page { padding: 18px 12px 24px; }
+    h1 { font-size: 1.65rem; }
+    .paper-grid { grid-template-columns: 1fr; gap: 6px; }
+    .paper-code { font-size: .8rem; padding: 10px; }
+    .paper-inputs code, .paper-shape code { font-size: .85rem; overflow-wrap: anywhere; }
+    .paper-feedback code { font-size: .78rem; overflow-wrap: anywhere; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · ICCV 2023 · 07</p>
+<h1>先选配对视频，再留下有效帧</h1>
+<ol class="ls-rail" aria-label="论文学习步骤">
+  <li class="is-done">帧级匹配</li><li class="is-done">分布与 KL</li><li class="is-now" aria-current="step">官方函数</li><li>动态权重</li>
+</ol>
+<p class="paper-feedback">温度题答对了。τ = 1 时为 <code>(0.269, 0.329, 0.402)</code>，τ = 0.2 时为 <code>(0.090, 0.245, 0.665)</code>。第 3 帧更突出。</p>
+<div class="paper-shape">
+  <p>学生分数张量按 <code>x[查询编号, 帧编号, 视频编号]</code> 存放。</p>
+  <p>本例形状为 <code>(3, 4, 2)</code>：3 个查询、每视频补齐到 4 帧、2 个视频。索引从 0 开始。</p>
+</div>
+<div class="paper-grid">
+  <div>
+    <div class="paper-inputs">
+      <p>配对视频编号：<code>query_labels = [0, 0, 1]</code></p>
+      <p>当前查询：<code>idx = 2</code>，配对视频：<code>label = 1</code></p>
+      <p>该视频的 mask：<code>mask[1] = [1, 1, 0, 0]</code></p>
+    </div>
+    <pre class="paper-code"><code>m = mask[label]
+m = torch.nonzero(m &gt; 0).shape[0]
+p = x[idx, :m, label]
+q = target[idx, :m, label]</code></pre>
+    <p class="paper-explain">mask 中 1 表示有效帧，0 表示补齐位置。第 2 行数出有效帧个数 m。</p>
+    <p class="paper-explain"><code>:m</code> 取帧索引 0 到 m−1。学生和老师使用相同的查询、视频及帧范围。</p>
+  </div>
+  <table class="paper-table" aria-label="查询 2 对两个视频的逐帧学生分数">
+    <caption>只显示当前查询的分数 <code>x[2]</code></caption>
+    <thead><tr><th scope="col">帧索引</th><th scope="col">视频 0</th><th scope="col">视频 1</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">0</th><td>0.8</td><td>0.2</td></tr>
+      <tr><th scope="row">1</th><td>0.9</td><td>0.6</td></tr>
+      <tr><th scope="row">2</th><td>0.7</td><td class="pad">填充位</td></tr>
+      <tr><th scope="row">3</th><td>0.5</td><td class="pad">填充位</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="paper-question">
+  <p><b>轮到你读这段代码：</b>m 最后是多少？p 会取出哪几个分数？</p>
+  <p>这一步只做选择，还没有执行 softmax。</p>
+</div>
+<footer class="paper-footer">构造的教学输入，未经模型推理。原版数据按有效帧在前、补齐位置在后的顺序组织。填充位在实际分数张量中已被设为很大的负数，表中用文字代替。来源：<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model_components.py#L79-L97" target="_blank" rel="noopener">蒸馏函数</a> · <a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/data_provider.py#L84-L103" target="_blank" rel="noopener">batch 组织</a> · <a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L198-L219" target="_blank" rel="noopener">分数张量</a>。本页由导师制作，未经课程作者审阅。</footer>

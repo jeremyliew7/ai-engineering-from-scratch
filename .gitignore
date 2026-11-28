@@ -56,7 +56,19 @@ mlruns/
 *.bin
 *.h5
 .gstack/
-.lesson-screen/
+# Keep lesson pages, indexes, and figure sources; ignore local session artifacts.
+.lesson-screen/**/state/
+.lesson-screen/**/shots/
+.lesson-screen/_archive/
+.lesson-screen/**/source/
+.lesson-screen/**/archive/
+# Preview screenshots can also live beside figure builds.
+.lesson-screen/**/builds/**/light*.png
+.lesson-screen/**/builds/**/dark*.png
+.lesson-screen/**/builds/**/desktop*.png
+.lesson-screen/**/builds/**/mobile*.png
+.lesson-screen/**/builds/**/preview.png
+.lesson-screen/**/builds/**/check-*.png
 
 .link-cache.json
 .claude/

@@ -1,0 +1,71 @@
+<style>
+  :root { --font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace; }
+  body { font-size: 18px; line-height: 1.62; }
+  .ls-page { max-width: 1080px; padding: 22px 28px 28px; }
+  h1 { font-family: var(--font-display); font-weight: 400; color: var(--blueprint); font-size: 2rem; line-height: 1.15; letter-spacing: .02em; }
+  .ls-eyebrow, .ls-note, .ls-rail li, .ls-rail li::before { color: var(--ink-soft); }
+  .ls-eyebrow { margin-bottom: 8px; }
+  .ls-rail { margin: 12px 0 16px; gap: 6px; }
+  .ls-rail li { padding: 5px 10px; }
+  .ls-rail li.is-done { opacity: 1; color: var(--ink-soft); }
+  .paper-feedback { padding-left: 14px; border-left: 3px solid var(--blueprint); }
+  .paper-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  .paper-vector { padding: 12px 16px; border: 1px solid var(--rule-soft); background: var(--bg-surface); }
+  .paper-vector p { margin: 2px 0; }
+  .paper-vector code { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .paper-teacher { color: var(--blueprint); }
+  .paper-formula { border: 1px solid var(--blueprint); background: var(--blueprint-tint); padding: 14px 20px; margin: 14px 0; }
+  .paper-formula math { font-size: 1.65rem; margin: 6px 0 12px; }
+  .paper-formula p { margin: 6px 0 0; text-align: center; font-size: .95rem; }
+  .paper-source-note { font-size: .9rem; color: var(--ink-soft); margin: 12px 0; }
+  .paper-worked { margin: 14px 0; }
+  .paper-worked math { font-size: 1.3rem; margin-left: 10px; }
+  .paper-question { padding: 14px 18px; border: 1px solid var(--rule-soft); background: var(--bg-surface); margin: 14px 0; }
+  .paper-question p { margin: 4px 0; }
+  .paper-question .prompt { font-size: 1.12rem; }
+  .paper-footer { margin-top: 12px; color: var(--ink-soft); font-size: .78rem; line-height: 1.6; }
+  .paper-footer p { margin: 4px 0; }
+  .paper-footer a { overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .ls-page { padding: 18px 12px 24px; }
+    h1 { font-size: 1.65rem; }
+    .paper-pair { grid-template-columns: 1fr; gap: 8px; }
+    .paper-vector { padding: 8px 12px; }
+    .paper-vector code { font-size: 1rem; }
+    .paper-formula { padding: 10px 8px; }
+    .paper-formula math { font-size: 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · ICCV 2023 · 02</p>
+<h1>把三帧的匹配差异写成 KL</h1>
+<ol class="ls-rail" aria-label="论文学习步骤">
+  <li class="is-done">帧级匹配</li><li class="is-now" aria-current="step">分布与 KL</li><li>官方函数</li><li>动态权重</li>
+</ol>
+<p class="paper-feedback">你的判断正确：以老师为目标，第 2 帧权重提高，第 1、3 帧降低。</p>
+<div class="paper-pair">
+  <div class="paper-vector paper-teacher"><p>老师 T · 固定目标</p><code>T = (0.10, 0.80, 0.10)</code></div>
+  <div class="paper-vector"><p>学生 S · 当前输出</p><code>S = (0.30, 0.40, 0.30)</code></div>
+</div>
+<p class="paper-source-note">方向核对：论文式 5 写 KL(学生 ∥ 老师)，原版代码实际计算 KL(老师 ∥ 学生)。本屏按代码方向。</p>
+<div class="paper-formula">
+  <math display="block" aria-label="KL 散度，老师相对于学生，等于对所有帧求和，老师权重乘以老师权重除以学生权重的自然对数">
+    <mrow><msub><mi>D</mi><mtext>KL</mtext></msub><mo>(</mo><mi>T</mi><mo>∥</mo><mi>S</mi><mo>)</mo><mo>=</mo>
+    <munder><mo>∑</mo><mi>i</mi></munder><msub><mi>T</mi><mi>i</mi></msub><mo>·</mo><mi>ln</mi><mo>(</mo><mfrac><msub><mi>T</mi><mi>i</mi></msub><msub><mi>S</mi><mi>i</mi></msub></mfrac><mo>)</mo></mrow>
+  </math>
+  <p>i 是帧编号。用老师的权重加权，逐帧计算后相加。</p>
+</div>
+<p class="paper-worked">第 1 帧对应的一项：
+  <math aria-label="零点一乘以零点一除以零点三的自然对数"><mrow><mn>0.1</mn><mo>·</mo><mi>ln</mi><mo>(</mo><mfrac><mn>0.1</mn><mn>0.3</mn></mfrac><mo>)</mo></mrow></math>
+</p>
+<div class="paper-question">
+  <p class="prompt">轮到你：第 2 帧对应的一项怎么写？</p>
+  <p>先写出“外面的权重 × ln(分子 / 分母)”，再判断这一项是正数还是负数。</p>
+  <p>不用算小数，直接在聊天中回答。</p>
+</div>
+<footer class="paper-footer">
+  <p>沿用上一屏的教学示例。ln 是自然对数，对应 PyTorch 实现。</p>
+  <p>来源：<a href="https://openaccess.thecvf.com/content/ICCV2023/papers/Dong_Dual_Learning_with_Dynamic_Knowledge_Distillation_for_Partially_Relevant_Video_ICCV_2023_paper.pdf#page=4" target="_blank" rel="noopener">论文第 4 页式 5</a> · <a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model_components.py#L79-L97" target="_blank" rel="noopener">ICCV 原版 clip_kl_only_pos</a> · <a href="https://docs.pytorch.org/docs/2.15/generated/torch.nn.KLDivLoss.html" target="_blank" rel="noopener">PyTorch KL 定义</a>。</p>
+  <p>本页由导师制作，用于论文学习，未经课程作者审阅。</p>
+</footer>

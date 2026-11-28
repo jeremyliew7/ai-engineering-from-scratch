@@ -1,0 +1,11 @@
+<p class="ls-eyebrow">Day9 · 01/01 · NumPy 运行核对</p>
+<h1>同时核对计算结果与 QR 的三个条件</h1>
+<div class="ls-card"><pre>np.allclose(Q.T @ Q, np.eye(3))  # 列单位正交
+np.allclose(R, np.triu(R))      # 上三角
+np.allclose(Q @ R, V)           # 重建输入</pre></div>
+<p>只检查正交性不够：任意单位正交矩阵都能通过第一项，但必须搭配正确的 R 才能重建 V。</p>
+<p>用聊天中的完整 WSL 命令运行：逐元素乘法与点积、矩阵乘向量、秩、投影，以及 QR 分解。</p>
+<div class="ls-card"><pre>V = [[1, 1, 1],
+     [0, 1, 2],
+     [0, 0, 3]]</pre></div>
+<p>V 的列是之前手算的三个向量。查看 Q、R 和三项布尔检查。运行后说 check terminal，接着学习 PyTorch 点积的自动求导。</p>

@@ -1,0 +1,21 @@
+<p class="ls-eyebrow">Day11 · 01/04 面向机器学习的微积分 · WSL 读代码</p>
+<h2>用三点的函数值算一个二阶偏导</h2>
+<p class="ls-note">上一题移动的是 loss 的计算位置。print 仍在更新之后，因此同一行显示新坐标 (3.2, 2.4) 和旧损失 25。</p>
+<div class="ls-trace">
+  <pre class="ls-code"><code><span class="ls-line">def hessian_2d(f, x, y, h=1e-5):</span>
+<span class="ls-line is-now">    fxx = (f(x + h, y) - 2 * f(x, y) + f(x - h, y)) / (h ** 2)</span>
+<span class="ls-line">    fyy = (f(x, y + h) - 2 * f(x, y) + f(x, y - h)) / (h ** 2)</span></code></pre>
+  <table class="ls-vars">
+    <thead><tr><th scope="col">手算位置（h = 0.1）</th><th scope="col">f(x, y) = x² − y²</th></tr></thead>
+    <tbody>
+      <tr><td>(−0.1, 0)</td><td>0.01</td></tr>
+      <tr><td>(0, 0)</td><td>0</td></tr>
+      <tr><td>(0.1, 0)</td><td>0.01</td></tr>
+    </tbody>
+  </table>
+  <p>固定 y = 0。左边一段的斜率是 −0.1，右边一段的斜率是 +0.1。两段斜率之差除以间距 0.1，得到 fxx = 2。</p>
+</div>
+<div class="ls-card">
+  <p class="ls-card-label">轮到 fyy</p>
+  <p>固定 x = 0，取 y = −0.1、0、0.1。把三个函数值代入代码，fyy 等于多少？</p>
+</div>

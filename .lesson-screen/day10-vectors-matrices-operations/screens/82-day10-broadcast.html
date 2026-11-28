@@ -1,0 +1,10 @@
+<p class="ls-eyebrow">Day10 · 01/02 · 广播</p>
+<h2>给每个样本加上同一组偏置</h2>
+<p class="ls-lead">这里每行是一个样本，每列是一个输出特征。</p>
+<div class="ls-grid">
+<div class="ls-card"><p class="ls-card-label">输出矩阵 · shape (2, 3)</p><table><tr><th></th><th>特征 1</th><th>特征 2</th><th>特征 3</th></tr><tr><th>样本 1</th><td>1</td><td>2</td><td>3</td></tr><tr><th>样本 2</th><td>4</td><td>5</td><td>6</td></tr></table></div>
+<div class="ls-card"><p class="ls-card-label">偏置 · shape (3,)</p><table><tr><th>特征 1</th><th>特征 2</th><th>特征 3</th></tr><tr><td>10</td><td>20</td><td>30</td></tr></table><p>同一组偏置应用于每个样本。</p></div>
+</div>
+<div class="ls-card"><p class="ls-card-label">概念上的展开，不要求实际复制</p><table><tr><th>样本 1</th><td>1 + 10</td><td>2 + 20</td><td>3 + 30</td></tr><tr><th>样本 2</th><td>4 + 10</td><td>5 + 20</td><td>6 + 30</td></tr></table></div>
+<p>从右向左比较形状：对应维度相等，或其中一个为 1，才可广播；缺失维度按 1 处理。</p>
+<div class="ls-question" data-question="day10-broadcast-2"><p class="ls-prompt">如果偏置换成 np.array([10, 20])，shape 是 (2,)，能直接加到这个 (2,3) 矩阵上吗？请从形状解释。</p></div>

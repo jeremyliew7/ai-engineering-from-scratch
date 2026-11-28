@@ -1,0 +1,81 @@
+<style>
+  :root { --font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace; }
+  body { font-size: 18px; line-height: 1.62; }
+  .ls-page { max-width: 1120px; padding: 18px 26px 26px; }
+  h1 { font-family: var(--font-display); font-weight: 400; color: var(--blueprint); font-size: 2rem; line-height: 1.15; letter-spacing: .02em; }
+  .ls-eyebrow, .ls-note { color: var(--ink-soft); }
+  .ls-eyebrow { margin-bottom: 8px; }
+  .paper-intro { margin: 8px 0; }
+  .paper-regions { margin: 8px 0 12px; font-size: .93rem; color: var(--ink-soft); }
+  .paper-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .paper-controls button { min-height: 44px; font: inherit; font-size: .9rem; padding: 8px 14px; color: var(--ink); background: var(--bg-surface); border: 1px solid var(--rule-soft); cursor: pointer; }
+  .paper-controls button[aria-pressed="true"] { color: var(--blueprint); border-color: var(--blueprint); background: var(--blueprint-tint); }
+  .paper-figure { margin: 8px 0 12px; }
+  .image-wrap { position: relative; width: min(100%, 880px); margin: 0 auto; }
+  .image-wrap img { display: block; width: 100%; height: auto; }
+  .teacher-outline { position: absolute; left: 15.66%; top: 1.04%; width: 67.22%; height: 22.4%; outline: 3px solid var(--blueprint); pointer-events: none; }
+  [hidden] { display: none !important; }
+  .paper-figure figcaption { color: var(--ink-soft); font-size: .76rem; margin: 6px auto; max-width: 880px; }
+  .paper-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+  .paper-step { padding: 10px 14px; border-top: 2px solid var(--blueprint); background: var(--bg-surface); }
+  .paper-step p { margin: 4px 0; }
+  .paper-step .step-title { font-size: 1rem; }
+  .paper-step .detail { font-size: .9rem; }
+  .paper-step code { font-size: .86rem; }
+  .paper-question { padding: 10px 14px; border: 1px solid var(--rule-soft); margin: 12px 0; }
+  .paper-question p { margin: 3px 0; }
+  .paper-code summary { min-height: 44px; display: flex; align-items: center; color: var(--blueprint); cursor: pointer; }
+  .paper-code pre { background: var(--bg-surface); border: 1px solid var(--rule-soft); padding: 12px 16px; font-size: .88rem; }
+  .paper-code p { font-size: .9rem; }
+  .paper-footer { font-size: .76rem; color: var(--ink-soft); line-height: 1.6; }
+  .paper-footer a { overflow-wrap: anywhere; }
+  @media (max-width: 650px) {
+    body { font-size: 16px; }
+    .ls-page { padding: 16px 12px 24px; }
+    h1 { font-size: 1.65rem; }
+    .paper-steps { grid-template-columns: 1fr; gap: 8px; }
+    .paper-code pre { font-size: .78rem; padding: 10px; }
+    .teacher-outline { outline-width: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<style>
+  .run-grid { display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;margin:12px 0; }
+  .run-code { margin:0;padding:12px 16px;background:var(--bg-surface);border:1px solid var(--rule-soft);font-size:.86rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere; }
+  .run-card { padding:10px 14px;border-top:2px solid var(--blueprint);background:var(--bg-surface);margin-bottom:12px; }
+  .run-card p { margin:4px 0; }
+  .run-card pre { padding:8px;border:1px solid var(--rule-soft);font-size:.82rem;white-space:pre-wrap;overflow-wrap:anywhere; }
+  .run-feedback { padding:8px 14px;border-left:3px solid var(--blueprint);background:var(--blueprint-tint);margin:10px 0; }
+  @media(max-width:650px) { .run-grid { grid-template-columns:1fr; } .run-code { font-size:.75rem;padding:10px; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · 单视频代码 · WSL 运行核验</p>
+<h1>核对实际输出：逐帧向量与视频标量</h1>
+<div class="run-feedback">预测正确：frame_scores 包含 3 个数，video_score 包含 1 个数；逐帧蒸馏使用 frame_scores。</div>
+<p>原来的计算保持不变，只增加最后两行打印。请在课程仓库的 WSL 终端运行练习。</p>
+<div class="run-grid">
+  <pre class="run-code"><code>import torch
+import torch.nn.functional as F
+
+frames = torch.tensor([
+    [1.0, 0.0],
+    [0.0, 1.0],
+    [0.6, 0.8],
+])
+query = torch.tensor([1.2, 1.6])
+
+frames = F.normalize(frames, dim=-1)
+query = F.normalize(query, dim=-1)
+
+frame_scores = frames @ query
+video_score = frame_scores.max()
+
+print("frame_scores =", frame_scores, "| shape =", tuple(frame_scores.shape))
+print("video_score =", video_score, "| shape =", tuple(video_score.shape))
+</code></pre>
+  <div>
+    <div class="run-card"><p><b>运行命令</b></p><pre><code>python learning-artifacts/papers/paper01-dl-dkd/01_frame_scores.py</code></pre><p>使用课程已有的 WSL 项目环境。</p></div>
+    <div class="run-card"><p><b>核对两件事</b></p><p>实际得到的逐帧分数，是否对应前面的手算？</p><p>两个结果的 shape 分别是什么？注意“包含一个数”和“长度为 1 的向量”的区别。</p></div>
+    <div class="run-card"><p><b>运行之后</b></p><p>把终端的两行输出发到聊天中，再继续对应官方函数的两个返回值。</p></div>
+  </div>
+</div>
+<footer class="paper-footer">练习文件：learning-artifacts/papers/paper01-dl-dkd/01_frame_scores.py。对应 <a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L209-L220" target="_blank" rel="noopener">官方相似度与最大值计算</a>。学习者运行结果尚待核对。</footer>

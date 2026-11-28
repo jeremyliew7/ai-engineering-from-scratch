@@ -1,0 +1,14 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 泰勒近似代码</p>
+<h2>先放起点值，再逐项加上变化</h2>
+<div class="ls-trace"><pre class="ls-code"><code>def taylor_approx(f, f_prime, f_double_prime, x0, h, order=2):
+    result = f(x0)
+    if order &gt;= 1:
+        result += f_prime(x0) * h
+    if order &gt;= 2:
+        result += 0.5 * f_double_prime(x0) * h ** 2
+    return result</code></pre></div>
+<div class="ls-card">
+<p>手算跟踪：f(x) = x²，f′(x) = 2x，f″(x) = 2。</p>
+<p>x0 = 2，h = −1，order = 2。</p>
+<p>result 初始化后是多少？执行第一个加法后是多少？执行第二个加法后是多少？</p>
+</div>

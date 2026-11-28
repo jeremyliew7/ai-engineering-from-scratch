@@ -1,0 +1,58 @@
+<style>
+  :root { --font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace; }
+  body { font-size: 18px; line-height: 1.62; }
+  .ls-page { max-width: 1080px; padding: 22px 28px 28px; }
+  h1 { font-family: var(--font-display); font-weight: 400; color: var(--blueprint); font-size: 2rem; line-height: 1.15; letter-spacing: .02em; }
+  .ls-eyebrow, .ls-note, .ls-rail li, .ls-rail li::before { color: var(--ink-soft); }
+  .ls-eyebrow { margin-bottom: 8px; }
+  .ls-rail { margin: 12px 0 16px; gap: 6px; }
+  .ls-rail li { padding: 5px 10px; }
+  .ls-rail li.is-done { opacity: 1; }
+  .paper-feedback { border-left: 3px solid var(--blueprint); padding-left: 14px; }
+  .paper-vectors { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 14px 0; font-family: var(--font-mono); font-size: 1rem; }
+  .paper-vectors .teacher { color: var(--blueprint); }
+  .paper-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+  .paper-term { border: 1px solid var(--rule-soft); background: var(--bg-surface); padding: 12px 16px; }
+  .paper-term p { margin: 4px 0; }
+  .paper-term .label { color: var(--ink-soft); font-family: var(--font-mono); font-size: .8rem; letter-spacing: .08em; }
+  .paper-term math { font-size: 1.3rem; }
+  .paper-term .number { font-family: var(--font-mono); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+  .paper-total { border: 1px solid var(--blueprint); background: var(--blueprint-tint); padding: 12px 18px; }
+  .paper-total p { margin: 4px 0; }
+  .paper-total .sum { font-family: var(--font-mono); font-size: 1.2rem; overflow-wrap: anywhere; }
+  .paper-note { font-size: .95rem; color: var(--ink-soft); }
+  .paper-question { margin: 16px 0; padding: 14px 18px; border: 1px solid var(--rule-soft); }
+  .paper-question p { margin: 4px 0; }
+  .paper-footer { color: var(--ink-soft); font-size: .78rem; line-height: 1.6; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .ls-page { padding: 18px 12px 24px; }
+    h1 { font-size: 1.65rem; }
+    .paper-terms { grid-template-columns: 1fr; gap: 8px; }
+    .paper-term { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; }
+    .paper-term math { font-size: 1.1rem; }
+    .paper-term .number { font-size: 1.1rem; }
+    .paper-total .sum { font-size: .95rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · ICCV 2023 · 03</p>
+<h1>从三项，到一个蒸馏损失</h1>
+<ol class="ls-rail" aria-label="论文学习步骤">
+  <li class="is-done">帧级匹配</li><li class="is-now" aria-current="step">分布与 KL</li><li>官方函数</li><li>动态权重</li>
+</ol>
+<p class="paper-feedback">你写对了第 2 帧：0.8 × ln(0.8 / 0.4)。比值是 2，所以这一项为正。</p>
+<div class="paper-vectors"><span class="teacher">老师 T = (0.1, 0.8, 0.1)</span><span>学生 S = (0.3, 0.4, 0.3)</span></div>
+<div class="paper-terms" aria-label="三帧分别对 KL 总和的贡献">
+  <div class="paper-term"><p class="label">FRAME 1</p><math aria-label="零点一乘以零点一除以零点三的自然对数"><mrow><mn>0.1</mn><mo>·</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><mn>0.1</mn><mn>0.3</mn></mfrac><mo>)</mo></mrow></mrow></math><p class="number">≈ −0.110</p></div>
+  <div class="paper-term"><p class="label">FRAME 2</p><math aria-label="零点八乘以零点八除以零点四的自然对数"><mrow><mn>0.8</mn><mo>·</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><mn>0.8</mn><mn>0.4</mn></mfrac><mo>)</mo></mrow></mrow></math><p class="number">≈ +0.555</p></div>
+  <div class="paper-term"><p class="label">FRAME 3</p><math aria-label="零点一乘以零点一除以零点三的自然对数"><mrow><mn>0.1</mn><mo>·</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><mn>0.1</mn><mn>0.3</mn></mfrac><mo>)</mo></mrow></mrow></math><p class="number">≈ −0.110</p></div>
+</div>
+<div class="paper-total"><p>三帧相加，得到 KL(老师 ∥ 学生)</p><p class="sum">−0.110 + 0.555 − 0.110 ≈ 0.335 nat</p></div>
+<p class="paper-note">单帧的一项可以为负。非负的是完整 KL，也就是所有帧的项相加后的结果。</p>
+<div class="paper-question">
+  <p>老师和学生的最大权重都在第 2 帧，但 KL 仍然大于 0。</p>
+  <p><b>想一想：</b>如果只告诉学生“第 2 帧最好”，与交给它老师的整组权重相比，会丢掉什么信息？</p>
+  <p>直接在聊天中回答，不用继续计算。</p>
+</div>
+<footer class="paper-footer">沿用构造的三帧示例，数值经脚本计算并保留三位小数。使用自然对数，单位为 nat。本屏沿用原版代码的 KL 方向。本页由导师制作，未经课程作者审阅。</footer>

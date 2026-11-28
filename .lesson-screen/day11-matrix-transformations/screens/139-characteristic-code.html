@@ -1,0 +1,6 @@
+<h2>从矩阵元素读出特征方程</h2><pre>A = [[2, 1], [1, 2]]
+a, b = A[0]
+c, d = A[1]
+trace = a + d
+det = a * d - b * c
+discriminant = trace ** 2 - 4 * det</pre><p>对角线上的两个数相加得到迹。特征方程是 λ² − trace × λ + det = 0。请预测 trace、det 和 discriminant 的值。</p>

@@ -1,0 +1,7 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 已学内容回顾</p>
+<h1>余弦相似度：去掉长度的影响</h1>
+<div class="ls-card"><pre>q = [1, 0]，a = [1, 0]，b = [2, 2]
+q · a = 1，q · b = 2
+cos(q, a) = 1，cos(q, b) = 1/√2 ≈ 0.707</pre></div>
+<p class="ls-lead">cos(a, b) = (a · b) / (‖a‖ ‖b‖)，等价于先归一化，再做点积。</p>
+<p>将 b 放大为 [20, 20]，点积变成 20，但余弦相似度不变。</p>

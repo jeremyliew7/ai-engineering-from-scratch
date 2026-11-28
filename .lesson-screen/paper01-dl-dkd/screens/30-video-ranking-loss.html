@@ -1,0 +1,90 @@
+<style>
+  :root { --font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace; }
+  body { font-size: 18px; line-height: 1.62; }
+  .ls-page { max-width: 1120px; padding: 18px 26px 26px; }
+  h1 { font-family: var(--font-display); font-weight: 400; color: var(--blueprint); font-size: 2rem; line-height: 1.15; letter-spacing: .02em; }
+  .ls-eyebrow, .ls-note { color: var(--ink-soft); }
+  .ls-eyebrow { margin-bottom: 8px; }
+  .paper-intro { margin: 8px 0; }
+  .paper-regions { margin: 8px 0 12px; font-size: .93rem; color: var(--ink-soft); }
+  .paper-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .paper-controls button { min-height: 44px; font: inherit; font-size: .9rem; padding: 8px 14px; color: var(--ink); background: var(--bg-surface); border: 1px solid var(--rule-soft); cursor: pointer; }
+  .paper-controls button[aria-pressed="true"] { color: var(--blueprint); border-color: var(--blueprint); background: var(--blueprint-tint); }
+  .paper-figure { margin: 8px 0 12px; }
+  .image-wrap { position: relative; width: min(100%, 880px); margin: 0 auto; }
+  .image-wrap img { display: block; width: 100%; height: auto; }
+  .teacher-outline { position: absolute; left: 15.66%; top: 1.04%; width: 67.22%; height: 22.4%; outline: 3px solid var(--blueprint); pointer-events: none; }
+  [hidden] { display: none !important; }
+  .paper-figure figcaption { color: var(--ink-soft); font-size: .76rem; margin: 6px auto; max-width: 880px; }
+  .paper-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+  .paper-step { padding: 10px 14px; border-top: 2px solid var(--blueprint); background: var(--bg-surface); }
+  .paper-step p { margin: 4px 0; }
+  .paper-step .step-title { font-size: 1rem; }
+  .paper-step .detail { font-size: .9rem; }
+  .paper-step code { font-size: .86rem; }
+  .paper-question { padding: 10px 14px; border: 1px solid var(--rule-soft); margin: 12px 0; }
+  .paper-question p { margin: 3px 0; }
+  .paper-code summary { min-height: 44px; display: flex; align-items: center; color: var(--blueprint); cursor: pointer; }
+  .paper-code pre { background: var(--bg-surface); border: 1px solid var(--rule-soft); padding: 12px 16px; font-size: .88rem; }
+  .paper-code p { font-size: .9rem; }
+  .paper-footer { font-size: .76rem; color: var(--ink-soft); line-height: 1.6; }
+  .paper-footer a { overflow-wrap: anywhere; }
+  @media (max-width: 650px) {
+    body { font-size: 16px; }
+    .ls-page { padding: 16px 12px 24px; }
+    h1 { font-size: 1.65rem; }
+    .paper-steps { grid-template-columns: 1fr; gap: 8px; }
+    .paper-code pre { font-size: .78rem; padding: 10px; }
+    .teacher-outline { outline-width: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<style>
+  .batch-feedback { padding:8px 14px;border-left:3px solid var(--blueprint);background:var(--blueprint-tint);margin:10px 0; }
+  .batch-shape { padding:10px 16px;border:1px solid var(--blueprint);margin:12px 0;background:var(--bg-surface); }
+  .batch-shape p { margin:3px 0; }
+  .batch-grid { display:grid;grid-template-columns:1fr 1.1fr;gap:20px;margin:14px 0;align-items:start; }
+  .batch-table { width:100%;border-collapse:collapse; }
+  .batch-table caption { text-align:left;padding:4px 0 10px; }
+  .batch-table th,.batch-table td { border:1px solid var(--rule-soft);padding:10px 14px;text-align:center; }
+  .batch-table th { background:var(--bg-surface);font-weight:400; }
+  .batch-table td { font-family:var(--font-mono); }
+  .batch-code { padding:12px 16px;background:var(--bg-surface);border:1px solid var(--rule-soft);font-size:.9rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere; }
+  .batch-card p { margin:6px 0; }
+  .batch-detail { font-size:.9rem;color:var(--ink-soft); }
+  @media(max-width:650px) { .batch-grid { grid-template-columns:1fr; } .batch-code { font-size:.8rem; } }
+</style>
+
+<style>
+  .loss-map { display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:10px 0; }
+  .loss-map > div { padding:8px 12px;border-top:2px solid var(--blueprint);background:var(--bg-surface); }
+  .loss-map p { margin:4px 0; }
+  .ranking-grid { display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin:12px 0; }
+  .ranking-formula { padding:10px 14px;border:1px solid var(--blueprint);background:var(--bg-surface); }
+  .ranking-formula p { margin:4px 0; }
+  .ranking-formula pre { font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere; }
+  .ranking-code { padding:10px 14px;margin:10px 0;border:1px solid var(--rule-soft);background:var(--bg-surface);font-size:.86rem;white-space:pre-wrap;overflow-wrap:anywhere; }
+  @media(max-width:650px) { .loss-map,.ranking-grid { grid-template-columns:1fr; } .ranking-code { font-size:.76rem; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · 训练代码 · 数据怎样教学生排序</p>
+<h1>配对视频，要比不配对视频高出一段分差</h1>
+<div class="batch-feedback">上一题正确：总梯度为 0.6，普通 SGD 会让这个参数减小。两项梯度合起来，更新方向可能随 w 改变。</div>
+<p>KL 与动态权重已经接起来。现在补齐继承分支的数据监督；作者在这里把三项损失相加：</p>
+<pre class="ranking-code"><code>loss = c_tri_loss + c_guide_loss + c_nce_loss</code></pre>
+<div class="loss-map">
+  <div><p><b>c_tri_loss</b></p><p>数据监督：triplet 排序损失，本页开始看它。</p></div>
+  <div><p><b>c_guide_loss</b></p><p>蒸馏：已经乘过系数的 KL 项。</p></div>
+  <div><p><b>c_nce_loss</b></p><p>数据监督：InfoNCE 项，稍后展开。</p></div>
+</div>
+<p>排序损失用<b>视频级分数</b>：每个视频取最高帧分数，也就是前面函数的第一个返回值。现在比较候选视频之间的得分。</p>
+<div class="ranking-grid">
+  <table class="batch-table"><caption>一个教学三元组：查询 Q、视频 A、视频 B</caption><thead><tr><th scope="col">候选视频</th><th scope="col">与 Q 的标注关系</th><th scope="col">学生分数</th></tr></thead><tbody><tr><th scope="row">A，正样本</th><td>配对</td><td>0.6</td></tr><tr><th scope="row">B，负样本</th><td>不配对</td><td>0.5</td></tr></tbody></table>
+  <div class="ranking-formula"><p><b>margin = 0.2</b>：希望正样本至少领先这么多分。</p><pre><code>目标：正样本分数 ≥ 负样本分数 + margin
+
+单项损失 = max(
+    0,
+    margin + 负样本分数 − 正样本分数
+)</code></pre><p>分差够了，这一项为 0；分差不够，就按还差多少来惩罚。</p></div>
+</div>
+<div class="paper-question"><p><b>现在 A 已经排在 B 前面：</b>这一个三元组的排序损失是 0 吗？代入公式算一下。</p></div>
+<footer class="paper-footer">分数 0.6、0.5 和 margin = 0.2 是教学设置，未经模型推理；这里先看查询到视频的一个三元组，完整函数还会计算反向检索并按 batch 汇总。来源：<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L121-L134" target="_blank" rel="noopener">继承分支损失</a>、<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L286-L302" target="_blank" rel="noopener">查询到视频排序损失</a>。本页由导师制作，未经论文及课程作者审阅。</footer>

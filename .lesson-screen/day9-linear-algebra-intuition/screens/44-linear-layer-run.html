@@ -1,0 +1,35 @@
+<p class="ls-eyebrow">Day9 · 01/01 · WSL 验证</p>
+<h1>无偏置线性层：y = Wx</h1>
+<p>手算结果正确：输出为 [−0.09, 0.68]；三维输入、四维输出需要 (4,3) 的权重矩阵。实际运行待验证。</p>
+<div class="ls-card"><pre>python - &lt;&lt;'PY'
+class Vector:
+    def __init__(self, components):
+        self.components = list(components)
+        self.dim = len(self.components)
+
+
+class Matrix:
+    def __init__(self, rows):
+        self.rows = [list(row) for row in rows]
+        self.shape = (len(self.rows), len(self.rows[0]))
+
+    def __matmul__(self, other):
+        return Vector([
+            sum(self.rows[i][j] * other.components[j]
+                for j in range(self.shape[1]))
+            for i in range(self.shape[0])
+        ])
+
+
+weights = Matrix([[0.1, -0.2, 0.3], [0.4, 0.5, -0.1]])
+x = Vector([1.0, 0.5, -0.3])
+before = [row[:] for row in weights.rows]
+y = weights @ x
+
+print("weights.shape =", weights.shape)
+print("y.components =", y.components)
+print("y (2 decimals) =", [f"{value:.2f}" for value in y.components])
+print("y.dim =", y.dim)
+print("weights unchanged =", weights.rows == before)
+PY</pre></div>
+<p>本段只保留矩阵乘向量所需的方法。小数可能因二进制浮点表示出现尾差；格式化只改变显示，不改变原数值。一次前向计算不会更新权重。</p>

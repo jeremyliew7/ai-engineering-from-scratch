@@ -1,0 +1,73 @@
+<style>
+  :root { --font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace; }
+  body { font-size: 18px; line-height: 1.62; }
+  .ls-page { max-width: 1080px; padding: 22px 28px 28px; }
+  h1 { font-family: var(--font-display); font-weight: 400; color: var(--blueprint); font-size: 2rem; line-height: 1.15; letter-spacing: .02em; }
+  .ls-eyebrow, .ls-note, .ls-rail li, .ls-rail li::before { color: var(--ink-soft); }
+  .ls-eyebrow { margin-bottom: 8px; }
+  .ls-rail { margin: 12px 0 16px; gap: 6px; }
+  .ls-rail li { padding: 5px 10px; }
+  .ls-rail li.is-done { opacity: 1; }
+  .paper-feedback { border-left: 3px solid var(--blueprint); padding-left: 14px; }
+  .paper-code { background: var(--bg-surface); border: 1px solid var(--rule-soft); padding: 12px 16px; font-size: 1rem; margin: 14px 0; }
+  .paper-code mark { color: var(--blueprint); background: var(--blueprint-tint); padding: 3px; }
+  .paper-formula { margin: 14px 0; padding: 10px 18px; background: var(--blueprint-tint); border: 1px solid var(--blueprint); }
+  .paper-formula math { font-size: 1.4rem; margin: 4px 0; }
+  .paper-formula p { margin: 6px 0; text-align: center; }
+  .paper-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 14px 0; }
+  .paper-table th, .paper-table td { padding: 10px 12px; border: 1px solid var(--rule-soft); text-align: left; font-weight: 400; }
+  .paper-table th:first-child { width: 160px; }
+  .paper-table thead { background: var(--bg-surface); }
+  .paper-table code { font-size: .95rem; font-variant-numeric: tabular-nums; }
+  .paper-table .pending { color: var(--blueprint); }
+  .ls-question { padding: 12px 16px; margin-top: 12px; }
+  .ls-prompt { font-size: 1rem; margin: 0 0 10px; }
+  .ls-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .ls-choice { min-height: 44px; font-size: .85rem; padding: 10px; text-align: left; }
+  .paper-footer { margin-top: 12px; font-size: .78rem; color: var(--ink-soft); line-height: 1.6; }
+  .paper-footer a { overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .ls-page { padding: 18px 12px 24px; }
+    h1 { font-size: 1.65rem; }
+    .paper-code { font-size: .82rem; padding: 10px; }
+    .paper-formula math { font-size: 1.1rem; }
+    .paper-table th, .paper-table td { padding: 8px 6px; }
+    .paper-table th:first-child { width: 80px; }
+    .paper-table code { font-size: .8rem; overflow-wrap: anywhere; }
+    .ls-choices { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · ICCV 2023 · 06</p>
+<h1>除以温度，改变了什么？</h1>
+<ol class="ls-rail" aria-label="论文学习步骤">
+  <li class="is-done">帧级匹配</li><li class="is-done">分布与 KL</li><li class="is-now" aria-current="step">官方函数</li><li>动态权重</li>
+</ol>
+<p class="paper-feedback">上一题回答正确：KL 函数会把第一个输入直接当作概率的对数使用。</p>
+<pre class="paper-code"><code>F.softmax(scores <mark>/ temperature</mark>, dim=-1)</code></pre>
+<p>温度记作 τ。softmax 先对缩放后的分数取指数，再除以这些指数的总和。</p>
+<div class="paper-formula">
+  <math display="block" aria-label="第 i 帧权重等于 e 的分数除以温度次方，除以所有帧相应指数的总和">
+    <mrow><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>/</mo><mi>τ</mi></mrow></msup><mrow><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>j</mi></msub><mo>/</mo><mi>τ</mi></mrow></msup></mrow></mfrac></mrow>
+  </math>
+  <p>z 是相似度分数，P 是归一化后的帧权重。</p>
+</div>
+<p>换一组三帧分数 <code>z = (0, 0.2, 0.4)</code>，只改变温度。</p>
+<table class="paper-table" aria-label="同一组分数在两种温度下的计算过程">
+  <thead><tr><th scope="col">计算步骤</th><th scope="col">温度 τ = 1</th><th scope="col">温度 τ = 0.2</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">原始分数 z</th><td><code>(0, 0.2, 0.4)</code></td><td><code>(0, 0.2, 0.4)</code></td></tr>
+    <tr><th scope="row">除以温度 z / τ</th><td><code>(0, 0.2, 0.4)</code></td><td><code>(0, 1, 2)</code></td></tr>
+    <tr><th scope="row">softmax 输出</th><td><code>(0.269, 0.329, 0.402)</code></td><td class="pending">先预测分布怎样变化</td></tr>
+  </tbody>
+</table>
+<div class="ls-question" data-question="paper01-lower-temperature">
+  <p class="ls-prompt">温度从 1 降到 0.2 后，softmax 分布会怎样变化？请在聊天中说明理由。</p>
+  <div class="ls-choices">
+    <button class="ls-choice" type="button" data-choice="A">A. 更平均</button>
+    <button class="ls-choice" type="button" data-choice="B">B. 更集中在第 3 帧</button>
+    <button class="ls-choice" type="button" data-choice="C">C. 保持不变</button>
+  </div>
+</div>
+<footer class="paper-footer">新构造的教学分数。温度为 1 时的数值经脚本计算，保留三位小数。<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model_components.py#L79-L97" target="_blank" rel="noopener">ICCV 原版代码</a>使用温度 0.2。本页由导师制作，未经课程作者审阅。</footer>

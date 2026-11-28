@@ -1,0 +1,14 @@
+<p class="ls-eyebrow">Day9 · 01/01 · Gram–Schmidt 运行核对</p>
+<h1>验证长度、正交性与输入不变</h1>
+<div class="ls-card"><pre>def __sub__(self, other):
+    return Vector([
+        a - b
+        for a, b in zip(self.components, other.components)
+    ])</pre></div>
+<p>w - proj 调用 w.__sub__(proj)，返回新 Vector；赋值只改变 w 指向的对象。此处假设两个向量维度相同。</p>
+<div class="ls-card"><pre>输入：[1, 0, 0]、[1, 1, 0]、[1, 2, 3]
+检查：每个输出向量的长度，以及不同输出向量的点积。
+追加冗余向量：[2, 0, 0]
+检查：输出方向的数量是否改变，以及输入是否保持原样。</pre></div>
+<p>使用聊天中的完整 WSL 命令运行；本次独立脚本只包含所需方法。先验证投影，再验证 Gram–Schmidt。</p>
+<p>运行后说 check terminal；核对结果后继续讲数值计算库中的对应操作。</p>

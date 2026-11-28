@@ -1,0 +1,8 @@
+<h2>手写反射：矩阵的每一行算一个输出坐标</h2><pre>def reflection_y():
+    return [[-1, 0], [0, 1]]
+
+def mat_vec_mul(matrix, vector):
+    return [
+        sum(matrix[i][j] * vector[j] for j in range(len(vector)))
+        for i in range(len(matrix))
+    ]</pre><p>输入 (2, 1)。第一行算 −1 × 2 + 0 × 1 = −2，第二行算 0 × 2 + 1 × 1 = 1，输出 [−2, 1]。</p><p>预测：把输入换为 [−3, 2]。当 i = 0 时，内层 sum 加起来的两个乘积分别是多少？</p>

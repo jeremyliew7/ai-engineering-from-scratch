@@ -1,0 +1,17 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 行化简：寻找主元</p>
+<h1>在尚未处理的行里，找当前列的非零元素</h1>
+<div class="ls-card"><pre>for col in range(dim):
+    pivot = None
+    for row in range(rank, len(rows)):
+        if abs(rows[row][col]) &gt; 1e-10:
+            pivot = row
+            break
+    if pivot is None:
+        continue</pre></div>
+<p>rank 此时记录已找到的主元数，也指向下一条待安排主元的行。pivot 保存候选行索引；None 表示尚未找到。break 结束内层查找，continue 跳到下一列。</p>
+<p>1e-10 是示例中的绝对容差，用于把很小的数视为零；判断会受数据尺度影响。此代码选择第一个超过阈值的元素，并非最大绝对值选主元。</p>
+<div class="ls-question" data-question="pivot-search"><pre>rows = [[0, 1, 0],
+        [2, 0, 0],
+        [4, 1, 0]]
+rank = 0
+col = 0</pre><p class="ls-prompt">查找结束时 pivot 是多少？它保存的是元素值还是行索引？为什么不继续选第三行？</p><p>先在聊天中预测；这里只讨论寻找主元，尚未执行交换或消元。</p></div>

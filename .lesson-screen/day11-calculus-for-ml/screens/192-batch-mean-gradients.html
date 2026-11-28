@@ -1,0 +1,17 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 平均损失与平均梯度</p>
+<h2>两个样本用同一组参数计算</h2>
+<div class="ls-card">
+<p>重新从 w=1、b=0 出发。这轮在两个样本都算完后才更新。</p>
+<table class="ls-vars">
+<tr><th>样本 (x, y)</th><th>预测</th><th>误差</th><th>平方损失</th><th>对 dw 的贡献</th><th>对 db 的贡献</th></tr>
+<tr><td>(1, 3)</td><td>1</td><td>−2</td><td>4</td><td>−4</td><td>−4</td></tr>
+<tr><td>(2, 5)</td><td>2</td><td>−3</td><td>9</td><td>−12</td><td>−6</td></tr>
+</table>
+<pre><code>dw /= len(xs)
+db /= len(xs)
+total_loss /= len(xs)
+w -= lr * dw
+b -= lr * db</code></pre>
+<p>这里 len(xs)=2。先累加每列，再除以 2，得到平均损失及其梯度。</p>
+</div>
+<div class="ls-card"><p>取平均后 total_loss、dw、db 各是多少？</p></div>

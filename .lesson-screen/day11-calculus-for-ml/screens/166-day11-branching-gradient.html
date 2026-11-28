@@ -1,0 +1,19 @@
+<p class="ls-eyebrow">Day11 · 01/04 面向机器学习的微积分 · 计算图</p>
+<h2>同一个参数，两条通往损失的路径</h2>
+<p class="ls-lead">u = 3w + 1，L = u² + w²，当前 w = 1。</p>
+<div class="ls-grid">
+  <div class="ls-card">
+    <p class="ls-card-label">预测误差</p>
+    <p>w → u → u² → L</p>
+    <p>沿路径，把相邻节点间的局部斜率相乘。</p>
+  </div>
+  <div class="ls-card">
+    <p class="ls-card-label">权重惩罚</p>
+    <p>w → w² → L</p>
+    <p>计算平方项对 w 的局部斜率。</p>
+  </div>
+</div>
+<div class="ls-card">
+  <p class="ls-card-label">预测</p>
+  <p>两条路径分别贡献多少？把它们相加，总梯度 dL/dw 是多少？</p>
+</div>

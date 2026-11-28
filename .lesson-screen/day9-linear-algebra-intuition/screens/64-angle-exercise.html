@@ -1,0 +1,11 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 练习 1：向量夹角</p>
+<h1>从余弦相似度得到角度</h1>
+<p>点积可用于匹配分数；余弦相似度去掉向量长度的影响，描述方向接近程度。夹角提供另一种表达方向差异的方式。</p>
+<div class="ls-card"><pre>import math
+
+def angle_between(self, other):
+    cosine = self.cosine_similarity(other)
+    cosine = max(-1.0, min(1.0, cosine))
+    return math.degrees(math.acos(cosine))</pre></div>
+<p>把方法加入 Vector 类。math.acos 是反余弦，返回弧度；math.degrees 将弧度转为度。有效余弦值必须在 [-1, 1] 内，截断用于处理浮点舍入导致的轻微越界。两向量须非零。</p>
+<div class="ls-question" data-question="angle-exercise"><p class="ls-prompt">当余弦相似度分别是 1、0、-1 时，夹角分别是多少度？如果浮点计算得到 1.0000000002，截断后是多少，为什么需要截断？</p></div>

@@ -1,0 +1,8 @@
+<p class="ls-eyebrow">Day9 · 01/01 · QR 分解</p>
+<h1>为什么 R 是上三角矩阵？</h1>
+<div class="ls-card"><pre>R = [[1, 1, 1],
+     [0, 1, 2],
+     [0, 0, 3]]</pre></div>
+<p>按列进行 Gram–Schmidt 时，第 j 个原向量只需要前 j 个正交方向重建。因此 R 的第 j 列在第 j 行以下都是零。</p>
+<p>Q 的列两两正交且长度为 1，因此 QᵀQ = I。这里讨论列满秩矩阵的薄 QR 分解。</p>
+<div class="ls-question" data-question="qtq-entry"><p class="ls-prompt">QᵀQ 的第 i 行、第 j 列是 uᵢ · uⱼ。对角线上的值是多少？非对角线上的值是多少？为什么？</p><p>请在聊天中回答。</p></div>

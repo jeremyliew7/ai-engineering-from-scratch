@@ -1,0 +1,21 @@
+<p class="ls-eyebrow">Day11 · 01/04 面向机器学习的微积分 · 牛顿法</p>
+<h2>斜率要从 6 降到 0，需要走多远？</h2>
+<div class="ls-card">
+  <p class="ls-card-label">先看一维 · f(t) = t²，从 t = 3 出发</p>
+  <p>当前位置的斜率是 6，曲率是 2。每往左走 1，斜率减少 2。</p>
+  <table class="ls-vars">
+    <thead><tr><th scope="col">位置 t</th><th scope="col">从起点走了多远</th><th scope="col">斜率 f′(t)</th></tr></thead>
+    <tbody>
+      <tr><td>3</td><td>原地</td><td>6</td></tr>
+      <tr><td>2</td><td>往左 1</td><td>4</td></tr>
+      <tr><td>1</td><td>往左 2</td><td>2</td></tr>
+      <tr><td>0</td><td>往左 3</td><td>0</td></tr>
+    </tbody>
+  </table>
+  <p>要把斜率减少 6，每单位距离减少 2，所以要往左走 6 ÷ 2 = 3。带方向的位移是 −3。</p>
+</div>
+<div class="ls-card">
+  <p class="ls-card-label">回到二维例子</p>
+  <p>在 f(x, y) = x² + 4y² 的 (1, 1) 处，只沿 y 走。当前沿 y 的斜率是 8，曲率也是 8。</p>
+  <p>要把沿 y 的斜率降到 0，y 应该增加还是减少？改多少？</p>
+</div>

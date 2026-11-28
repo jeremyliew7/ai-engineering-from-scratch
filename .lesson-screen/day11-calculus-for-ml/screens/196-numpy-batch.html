@@ -1,0 +1,15 @@
+<p class="ls-eyebrow">Day11 · 01/04 · NumPy 批量计算</p>
+<h2>同一个公式，一次处理整个数组</h2>
+<div class="ls-card"><p>手算示例重新从 w=1、b=0 开始，只用两个样本。</p><pre><code>import numpy as np
+
+x = np.array([1.0, 2.0])
+y = np.array([3.0, 5.0])
+w, b = 1.0, 0.0
+
+pred = w * x + b
+error = pred - y
+loss = np.mean(error ** 2)
+dw = np.mean(2 * error * x)
+db = np.mean(2 * error)</code></pre>
+<p>pred 是 [1, 2]，error 是 [−2, −3]。乘法逐项进行；np.mean 把数组元素相加，再除以元素数量。</p></div>
+<div class="ls-card"><p>先不运行：2 * error * x 得到什么数组？np.mean 之后，dw 是数组还是一个数？</p></div>

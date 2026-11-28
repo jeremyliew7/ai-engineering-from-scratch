@@ -1,0 +1,11 @@
+<p class="ls-eyebrow">Day10 · 01/02 · 第一步：读懂行与列</p>
+<h2>一个输出，要读取哪些输入？</h2>
+<p class="ls-lead">全连接层中，每个输出都会读取全部输入，并使用自己的一组权重。</p>
+<div class="ls-grid">
+<div class="ls-card"><p class="ls-card-label">输入 x · 3 个特征</p><pre>0.5
+0.8
+0.2</pre><p>按列存放，一个样本。</p></div>
+<div class="ls-card"><p class="ls-card-label">权重 W · 2 行 × 3 列</p><table><tr><th></th><th>输入 1</th><th>输入 2</th><th>输入 3</th></tr><tr><th>输出 1</th><td>w₁₁</td><td>w₁₂</td><td>w₁₃</td></tr><tr><th>输出 2</th><td>w₂₁</td><td>w₂₂</td><td>w₂₃</td></tr></table></div>
+</div>
+<div class="ls-question" data-question="day10-output-row"><p class="ls-prompt">计算第一个输出时，应取 W 的第一行，还是第一列？为什么？</p><div class="ls-choices"><button class="ls-choice" data-choice="row">第一行</button><button class="ls-choice" data-choice="column">第一列</button></div></div>
+<p class="ls-note">请在聊天中回答。这里采用输入为列向量的约定。</p>

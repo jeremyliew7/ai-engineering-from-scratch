@@ -1,0 +1,16 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · 沿第一行展开</p>
+<h2>元素 × 符号 × 子矩阵行列式</h2>
+<pre class="ls-code"><code>det = 0
+for j in range(self.cols):
+    minor = Matrix([
+        [self.data[i][k] for k in range(self.cols) if k != j]
+        for i in range(1, self.rows)
+    ])
+    det += ((-1) ** j) * self.data[0][j] * minor.determinant()
+return det</code></pre>
+<p>j=0、1、2 时，(-1)**j 分别为 +1、−1、+1。minor.determinant() 对更小的方阵调用同一个方法。</p>
+<div class="ls-card"><pre>A = [[1, 2, 3],
+     [0, 4, 5],
+     [1, 0, 6]]</pre><p>j=0：+1 × det([[4,5],[0,6]]) = 24（手算）</p><p>j=1：−2 × det([[0,5],[1,6]])</p><p>j=2：+3 × det([[0,4],[1,0]])</p></div>
+<div class="ls-question" data-question="day10-det-expansion"><p class="ls-prompt">后两项分别是多少？三项加起来，det(A) 是多少？</p></div>
+<p class="ls-note">手算预测，尚未运行。递归到 2×2 或 1×1 时由基础分支直接返回。</p>

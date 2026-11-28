@@ -1,0 +1,6 @@
+<h2>把先后顺序写进代码</h2><p>关于 y 轴反射：输入 [−3, 2]，输出 [3, 2]。</p><pre>p = [1.0, 0.0]
+R = rotation_2d(math.pi / 2)
+S = scaling_2d(2, 0.5)
+
+turned = mat_vec_mul(R, p)       # 约 [0, 1]
+out = mat_vec_mul(S, turned)</pre><p>如果先构造一个矩阵，然后只调用一次 mat_vec_mul，组合矩阵应该写成 mat_mul(S, R) 还是 mat_mul(R, S)？</p>

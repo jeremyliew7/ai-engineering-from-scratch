@@ -1,0 +1,19 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 行化简：消元</p>
+<h1>当前行减去 factor 倍主元行</h1>
+<div class="ls-card"><pre>for row in range(len(rows)):
+    if row != rank and abs(rows[row][col]) &gt; 1e-10:
+        factor = rows[row][col]
+        rows[row] = [
+            rows[row][j] - factor * rows[rank][j]
+            for j in range(dim)
+        ]
+rank += 1</pre></div>
+<p>row 遍历所有行；排除主元行，并跳过当前列已接近 0 的行。factor 保存待消去的元素。j 遍历整行每一列，逐项减去 factor 倍主元行。</p>
+<p>主元已归一化为 1，因此当前列的新值是 factor − factor × 1 = 0。其他列也必须同步做同样的行运算，不能只把一个元素改成 0。</p>
+<p>列表推导式先完整生成新列表，再替换当前行。rank += 1 位于循环外：完成这一列的消元后，主元数只增加一次。</p>
+<div class="ls-question" data-question="eliminate"><pre>rows = [[1.0, 0.0, 0.0],
+        [0,   1,   0  ],
+        [4,   1,   0  ]]
+rank = 0
+col = 0
+dim = 3</pre><p class="ls-prompt">哪些行会被跳过，为什么？处理 row = 2 时 factor 是多少，新的一行是什么？整个循环结束后 rank 是多少？</p><p>先在聊天里预测，回答后再用逐行回放核对。</p></div>

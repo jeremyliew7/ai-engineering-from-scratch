@@ -1,0 +1,11 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 线性层</p>
+<h1>每一行权重，计算一个输出特征</h1>
+<div class="ls-card"><pre>weights = Matrix([
+    [0.1, -0.2,  0.3],
+    [0.4,  0.5, -0.1],
+])
+x = Vector([1.0, 0.5, -0.3])
+y = weights @ x</pre></div>
+<p>采用课程 Julia 示例中的固定权重，用已实现的 Python 类表示。weights 的形状是 (2,3)，把三个输入特征映射到两个输出特征。每行权重与全部输入做点积。</p>
+<p>这里演示无偏置线性层 y = Wx。常见层也可以包含偏置 y = Wx + b；激活函数是另一项运算。一次前向计算不会自动更新权重。</p>
+<div class="ls-question" data-question="linear-layer"><p class="ls-prompt">y 的两个分量分别是多少？若保持输入三维、改为输出四维，weights 应是什么形状？</p><p>先手算预测，不需要运行。实际运行时会提供完整代码。</p></div>

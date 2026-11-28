@@ -1,0 +1,14 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 泰勒近似代码</p>
+<h2>二阶项这次能增加多少？</h2>
+<div class="ls-card">
+<p>f(x) = sin(x)，起点 x0 = 0，移动量 h = 0.5（弧度）。</p>
+<table class="ls-vars">
+<tr><th>起点函数值 sin(0)</th><td>0</td></tr>
+<tr><th>起点一阶导数 cos(0)</th><td>1</td></tr>
+<tr><th>起点二阶导数 −sin(0)</th><td>0</td></tr>
+</table>
+<pre><code>result = f(x0)
+result += f_prime(x0) * h
+result += 0.5 * f_double_prime(x0) * h ** 2</code></pre>
+</div>
+<div class="ls-card"><p>order=1 和 order=2 分别会返回多少？为什么两者会一样？</p></div>

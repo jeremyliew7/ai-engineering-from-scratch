@@ -1,0 +1,19 @@
+<p class="ls-eyebrow">Day11 · 01/04 面向机器学习的微积分 · Hessian</p>
+<h2>一个坐标变了，两条斜率各变多少？</h2>
+<div class="ls-card">
+  <p class="ls-card-label">f(x, y) = x² + 3xy + y²</p>
+  <p>沿 x 的斜率 g<sub>x</sub> = 2x + 3y。沿 y 的斜率 g<sub>y</sub> = 3x + 2y。</p>
+  <table class="ls-vars">
+    <thead><tr><th scope="col">位置</th><th scope="col">g<sub>x</sub></th><th scope="col">g<sub>y</sub></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">起点 (1, 2)</th><td>8</td><td>7</td></tr>
+      <tr><th scope="row">只把 x 增加 0.1 → (1.1, 2)</th><td>8.2</td><td>7.3</td></tr>
+      <tr><th scope="row">只把 y 增加 0.1 → (1, 2.1)</th><td>待求</td><td>待求</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="ls-card">
+  <p class="ls-card-label">Hessian 的列</p>
+  <p>第一列对应移动 x：(0.2, 0.3) ÷ 0.1 = (2, 3)。</p>
+  <p>从同一起点只移动 y。两条斜率各变多少？Hessian 的第二列是什么？</p>
+</div>

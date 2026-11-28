@@ -1,0 +1,36 @@
+<p class="ls-eyebrow">Day9 · 01/01 · WSL 验证</p>
+<h1>归一化与余弦相似度</h1>
+<p>预测正确：unit.components 为 [0.6, 0.8]，原向量保持 [3, 4]，余弦相似度为 1。返回类型分别为 Vector 和 float。实际运行待验证。</p>
+<div class="ls-card"><pre>python - &lt;&lt;'PY'
+class Vector:
+    def __init__(self, components):
+        self.components = list(components)
+        self.dim = len(self.components)
+
+    def dot(self, other):
+        return sum(a * b for a, b in zip(self.components, other.components))
+
+    def magnitude(self):
+        return sum(x**2 for x in self.components) ** 0.5
+
+    def normalize(self):
+        mag = self.magnitude()
+        return Vector([x / mag for x in self.components])
+
+    def cosine_similarity(self, other):
+        return self.dot(other) / (self.magnitude() * other.magnitude())
+
+
+a = Vector([3, 4])
+b = Vector([6, 8])
+unit = a.normalize()
+similarity = a.cosine_similarity(b)
+
+print("unit.components =", unit.components)
+print("a.components =", a.components)
+print("unit.magnitude() =", unit.magnitude())
+print("similarity =", similarity)
+print("type(unit).__name__ =", type(unit).__name__)
+print("type(similarity).__name__ =", type(similarity).__name__)
+PY</pre></div>
+<p>复制到 WSL 终端运行后，在聊天中说“check terminal”。</p>

@@ -1,0 +1,13 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · 全连接层</p>
+<h2>加权求和 → 加偏置 → ReLU</h2>
+<pre class="ls-code"><code>def relu_matrix(m):
+    return Matrix([[max(0, val) for val in row] for row in m.data])
+
+pre_activation = weights.matmul(inputs) + bias
+output = relu_matrix(pre_activation)</code></pre>
+<p>ReLU 对每个元素取 max(0, val)：负数变为 0，非负数保持不变。</p>
+<div class="ls-card"><p class="ls-card-label">固定权重的教学示例</p><pre>inputs  = [[0.5], [0.8], [0.2]]
+weights = [[1, 0, -1], [0, -1, 0]]
+bias    = [[0.1], [0.1]]</pre><p>形状：(2,3) @ (3,1) + (2,1) → (2,1)</p></div>
+<div class="ls-question" data-question="day10-dense-layer"><p class="ls-prompt">pre_activation 的两个元素分别是多少？经过 ReLU 后，output 是什么？</p></div>
+<p class="ls-note">手算预测，尚未运行。用固定权重替代教材的随机权重，便于核对。偏置与乘积形状相同，无需广播。</p>

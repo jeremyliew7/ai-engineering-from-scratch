@@ -1,0 +1,61 @@
+<style>
+  .paper-focus { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .image-wrap { max-width:600px; }
+  #decay-view { max-width:360px; }
+  .dynamic-formula { color:var(--blueprint); font-size:1.22rem; margin:6px 0; }
+  .dynamic-table { width:100%; border-collapse:collapse; font-size:.9rem; margin:6px 0; }
+  .dynamic-table th,.dynamic-table td { padding:5px 12px; border-bottom:1px solid var(--rule-soft); text-align:left; }
+  .dynamic-table th { background:var(--bg-surface); }
+  .dynamic-note { font-size:.88rem; margin:5px 0; }
+  .paper-steps { margin:8px 0; }
+  .paper-code pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+  @media(max-width:650px) { .dynamic-table { font-size:.79rem; } .dynamic-table th,.dynamic-table td { padding:5px; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · Figure 2 · 动态蒸馏系数</p>
+<h1>随着训练推进，减小老师的指导系数</h1>
+<p class="paper-intro">看黄色区域右端：纵轴是蒸馏系数 w，横轴 t 表示训练轮次。</p>
+<div class="paper-controls" aria-label="原图视图选择">
+  <button type="button" id="view-full" aria-pressed="true">完整图 2</button>
+  <button type="button" id="view-decay" aria-pressed="false">放大衰减曲线</button>
+</div>
+<figure class="paper-figure">
+  <div class="image-wrap" id="full-view"><img src="{{FIGURE2}}" alt="原论文图 2，蓝框定位黄色动态知识蒸馏区域右端的衰减曲线。"/>{{FIGURE2_FOCUS}}</div>
+  <div class="image-wrap" id="decay-view" hidden><img src="{{DECAY}}" alt="原图中的衰减曲线：蒸馏系数 w 随训练轮次 t 逐渐减小。"/>{{DECAY_FOCUS}}</div>
+  <figcaption>原论文图 2。第 3.3 节给出 w(t) = w₀g(t)，并讨论指数、线性、Sigmoid 三种衰减。</figcaption>
+</figure>
+<p class="dynamic-formula">继承分支损失：L<sub>I</sub> = L<sub>s</sub> + w(t)L<sub>c</sub></p>
+<div class="paper-steps">
+  <div class="paper-step"><p><b>L<sub>s</sub>：依据训练集配对学习</b></p><p class="detail">利用已知的查询与视频对应关系，让正确配对的检索分数高于不匹配的配对。</p></div>
+  <div class="paper-step"><p><b>L<sub>c</sub>：学习老师的判断</b></p><p class="detail">就是刚才的 KL 蒸馏损失。w 是乘在整个损失项前面的一个系数。</p></div>
+  <div class="paper-step"><p><b>w(t)：按训练轮次衰减</b></p><p class="detail">作者希望前期借助老师知识，后期减小模仿约束，让学生更多适应当前数据。</p></div>
+</div>
+<p class="dynamic-note">教学设定：w₀ = 1、g(t) = 0.5<sup>t</sup>。暂固定 L<sub>s</sub> = 0.6、L<sub>c</sub> = 0.4，只观察系数的作用。</p>
+<table class="dynamic-table"><thead><tr><th>训练轮次 t</th><th>系数 w(t)</th><th>蒸馏项 wL<sub>c</sub></th><th>总损失 L<sub>I</sub></th></tr></thead><tbody>{{ROWS}}</tbody></table>
+<div class="paper-question"><p>假设手动把 w 设为 0，继承分支还会继续学习吗？如果会，依据哪一项损失？</p></div>
+<details class="paper-code"><summary>对照代码中的指数衰减路径</summary>
+<pre><code># train.py：选择 decay_way == 1 时
+model.weight = weight_decay(opt.exponential_k, epoch_i)
+
+# weight_decay 内部计算
+weight = k ** rate
+
+# model.py：蒸馏损失前的完整系数
+self.scale_weight * self.weight + self.init_weight</code></pre>
+<p>这条指数下降路径中 <code>init_weight = 0</code>，因此完整系数就是初始强度乘衰减函数。它由训练轮次的预设公式计算。</p>
+<p>老师与当前数据之间可能存在领域差异。衰减是作者用来减少持续模仿约束的设计；当前表格只隔离系数效果，真实训练中各项损失也会变化。</p>
+</details>
+<footer class="paper-footer">来源：论文式 6、式 7、第 3.3 节；<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/train.py#L88-L98" target="_blank" rel="noopener">逐轮更新蒸馏系数</a>与<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L124-L126" target="_blank" rel="noopener">蒸馏损失调用</a>。表格为教学参数的实际计算结果。</footer>
+<script>
+(() => {
+  const full=document.getElementById('full-view'), detail=document.getElementById('decay-view');
+  const fullButton=document.getElementById('view-full'), detailButton=document.getElementById('view-decay');
+  function show(view,notify=false) {
+    const zoom=view==='decay';full.hidden=zoom;detail.hidden=!zoom;
+    fullButton.setAttribute('aria-pressed',String(!zoom));detailButton.setAttribute('aria-pressed',String(zoom));
+    if(notify&&window.lessonScreen)window.lessonScreen.send({type:'part',part:view,label:zoom?'放大动态衰减曲线':'完整图 2'});
+  }
+  fullButton.addEventListener('click',()=>show('full',true));
+  detailButton.addEventListener('click',()=>show('decay',true));
+  show(new URLSearchParams(location.search).get('view')==='decay'?'decay':'full');
+})();
+</script>

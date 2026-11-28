@@ -1,0 +1,33 @@
+<p class="ls-eyebrow">Day12 · 01/09 Information Theory · 从两列计算到互信息</p>
+<p class="ls-lead">先读懂图中的两列，再看线索能消除多少不确定性。</p>
+<section class="ls-card">
+  <p class="ls-card-label">回应图上“让老师解释”的点击</p>
+  <p>图中 9 个 A、1 个 B 表示 P = [0.9, 0.1] 的权重。</p>
+  <p><b>左列：</b>用 P 算每项惊讶，再按 P 加权，得到 H(P) ≈ 0.4690 bit。</p>
+  <p><b>右列：</b>用 Q 算每项惊讶，仍按 P 加权。当前 Q = [0.5, 0.5]，得到 H(P,Q) = 1 bit。</p>
+  <p><b>两列之差：</b>KL(P ‖ Q) ≈ 0.5310 bit。</p>
+  <p>只训练学生 Q、固定老师 P：左列不变，右列和两列之差同增同减。</p>
+</section>
+<ol class="ls-rail"><li class="is-done">熵与 KL</li><li class="is-now">互信息</li><li>分类损失与困惑度</li><li>代码练习</li><li>返回 DL-DKD</li></ol>
+<section class="ls-card">
+  <p class="ls-card-label">新问题 · 知道 X 后，关于 Y 少了多少不确定性？</p>
+  <p>Y 是一枚公平硬币的结果，正反各占 1/2。没有线索时，H(Y) = 1 bit。</p>
+</section>
+<div class="ls-grid">
+  <section class="ls-card">
+    <p class="ls-card-label">情形 A · 完全准确的线索</p>
+    <p>看见正面就发“红”，看见反面就发“蓝”。</p>
+    <p>X 是你收到的颜色消息。</p>
+  </section>
+  <section class="ls-card">
+    <p class="ls-card-label">情形 B · 无关的线索</p>
+    <p>X 是另一枚独立公平硬币的结果。</p>
+    <p>它与 Y 没有关系。</p>
+  </section>
+</div>
+<section class="ls-card">
+  <p class="ls-card-label">分别判断 A、B</p>
+  <p>1. 知道 X 后，关于 Y 还剩多少不确定性：0 bit 还是 1 bit？</p>
+  <p>2. 线索 X 帮你消除了多少不确定性？</p>
+</section>
+<p class="ls-note">以上为离散变量的教学设定。请在聊天集中回答两个情形。</p>

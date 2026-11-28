@@ -1,0 +1,18 @@
+<p class="ls-eyebrow">Day11 · 01/04 面向机器学习的微积分 · Hessian</p>
+<h2>两个坐标一起动时，交叉项会怎样？</h2>
+<div class="ls-card">
+  <p class="ls-card-label">f(x, y) = x² + 3xy + y² · 从原点出发</p>
+  <p>函数值和梯度在原点都是零。只沿 x 或 y 的轴走 0.1，函数值都增至 0.01。</p>
+  <table class="ls-vars">
+    <caption>Hessian</caption>
+    <thead><tr><th scope="col">观察的斜率</th><th scope="col">移动 x</th><th scope="col">移动 y</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">沿 x 的斜率</th><td>2</td><td>3</td></tr>
+      <tr><th scope="row">沿 y 的斜率</th><td>3</td><td>2</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="ls-card">
+  <p class="ls-card-label">预测</p>
+  <p>两次从原点出发，分别走到 (0.1, 0.1) 和 (0.1, −0.1)。比较两处的函数值，原点是什么样的点？</p>
+</div>

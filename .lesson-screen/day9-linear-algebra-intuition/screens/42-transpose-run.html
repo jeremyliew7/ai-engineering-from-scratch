@@ -1,0 +1,27 @@
+<p class="ls-eyebrow">Day9 · 01/01 · WSL 验证</p>
+<h1>转置及转置两次</h1>
+<p>预测正确：T.rows = [[1,4],[2,5],[3,6]]，T.shape = (3,2)。i = 1 时取出 2 和 5。实际运行待验证。</p>
+<div class="ls-card"><pre>python - &lt;&lt;'PY'
+class Matrix:
+    def __init__(self, rows):
+        self.rows = [list(row) for row in rows]
+        self.shape = (len(self.rows), len(self.rows[0]))
+
+    def transpose(self):
+        return Matrix([
+            [self.rows[j][i] for j in range(self.shape[0])]
+            for i in range(self.shape[1])
+        ])
+
+
+A = Matrix([[1, 2, 3], [4, 5, 6]])
+T = A.transpose()
+restored = T.transpose()
+
+print("T.rows =", T.rows)
+print("T.shape =", T.shape)
+print("A.rows =", A.rows)
+print("restored.rows == A.rows =", restored.rows == A.rows)
+print("restored is A =", restored is A)
+PY</pre></div>
+<p>== 比较这里两个嵌套列表的内容，is 检查是否是同一个对象。先预测最后两行，再运行并在聊天中说“check terminal”。</p>

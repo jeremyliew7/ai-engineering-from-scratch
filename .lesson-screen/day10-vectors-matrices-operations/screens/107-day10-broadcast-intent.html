@@ -1,0 +1,9 @@
+<p class="ls-eyebrow">Day10 · 01/02 · 广播规则与轴的含义</p>
+<h2>形状允许怎样算，任务要求怎样配对</h2>
+<p>设两个输出的加权和为 0.3、−0.8，各自偏置为 0.1、0.2。</p>
+<div class="ls-compare"><div class="ls-card"><h3>意图：一一对应</h3><pre>z:    (2,1)
+bias: (2,1)</pre><table><tr><td>输出 1</td><td>0.3 + 0.1</td></tr><tr><td>输出 2</td><td>−0.8 + 0.2</td></tr></table><p>结果 (2,1)，每个输出使用自己的偏置。</p></div><div class="ls-card"><h3>一维偏置：两两组合</h3><pre>z:    (2,1)
+bias: (1,2)  ← (2,) 对齐后</pre><table><tr><th></th><th>偏置 1</th><th>偏置 2</th></tr><tr><th>输出 1</th><td>0.3 + 0.1</td><td>0.3 + 0.2</td></tr><tr><th>输出 2</th><td>−0.8 + 0.1</td><td>−0.8 + 0.2</td></tr></table><p>结果 (2,2)，每个输出都加了两个偏置。</p></div></div>
+<p>NumPy 只检查维度兼容；输出、样本、特征等含义由你赋予。两两组合若正是任务目的，也可以是正确计算。</p>
+<div class="ls-question" data-question="day10-broadcast-intent"><p class="ls-prompt">X 的形状为 (2,2)，每行一个样本。想让第一个样本全部加 10、第二个全部加 20。X + np.array([10,20]) 虽然形状仍为 (2,2)，是否符合意图？该怎样写增量？</p></div>
+<p class="ls-note">本页是手算示例，使用不同偏置便于区分配对关系。</p>

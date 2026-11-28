@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="fig-matrix-row-column-title fig-matrix-row-column-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-matrix-row-column-title">One row and one column produce one output element</title>
+  <desc id="fig-matrix-row-column-desc">Matrix A has rows 1,2 and 3,4. Its first row is selected. Matrix B has rows 5,6 and 7,8. Its first column is selected. Pair 1 with 5 and 2 with 7. Add products 5 and 14 to obtain 19, the first row and first column of C.</desc>
+  <text x="28" y="32" font-size="18" font-weight="700">A: ROW 0</text>
+  <text x="358" y="32" font-size="18" font-weight="700">B: COLUMN 0</text>
+  <rect x="28" y="50" width="85" height="55" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="70.5" y="86" font-size="26" text-anchor="middle" fill="var(--m-blue-ink, #2f5d9a)">1</text>
+  <rect x="113" y="50" width="85" height="55" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="155.5" y="86" font-size="26" text-anchor="middle" fill="var(--m-blue-ink, #2f5d9a)">2</text>
+  <rect x="28" y="105" width="85" height="55" fill="var(--m-paper, #fafaf5)" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="70.5" y="141" font-size="26" text-anchor="middle">3</text>
+  <rect x="113" y="105" width="85" height="55" fill="var(--m-paper, #fafaf5)" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="155.5" y="141" font-size="26" text-anchor="middle">4</text>
+  <rect x="358" y="50" width="85" height="55" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="400.5" y="86" font-size="26" text-anchor="middle" fill="var(--m-blue-ink, #2f5d9a)">5</text>
+  <rect x="443" y="50" width="85" height="55" fill="var(--m-paper, #fafaf5)" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="485.5" y="86" font-size="26" text-anchor="middle">6</text>
+  <rect x="358" y="105" width="85" height="55" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="400.5" y="141" font-size="26" text-anchor="middle" fill="var(--m-blue-ink, #2f5d9a)">7</text>
+  <rect x="443" y="105" width="85" height="55" fill="var(--m-paper, #fafaf5)" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="485.5" y="141" font-size="26" text-anchor="middle">8</text>
+  <text x="273" y="116" font-size="30" text-anchor="middle">@</text>
+  <text x="28" y="203" font-size="16" font-weight="700">PAIR BY k</text>
+  <text x="28" y="238" font-size="20">k=0:  1 × 5 = 5</text>
+  <text x="358" y="238" font-size="20">k=1:  2 × 7 = 14</text>
+  <text x="28" y="295" font-size="24" font-weight="700" fill="var(--m-blue-ink, #2f5d9a)">C[0,0] = 5 + 14 = 19</text>
+  <text x="28" y="341" font-size="20">C = A @ B</text>
+  <rect x="358" y="310" width="85" height="55" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="400.5" y="346" font-size="26" text-anchor="middle" fill="var(--m-blue-ink, #2f5d9a)">19</text>
+  <rect x="443" y="310" width="85" height="55" fill="var(--m-paper, #fafaf5)" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="485.5" y="346" font-size="26" text-anchor="middle">22</text>
+  <rect x="358" y="365" width="85" height="55" fill="var(--m-paper, #fafaf5)" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="400.5" y="401" font-size="26" text-anchor="middle">43</text>
+  <rect x="443" y="365" width="85" height="55" fill="var(--m-paper, #fafaf5)" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="485.5" y="401" font-size="26" text-anchor="middle">50</text>
+  <text x="28" y="383" font-size="18">ROW i · COLUMN j</text>
+  <text x="28" y="413" font-size="18">gives C[i,j]</text>
+</svg>

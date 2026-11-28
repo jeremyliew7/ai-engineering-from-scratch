@@ -1,0 +1,12 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 练习 1–2：夹角与缩放</p>
+<h1>运行夹角方法，验证二维缩放</h1>
+<div class="ls-card"><pre>def angle_between(self, other):
+    cosine = self.cosine_similarity(other)
+    cosine = max(-1.0, min(1.0, cosine))
+    return math.degrees(math.acos(cosine))
+
+S = np.array([[2.0, 0.0], [0.0, 3.0]])
+x = np.array([1.0, 1.0])
+print(S @ x)</pre></div>
+<p>夹角测试：同向、垂直、反向，以及 [1, 0] 与 [1, 1]。额外检查零向量：方向未定义，应明确报错。截断只能处理轻微的舍入越界，不能定义零向量的夹角。</p>
+<p>缩放矩阵将 x 坐标乘 2，y 坐标乘 3；使用矩阵乘法 @。运行聊天中的完整 WSL 命令，再说 check terminal。</p>

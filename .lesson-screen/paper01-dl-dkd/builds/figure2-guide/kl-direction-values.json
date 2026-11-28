@@ -1,0 +1,20 @@
+{
+  "kind": "teaching example",
+  "teacher": [
+    0.8,
+    0.2
+  ],
+  "student": [
+    0.6,
+    0.4
+  ],
+  "KL_teacher_student": 0.09151622184943578,
+  "KL_student_teacher": 0.10464962875290948,
+  "equal_distributions_KL": 0.0,
+  "paper_equation_crop_points": [
+    334,
+    488,
+    536,
+    532
+  ]
+}

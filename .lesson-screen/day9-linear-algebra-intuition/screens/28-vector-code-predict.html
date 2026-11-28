@@ -1,0 +1,15 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 从零实现向量</p>
+<h1>让 a + b 执行向量加法</h1>
+<div class="ls-card"><pre>class Vector:
+    def __init__(self, components):
+        self.components = list(components)
+        self.dim = len(self.components)
+
+    def __add__(self, other):
+        return Vector([a + b for a, b in zip(self.components, other.components)])
+
+a = Vector([3, 2])
+b = Vector([1, -1])
+c = a + b</pre></div>
+<p>__init__ 保存分量和维数；a + b 调用 a.__add__(b)。zip 将对应位置配对，再构造新的 Vector。此例假设两向量维数相同。</p>
+<div class="ls-question" data-question="vector-add-code"><p class="ls-prompt">c.components 和 c.dim 分别是什么？执行后 a.components 会改变吗？请根据代码说明理由。</p><p>先预测，在聊天中回答，再运行验证。</p></div>

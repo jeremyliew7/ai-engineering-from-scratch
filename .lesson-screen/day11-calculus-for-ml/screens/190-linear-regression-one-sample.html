@@ -1,0 +1,16 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 线性回归训练代码</p>
+<h2>先算一个样本的误差和梯度</h2>
+<div class="ls-card">
+<p>预测 pred = wx + b，单样本损失 = (pred − y)²。</p>
+<pre><code>for x, y in zip(xs, ys):
+    pred = w * x + b
+    error = pred - y
+    total_loss += error ** 2
+    dw += 2 * error * x
+    db += 2 * error</code></pre>
+<p>平方对 error 的导数是 2 × error。error 对 w 的导数是 x，对 b 的导数是 1。</p>
+</div>
+<div class="ls-card">
+<p>手算示例：w=1，b=0，样本 x=2、y=5。三个累计变量初始为 0。</p>
+<p>pred、error、单样本损失各是多少？本样本给 dw 和 db 各加多少？</p>
+</div>

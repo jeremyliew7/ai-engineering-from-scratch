@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 750" role="img" aria-labelledby="fig-day12-kl-mobile-title fig-day12-kl-mobile-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-day12-kl-mobile-title">FIG_901.M: 从概率到 KL 的四步计算</title>
+  <desc id="fig-day12-kl-mobile-desc">竖排四步。第一步给定 P 为零点九和零点一，Q 为两个零点五。第二步分别计算每项负对数。第三步均按 P 加权，得到熵零点四六九零比特与交叉熵一比特。第四步交叉熵减熵，得到 KL 为零点五三一零比特。</desc>
+  <rect x="1" y="1" width="638" height="748" fill="var(--m-paper, #fafaf5)" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="24" y="46" font-size="32" font-weight="700">① 概率</text>
+  <text x="24" y="94" font-size="32">P = [0.9, 0.1]</text>
+  <text x="24" y="139" font-size="32">Q = [0.5, 0.5]</text>
+  <line x1="24" y1="164" x2="616" y2="164" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="24" y="209" font-size="30" font-weight="700">② 每项惊讶：−log₂(概率)</text>
+  <text x="24" y="257" font-size="30">P: [0.1520, 3.3219]</text>
+  <text x="24" y="302" font-size="30">Q: [1.0000, 1.0000]</text>
+  <line x1="24" y1="326" x2="616" y2="326" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="24" y="371" font-size="32" font-weight="700">③ 两边都用 P 加权</text>
+  <text x="24" y="419" font-size="30">H(P) = 0.9×0.1520</text>
+  <text x="24" y="461" font-size="30">       + 0.1×3.3219</text>
+  <text x="24" y="503" font-size="30">     = 0.4690 bit</text>
+  <text x="24" y="548" font-size="30">H(P,Q) = 1.0000 bit</text>
+  <line x1="24" y1="574" x2="616" y2="574" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="24" y="620" font-size="32" font-weight="700">④ KL = 交叉熵 − 熵</text>
+  <text x="24" y="669" font-size="30" font-weight="700">KL(P || Q) = 0.5310 bit</text>
+  <text x="24" y="718" font-size="29">P 决定权重，Q 决定预测。</text>
+</svg>

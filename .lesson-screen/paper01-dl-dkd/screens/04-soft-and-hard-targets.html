@@ -1,0 +1,71 @@
+<style>
+  :root { --font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace; }
+  body { font-size: 18px; line-height: 1.62; }
+  .ls-page { max-width: 1080px; padding: 22px 28px 28px; }
+  h1 { font-family: var(--font-display); font-weight: 400; color: var(--blueprint); font-size: 2rem; line-height: 1.15; letter-spacing: .02em; }
+  .ls-eyebrow, .ls-note, .ls-rail li, .ls-rail li::before { color: var(--ink-soft); }
+  .ls-eyebrow { margin-bottom: 8px; }
+  .ls-rail { margin: 12px 0 16px; gap: 6px; }
+  .ls-rail li { padding: 5px 10px; }
+  .ls-rail li.is-done { opacity: 1; }
+  .paper-feedback { border-left: 3px solid var(--blueprint); padding-left: 14px; }
+  .paper-note { font-size: .95rem; color: var(--ink-soft); }
+  .paper-table { border-collapse: collapse; table-layout: fixed; width: 100%; margin: 16px 0; }
+  .paper-table th, .paper-table td { border: 1px solid var(--rule-soft); padding: 10px 14px; text-align: left; font-weight: 400; }
+  .paper-table thead { background: var(--bg-surface); }
+  .paper-table th:first-child { width: 200px; }
+  .paper-table small { display: block; font-size: .85rem; color: var(--ink-soft); }
+  .paper-value { font-family: var(--font-mono); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+  .paper-meter { display: block; width: 100%; height: 12px; margin-top: 6px; }
+  .teacher { color: var(--blueprint); }
+  .paper-meaning { padding: 12px 18px; background: var(--blueprint-tint); border: 1px solid var(--blueprint); }
+  .paper-meaning p { margin: 4px 0; }
+  .paper-question { margin: 16px 0; padding: 14px 18px; border: 1px solid var(--rule-soft); }
+  .paper-question p { margin: 4px 0; }
+  .paper-question code { font-size: 1.1rem; }
+  .paper-footer { color: var(--ink-soft); font-size: .78rem; line-height: 1.6; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .ls-page { padding: 18px 12px 24px; }
+    h1 { font-size: 1.65rem; }
+    .paper-table th, .paper-table td { padding: 8px 6px; }
+    .paper-table th:first-child { width: 105px; }
+    .paper-value { font-size: 1rem; }
+    .paper-table small { font-size: .78rem; }
+    .paper-question code { font-size: .94rem; overflow-wrap: anywhere; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · ICCV 2023 · 04</p>
+<h1>第一名之外，老师还给了什么？</h1>
+<ol class="ls-rail" aria-label="论文学习步骤">
+  <li class="is-done">帧级匹配</li><li class="is-now" aria-current="step">分布与 KL</li><li>官方函数</li><li>动态权重</li>
+</ol>
+<p class="paper-feedback">只知道第 2 帧最好，确实不能完整恢复老师的判断。</p>
+<p class="paper-note">其他帧权重的变化取决于训练目标。下面以“第 2 帧是答案”的硬标签交叉熵作对照。</p>
+<table class="paper-table" aria-label="硬标签与老师软目标的逐帧权重对比">
+  <thead><tr><th scope="col">交给学生的目标</th><th scope="col">第 1 帧</th><th scope="col">第 2 帧</th><th scope="col">第 3 帧</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">硬标签<small>只保留第一名</small></th>
+      <td><span class="paper-value">0</span><svg class="paper-meter" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="var(--rule-soft)"/></svg></td>
+      <td><span class="paper-value">1</span><svg class="paper-meter" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="var(--ink)"/></svg></td>
+      <td><span class="paper-value">0</span><svg class="paper-meter" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="var(--rule-soft)"/></svg></td>
+    </tr>
+    <tr class="teacher"><th scope="row">老师的软目标<small>保留整组匹配权重</small></th>
+      <td><span class="paper-value">0.10</span><svg class="paper-meter" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="var(--rule-soft)"/><rect width="10" height="6" fill="var(--blueprint)"/></svg></td>
+      <td><span class="paper-value">0.80</span><svg class="paper-meter" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="var(--rule-soft)"/><rect width="80" height="6" fill="var(--blueprint)"/></svg></td>
+      <td><span class="paper-value">0.10</span><svg class="paper-meter" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" fill="var(--rule-soft)"/><rect width="10" height="6" fill="var(--blueprint)"/></svg></td>
+    </tr>
+  </tbody>
+</table>
+<div class="paper-meaning">
+  <p>硬标签交叉熵会推动第 2 帧权重增大、其余帧权重减小。</p>
+  <p>整组分布还保留了：第 2 帧领先多少，以及其他帧之间的相对匹配强弱。</p>
+  <p>蒸馏以老师的整组分布为目标。</p>
+</div>
+<div class="paper-question">
+  <p>现在换一个学生输出：<code>S = (0.01, 0.98, 0.01)</code>。</p>
+  <p>老师仍为 <code>T = (0.10, 0.80, 0.10)</code>。</p>
+  <p><b>只考虑 KL 蒸馏目标：</b>第 2 帧的 0.98 应该继续提高，还是降低？为什么？</p>
+</div>
+<footer class="paper-footer">数值是构造分数的 softmax 计算结果。硬标签用于教学对照，不是本论文的蒸馏目标。softmax 权重表示帧间相对匹配，不等于经过校准的正确率。本页由导师制作，未经课程作者审阅。</footer>

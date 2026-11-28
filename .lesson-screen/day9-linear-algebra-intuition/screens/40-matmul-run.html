@@ -1,0 +1,49 @@
+<p class="ls-eyebrow">Day9 · 01/01 · WSL 验证</p>
+<h1>同一个 @，根据右侧对象选择计算方式</h1>
+<p>预测结果 C.rows = [[4,5],[10,11]]，C.shape = (2,2)。实际运行待验证。</p>
+<div class="ls-card"><pre>python - &lt;&lt;'PY'
+class Vector:
+    def __init__(self, components):
+        self.components = list(components)
+        self.dim = len(self.components)
+
+
+class Matrix:
+    def __init__(self, rows):
+        self.rows = [list(row) for row in rows]
+        self.shape = (len(self.rows), len(self.rows[0]))
+
+    def __matmul__(self, other):
+        if isinstance(other, Vector):
+            return Vector([
+                sum(self.rows[i][j] * other.components[j]
+                    for j in range(self.shape[1]))
+                for i in range(self.shape[0])
+            ])
+
+        rows = []
+        for i in range(self.shape[0]):
+            row = []
+            for j in range(other.shape[1]):
+                row.append(sum(
+                    self.rows[i][k] * other.rows[k][j]
+                    for k in range(self.shape[1])
+                ))
+            rows.append(row)
+        return Matrix(rows)
+
+
+A = Matrix([[1, 2, 3], [4, 5, 6]])
+B = Matrix([[1, 0], [0, 1], [1, 1]])
+C = A @ B
+v = Vector([1, 0, -1])
+result = A @ v
+
+print("C.rows =", C.rows)
+print("C.shape =", C.shape)
+print("type(C).__name__ =", type(C).__name__)
+print("(A @ v).components =", result.components)
+print("type(result).__name__ =", type(result).__name__)
+PY</pre></div>
+<p>isinstance(other, Vector) 判断右侧是否为 Vector 实例；向量分支 return 后立即结束方法，否则继续矩阵分支。教学代码假设右侧是 Vector 或 Matrix，且维度匹配、矩阵非空并且各行等长。</p>
+<p>复制到 WSL 终端运行，完成后说“check terminal”。</p>

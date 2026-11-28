@@ -1,0 +1,14 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · 转置</p>
+<h2>原来的每一列，成为新矩阵的一行</h2>
+<pre class="ls-code"><code>def transpose(self):
+    return Matrix([
+        [self.data[j][i] for j in range(self.rows)]
+        for i in range(self.cols)
+    ])</code></pre>
+<p>外层 i 选原矩阵的一列；内层 j 遍历原矩阵的各行，取出这一列的元素。</p>
+<div class="ls-question" data-question="day10-transpose"><pre><code>A = Matrix([[1, 2, 3],
+            [4, 5, 6]])</code></pre><p class="ls-prompt">A.transpose().data 和 A.transpose().shape 分别是什么？</p></div>
+<div class="ls-card"><p class="ls-card-label">上一小步 · WSL 实际输出</p><pre class="ls-out">形状: (2, 2)
+结果: [[220, 280], [490, 640]]
+第一行第二列: 280</pre></div>
+<p class="ls-note">转置预测尚未运行。</p>

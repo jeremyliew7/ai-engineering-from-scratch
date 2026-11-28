@@ -1,0 +1,16 @@
+<p class="ls-eyebrow">Day9 · 01/01 · PyTorch 自动求导</p>
+<h1>点积的梯度：每个输入分量的影响</h1>
+<div class="ls-card"><pre>import torch
+
+x = torch.tensor([2.0, 3.0, 4.0], requires_grad=True)
+y = torch.tensor([1.0, 0.0, 0.0])
+
+similarity = torch.dot(x, y)
+similarity.backward()
+
+print(similarity.item())
+print(x.grad)</pre></div>
+<p>requires_grad=True 让 PyTorch 跟踪对 x 求导所需的运算。torch.dot 返回标量张量；backward() 反向计算梯度并累加到 x.grad；item() 取出 Python 数值。</p>
+<p>若 s = x₀y₀ + x₁y₁ + x₂y₂，把 y 固定，只改变 x 的一个分量 xᵢ，s 的变化量就是 yᵢ 乘以该分量的变化量。因此对 xᵢ 的偏导数是 yᵢ。</p>
+<p>求梯度不会自动更新 x；参数更新需要另一个步骤。本例每次使用新建的 x，因此没有历史梯度累加。</p>
+<div class="ls-question" data-question="dot-autograd"><p class="ls-prompt">similarity.item() 和 x.grad 分别是什么？若新建 x 并将 y 换成 [2.0, -1.0, 0.5]，点积和 x.grad 分别是什么？</p></div>

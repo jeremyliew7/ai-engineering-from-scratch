@@ -1,0 +1,10 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Use it · 偏置形状</p>
+<h2>可以广播，不代表符合计算意图</h2>
+<div class="ls-card"><p class="ls-card-label">NumPy 实际输出 · 已核验</p><pre class="ls-out">激活前: [[0.4], [-0.7000000000000001]]
+激活后: [[0.4], [0.0]]
+输出形状: (2, 1)</pre></div>
+<div class="ls-question" data-question="day10-bias-shape"><pre><code>z = np.array([[0.3], [-0.8]])  # (2, 1)
+bias = np.array([0.1, 0.1])   # (2,)
+result = z + bias</code></pre><p class="ls-prompt">这次会报错吗？result 的形状是什么？</p></div>
+<p>提示：从右向左对齐；把缺失的维度按 1 处理。</p>
+<p class="ls-note">新例子为手算预测，尚未运行。z 采用便于阅读的小数。</p>

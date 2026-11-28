@@ -1,0 +1,11 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 从零实现矩阵</p>
+<h1>矩阵：用列表保存每一行</h1>
+<div class="ls-card"><pre>class Matrix:
+    def __init__(self, rows):
+        self.rows = [list(row) for row in rows]
+        self.shape = (len(self.rows), len(self.rows[0]))
+
+M = Matrix([[1, 2, 3], [4, 5, 6]])</pre></div>
+<p>外层列表包含各行，内层列表包含该行的元素。shape 按“行数、列数”记录形状；索引从 0 开始。</p>
+<p>list(row) 为每一行创建列表。示例假设矩阵非空、各行等长。</p>
+<div class="ls-question" data-question="matrix-storage"><p class="ls-prompt">M.shape、M.rows[1]、M.rows[1][2] 分别是什么？为什么列数用 len(self.rows[0])？</p><p>先在聊天中预测；进入运行步骤时会提供完整的 WSL 代码。</p></div>

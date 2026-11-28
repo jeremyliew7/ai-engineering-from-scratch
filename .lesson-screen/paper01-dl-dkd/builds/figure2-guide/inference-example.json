@@ -1,0 +1,38 @@
+{
+  "kind": "teaching example, fixed query and all frames valid",
+  "beta": 0.3,
+  "videos": [
+    {
+      "name": "A",
+      "inheritance_frames": [
+        0.2,
+        0.8,
+        0.3
+      ],
+      "exploration_frames": [
+        0.6,
+        0.4,
+        0.1
+      ],
+      "inheritance_video_score": 0.8,
+      "exploration_video_score": 0.6,
+      "worked_final_score": 0.74
+    },
+    {
+      "name": "B",
+      "inheritance_frames": [
+        0.5,
+        0.6,
+        0.2
+      ],
+      "exploration_frames": [
+        0.7,
+        0.4,
+        0.9
+      ],
+      "inheritance_video_score": 0.6,
+      "exploration_video_score": 0.9
+    }
+  ],
+  "pending": "candidate B final score and ranking"
+}

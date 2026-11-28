@@ -1,0 +1,19 @@
+<h2>练习 1：在 WSL 验证旋转</h2>
+<p>预测已完成：A(0,0)、B(0,1)、C(−1,1)、D(−1,0)。在 WSL 终端运行聊天中的代码，检查四条边和两条对角线。</p>
+<pre>import numpy as np
+
+square = np.array([[0., 0.], [1., 0.], [1., 1.], [0., 1.]])
+theta = np.pi / 2
+R = np.array([[np.cos(theta), -np.sin(theta)],
+              [np.sin(theta),  np.cos(theta)]])
+rotated = (R @ square.T).T
+
+pairs = [(0, 1), (1, 2), (2, 3), (3, 0), (0, 2), (1, 3)]
+before = np.array([np.linalg.norm(square[j] - square[i]) for i, j in pairs])
+after = np.array([np.linalg.norm(rotated[j] - rotated[i]) for i, j in pairs])
+
+print("Rotated corners A, B, C, D:")
+print(np.round(rotated, 6))
+print("Before: four sides, then two diagonals:", before)
+print("After:  four sides, then two diagonals:", after)
+print("All distances preserved:", np.allclose(before, after))</pre>

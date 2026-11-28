@@ -1,0 +1,12 @@
+<p class="ls-eyebrow">Day9 · 01/01 · Python 向量实现</p>
+<h1>复用点积与长度</h1>
+<div class="ls-card"><pre>def normalize(self):
+    mag = self.magnitude()
+    return Vector([x / mag for x in self.components])
+
+def cosine_similarity(self, other):
+    return self.dot(other) / (self.magnitude() * other.magnitude())</pre></div>
+<p>normalize 返回新的单位向量，不修改原对象。cosine_similarity 返回一个数，用两向量的长度乘积除去点积中的长度影响。本例要求向量非零且维数一致。</p>
+<div class="ls-question" data-question="normalize-cosine-code"><pre>a = Vector([3, 4])
+b = Vector([6, 8])
+unit = a.normalize()</pre><p class="ls-prompt">unit.components、a.components、a.cosine_similarity(b) 分别是什么？normalize 和 cosine_similarity 的返回类型分别是什么？</p><p>先在聊天中预测，再运行完整代码验证。</p></div>

@@ -1,0 +1,87 @@
+<style>
+  :root { --font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace; }
+  body { font-size: 18px; line-height: 1.62; }
+  .ls-page { max-width: 1120px; padding: 18px 26px 26px; }
+  h1 { font-family: var(--font-display); font-weight: 400; color: var(--blueprint); font-size: 2rem; line-height: 1.15; letter-spacing: .02em; }
+  .ls-eyebrow, .ls-note { color: var(--ink-soft); }
+  .ls-eyebrow { margin-bottom: 8px; }
+  .paper-intro { margin: 8px 0; }
+  .paper-regions { margin: 8px 0 12px; font-size: .93rem; color: var(--ink-soft); }
+  .paper-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .paper-controls button { min-height: 44px; font: inherit; font-size: .9rem; padding: 8px 14px; color: var(--ink); background: var(--bg-surface); border: 1px solid var(--rule-soft); cursor: pointer; }
+  .paper-controls button[aria-pressed="true"] { color: var(--blueprint); border-color: var(--blueprint); background: var(--blueprint-tint); }
+  .paper-figure { margin: 8px 0 12px; }
+  .image-wrap { position: relative; width: min(100%, 880px); margin: 0 auto; }
+  .image-wrap img { display: block; width: 100%; height: auto; }
+  .teacher-outline { position: absolute; left: 15.66%; top: 1.04%; width: 67.22%; height: 22.4%; outline: 3px solid var(--blueprint); pointer-events: none; }
+  [hidden] { display: none !important; }
+  .paper-figure figcaption { color: var(--ink-soft); font-size: .76rem; margin: 6px auto; max-width: 880px; }
+  .paper-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+  .paper-step { padding: 10px 14px; border-top: 2px solid var(--blueprint); background: var(--bg-surface); }
+  .paper-step p { margin: 4px 0; }
+  .paper-step .step-title { font-size: 1rem; }
+  .paper-step .detail { font-size: .9rem; }
+  .paper-step code { font-size: .86rem; }
+  .paper-question { padding: 10px 14px; border: 1px solid var(--rule-soft); margin: 12px 0; }
+  .paper-question p { margin: 3px 0; }
+  .paper-code summary { min-height: 44px; display: flex; align-items: center; color: var(--blueprint); cursor: pointer; }
+  .paper-code pre { background: var(--bg-surface); border: 1px solid var(--rule-soft); padding: 12px 16px; font-size: .88rem; }
+  .paper-code p { font-size: .9rem; }
+  .paper-footer { font-size: .76rem; color: var(--ink-soft); line-height: 1.6; }
+  .paper-footer a { overflow-wrap: anywhere; }
+  @media (max-width: 650px) {
+    body { font-size: 16px; }
+    .ls-page { padding: 16px 12px 24px; }
+    h1 { font-size: 1.65rem; }
+    .paper-steps { grid-template-columns: 1fr; gap: 8px; }
+    .paper-code pre { font-size: .78rem; padding: 10px; }
+    .teacher-outline { outline-width: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · Figure 2 · 老师分支</p>
+<h1>沿着原图，先走一遍蓝色老师</h1>
+<p class="paper-intro">现在只看一段视频和一句查询，先弄清特征与分数从哪里来。</p>
+<p class="paper-regions">上方蓝色：CLIP 老师。下方学生：粉色继承分支、绿色探索分支。中间黄色带连接老师与继承分支，传递蒸馏指导。</p>
+<div class="paper-controls" aria-label="原图视图选择">
+  <button type="button" id="view-full" aria-pressed="true">完整图 2</button>
+  <button type="button" id="view-teacher" aria-pressed="false">放大老师分支</button>
+</div>
+<figure class="paper-figure">
+  <div class="image-wrap" id="full-view"><img src="{{FIGURE2}}" alt="原论文图 2：上方 CLIP 老师、中间动态知识蒸馏、下方继承与探索两个学生分支。"/><div class="teacher-outline" aria-hidden="true"></div></div>
+  <div class="image-wrap" id="teacher-view" hidden><img src="{{TEACHER}}" alt="图 2 蓝色老师分支局部：左侧 CLIP 图像编码器产生逐帧特征，右侧 CLIP 文本编码器产生查询特征，中间计算余弦相似度形成逐帧分数。"/></div>
+  <figcaption>原论文图 2，PDF 第 3 页。蓝色外框是本轮学习位置标记。可点击“放大老师分支”看清编码器与中间的相似度符号。</figcaption>
+</figure>
+<div class="paper-steps">
+  <div class="paper-step"><p class="step-title"><b>① 左边：视频帧</b></p><p class="detail">每帧经过 CLIP 图像编码器，得到一个特征向量，用一串数字描述画面。</p><p class="detail">图中一排蓝色竖条：各帧的特征。</p></div>
+  <div class="paper-step"><p class="step-title"><b>② 右边：查询文字</b></p><p class="detail">查询经过 CLIP 文本编码器，得到一个查询向量，用一串数字描述要找的内容。</p><p class="detail">原图查询：戴帽子的年轻人在观众面前打鼓。</p></div>
+  <div class="paper-step"><p class="step-title"><b>③ 中间：逐帧比较</b></p><p class="detail">圆圈里的 × 表示余弦相似度。每帧特征分别与同一个查询向量比较。</p><p class="detail">得到一串分数 C<sup>t</sup>，之后才归一化为蒸馏用的权重。</p></div>
+</div>
+<div class="paper-question"><p><b>先确认图里的含义：</b>C<sup>t</sup> 中第 2 个分数，是在比较什么和什么？</p></div>
+<details class="paper-code"><summary>对照官方代码：老师的分数在哪里产生</summary>
+  <pre><code>_, clip_score = self.get_clip_scale_scores(
+    clip_query_feat, clip_video_features, frame_video_mask
+)</code></pre>
+  <p><code>clip_query_feat</code> 是查询特征，<code>clip_video_features</code> 是视频各帧特征。调用中的 <code>clip_score</code> 保留逐帧相似度。这里的 CLIP 特征已经准备好，<code>frame_video_mask</code> 标明有效帧。</p>
+  <p>原图先展示单个视频与查询的关系；这段实现会同时处理一个 batch，具体维度与索引稍后再拆。</p>
+</details>
+<footer class="paper-footer">来源：Zotero 英文附件 HLEE742H，图 2 与 3.1 节；<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model.py#L123-L125" target="_blank" rel="noopener">ICCV 原版调用</a>。原图保持原样，中文说明和定位外框由导师添加，未经论文及课程作者审阅。</footer>
+<script>
+  (() => {
+    const full = document.getElementById('full-view');
+    const teacher = document.getElementById('teacher-view');
+    const fullButton = document.getElementById('view-full');
+    const teacherButton = document.getElementById('view-teacher');
+    function show(view, notify = false) {
+      const zoom = view === 'teacher';
+      full.hidden = zoom;
+      teacher.hidden = !zoom;
+      fullButton.setAttribute('aria-pressed', String(!zoom));
+      teacherButton.setAttribute('aria-pressed', String(zoom));
+      if (notify && window.lessonScreen) window.lessonScreen.send({ type: 'part', part: view, label: zoom ? '放大老师分支' : '完整图 2' });
+    }
+    fullButton.addEventListener('click', () => show('full', true));
+    teacherButton.addEventListener('click', () => show('teacher', true));
+    show(new URLSearchParams(location.search).get('view') === 'teacher' ? 'teacher' : 'full');
+  })();
+</script>

@@ -1,0 +1,17 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 练习 3：运行核对</p>
+<h1>打印十对分数，核对最大值</h1>
+<p>你的预测正确：i = 1 时 j 为 2、3、4；总计 4 + 3 + 2 + 1 = 10 对。初始最大值设为 0 会漏掉全部为负分的情况。</p>
+<div class="ls-card"><pre>best_score = -float("inf")
+best_pair = None
+count = 0
+
+for i in range(len(vectors)):
+    for j in range(i + 1, len(vectors)):
+        a, b = vectors[i], vectors[j]
+        score = (a @ b) / (np.linalg.norm(a) * np.linalg.norm(b))
+        count += 1
+        if score &gt; best_score:
+            best_score = score
+            best_pair = (i, j)</pre></div>
+<p>运行聊天中的完整 WSL 命令。检查 count、best_pair、best_score 是否与打印的各对分数一致。索引从 0 开始；“最相似”表示本组候选中分数最高，并不保证绝对相似程度很高。</p>
+<p>运行后说 check terminal，然后继续剩余的秩与投影练习。</p>

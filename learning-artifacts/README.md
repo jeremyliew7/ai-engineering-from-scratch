@@ -22,4 +22,4 @@
 | 00/12 | 调试与性能分析 | [原文](../phases/00-setup-and-tooling/12-debugging-and-profiling/docs/en.md) | [译文](course-translations/00-12-debugging-and-profiling-zh.md) | [学习记录与练习](00-12-debugging-and-profiling/README.md) |
 | 00/13 | 面向 AI 工程的 Python | [原文](../phases/00-setup-and-tooling/13-python-for-ai-engineering/docs/en.md) | [译文](course-translations/00-13-python-for-ai-engineering-zh.md) | [学习记录与练习](00-13-python-for-ai-engineering/) |
 
-课堂画面按课程保存在本机 `.lesson-screen/`，入口见 [课堂画面索引](../.lesson-screen/README.md)，未纳入 Git。
+课堂画面按课程保存在 `.lesson-screen/`，入口见 [课堂画面索引](../.lesson-screen/README.md)。页面、目录索引和配套图示源文件纳入 Git；运行状态、日志和预览截图仅保留在本机。

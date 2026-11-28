@@ -1,0 +1,31 @@
+{
+  "kind": "teaching example",
+  "query": [
+    1.2,
+    1.6
+  ],
+  "query_norm": 2.0,
+  "unit_query": [
+    0.6,
+    0.8
+  ],
+  "frames": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0.6,
+      0.8
+    ]
+  ],
+  "worked_scores": [
+    0.6,
+    0.8
+  ],
+  "pending": "third frame cosine score"
+}

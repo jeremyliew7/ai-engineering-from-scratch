@@ -1,0 +1,14 @@
+<p class="ls-eyebrow">Day9 · 01/01 · NumPy 对应实现</p>
+<h1>把手写循环换成数组运算</h1>
+<div class="ls-card"><pre>import numpy as np
+
+a = np.array([1, 2, 3], dtype=float)
+b = np.array([4, 5, 6], dtype=float)
+
+a + b
+a * b
+a @ b
+np.linalg.norm(a)</pre></div>
+<p>np.array 创建 ndarray；dtype=float 指定浮点元素。对于这里的两个一维数组，+ 逐元素相加，* 逐元素相乘，@ 计算点积（也可写 np.dot(a, b)）。np.linalg.norm(a) 计算该向量的欧几里得长度。</p>
+<p>手写 Vector.components 对应数组本身；向量长度由 a.shape 描述，这里的 shape 是只有一个元素的元组。二维数组的 @ 表示矩阵乘法，* 仍是逐元素乘法。</p>
+<div class="ls-question" data-question="numpy-ops"><p class="ls-prompt">a.shape 是什么？a * b 与 a @ b 分别得到什么？若 W.shape = (2, 3)，那么 W @ a 的 shape 是什么？</p></div>

@@ -1,0 +1,7 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · 向量长度</p>
+<h2>平方、求和、开平方</h2>
+<div class="ls-card"><pre class="ls-code"><code>def magnitude(self):
+    return sum(x ** 2 for x in self.data) ** 0.5</code></pre><p>x ** 2：每个分量平方。sum：平方和。** 0.5：开平方。</p></div>
+<div class="ls-card"><p class="ls-card-label">手算示例 · 非运行输出</p><p>v = [3, 4]</p><p>3² + 4² = 25</p><p>√25 = 5</p></div>
+<div class="ls-question" data-question="day10-magnitude-scale"><p class="ls-prompt">v = Vector([3,4])。print((v * -2).magnitude()) 输出什么？负号会使长度变负吗？</p></div>
+<p class="ls-note">请在聊天中预测。随后统一在 WSL 验证完整 Vector 类。</p>

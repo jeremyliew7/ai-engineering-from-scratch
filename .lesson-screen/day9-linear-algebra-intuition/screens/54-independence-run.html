@@ -1,0 +1,16 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 线性独立性：运行核对</p>
+<h1>把查找、交换、归一化、消元连起来</h1>
+<p>你已正确推导：最终 rank = 2，n = 3，因此返回 False。第三列找不到主元时，continue 跳过本轮剩余代码，所以不会执行 rank += 1。</p>
+<div class="ls-card"><pre>每列开始：pivot = None
+查找候选 → 找不到则 continue
+交换到 rank 行 → 主元归一化
+消去其他行当前列的元素
+rank += 1
+
+全部列处理完：return rank == n</pre></div>
+<p>使用聊天中的完整 WSL 命令运行。代码保留课程算法，补充三组检查和输入未被修改的检查。Vector 与 Matrix 在本次独立运行中只保留该函数需要的初始化部分。</p>
+<div class="ls-card"><pre>dependent = [[0, 1, 0], [2, 0, 0], [4, 1, 0]]
+independent = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+two_in_3d = [[1, 0, 0], [0, 1, 0]]</pre></div>
+<p>第三组只有两个三维向量：判断独立性比较 rank 与向量数量 n，不要求它们张成整个三维空间。</p>
+<p>运行后检查三组布尔输出及 input unchanged。把终端留在输出处，再说 check terminal。</p>

@@ -1,0 +1,34 @@
+{
+  "P": [
+    0.9,
+    0.1
+  ],
+  "Q": [
+    0.5,
+    0.5
+  ],
+  "unit": "bit",
+  "logBase": 2,
+  "surpriseP": [
+    0.15200309344504995,
+    3.321928094887362
+  ],
+  "surpriseQ": [
+    1,
+    1
+  ],
+  "entropyP": 0.4689955935892812,
+  "crossEntropyPQ": 1,
+  "forwardKL": 0.5310044064107189,
+  "reverseKL": 0.7369655941662061,
+  "forwardTerms": [
+    0.7631972158994551,
+    -0.23219280948873622
+  ],
+  "reverseTerms": [
+    -0.423998453277475,
+    1.160964047443681
+  ],
+  "checks": "6 assertions passed",
+  "evidence": "Assistant calculation with Node.js, not learner practice"
+}

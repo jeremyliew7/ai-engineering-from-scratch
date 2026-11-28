@@ -1,0 +1,12 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 核对 NumPy 训练结果</p>
+<h2>相同数据、初始参数、学习率和轮数</h2>
+<div class="ls-card"><p>沿用原脚本的 random.seed(42) 和 random.gauss 初始化。只把样本循环换成数组运算。</p><pre><code>for epoch in range(200):
+    pred = w * x + b
+    error = pred - y
+    loss = np.mean(error ** 2)
+    dw = np.mean(2 * error * x)
+    db = np.mean(2 * error)
+    w -= 0.01 * dw
+    b -= 0.01 * db</code></pre>
+<p>已核验的原循环输出：w=2.0757，b=0.7268，loss=0.013675。</p>
+<p>运行聊天中的完整命令，比较 NumPy 的结果。这里 loss 仍然来自最后一次更新前。</p></div>

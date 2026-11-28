@@ -1,0 +1,9 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 运行线性回归</p>
+<h2>看 200 轮更新能学到什么</h2>
+<div class="ls-card"><p>课程原代码用 5 个样本，随机初始化 w 和 b，学习率为 0.01。目标关系为 y = 2x + 1。</p>
+<pre><code>xs = [1.0, 2.0, 3.0, 4.0, 5.0]
+ys = [3.0, 5.0, 7.0, 9.0, 11.0]</code></pre>
+<p>在项目的 WSL 终端执行：</p>
+<pre><code>python phases/01-math-foundations/04-calculus-for-ml/code/derivatives.py | sed -n '/GRADIENT DESCENT: LINEAR REGRESSION/,$p'</code></pre>
+<p>观察第一条与最后一条 loss，以及最后的 Learned 和 Actual。参数是否接近目标？是否已经完全一致？</p></div>
+<div class="ls-card"><p>打印时，w、b 已完成本轮更新；loss 来自本轮更新前的预测。</p></div>

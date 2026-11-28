@@ -1,0 +1,20 @@
+<p class="ls-eyebrow">Day9 · 01/01 · WSL 验证</p>
+<h1>用 Julia 验证同样的运算</h1>
+<p>预测正确：向量和为 [5.0,7.0,9.0]，点积为 32.0，长度为 √14；W 是 2×3，输出有两个分量。实际运行待验证。</p>
+<div class="ls-card"><pre>julia - &lt;&lt;'JL'
+using LinearAlgebra
+
+a = [1.0, 2.0, 3.0]
+b = [4.0, 5.0, 6.0]
+
+println("a + b = ", a + b)
+println("dot(a, b) = ", dot(a, b))
+println("length of a = ", sqrt(dot(a, a)))
+println("cosine = ", dot(a, b) / (sqrt(dot(a, a)) * sqrt(dot(b, b))))
+
+W = [0.1 -0.2 0.3; 0.4 0.5 -0.1]
+x = [1.0, 0.5, -0.3]
+println("size(W) = ", size(W))
+println("W * x = ", W * x)
+JL</pre></div>
+<p>复制整段到 WSL 终端。julia - 从标准输入读取脚本；JL 标记脚本结束。余弦公式仍是点积除以两向量长度的乘积。</p>

@@ -1,0 +1,17 @@
+<p class="ls-eyebrow">Day11 · 01/04 面向机器学习的微积分 · 计算图</p>
+<h2>先算当前值，再代入局部导数</h2>
+<div class="ls-card">
+  <p class="ls-card-label">上一题 · w = 1，u = 4</p>
+  <table class="ls-vars">
+    <thead><tr><th scope="col">路径</th><th scope="col">局部导数</th><th scope="col">对总梯度的贡献</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">w → u → u² → L</th><td>3 × (2 × 4)</td><td>24</td></tr>
+      <tr><th scope="row">w → w² → L</th><td>2 × 1</td><td>2</td></tr>
+    </tbody>
+  </table>
+  <p>两条路径相加，dL/dw = 26。</p>
+</div>
+<div class="ls-card">
+  <p class="ls-card-label">换一个起点 · w = 2</p>
+  <p>仍用 u = 3w + 1、L = u² + w²。先算当前 u，再求两条路径的贡献和总梯度。</p>
+</div>

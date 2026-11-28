@@ -1,0 +1,14 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · 2×2 逆矩阵</p>
+<h2>构造能撤销原变换的矩阵</h2>
+<div class="ls-card"><pre>原矩阵：[[a, b], [c, d]]
+逆矩阵：[[d, -b], [-c, a]] / (ad - bc)</pre><p>交换 a、d；将 b、c 变号；每个元素除以非零行列式。</p></div>
+<pre class="ls-code"><code>def inverse_2x2(self):
+    det = self.determinant()
+    if det == 0:
+        raise ValueError("Matrix is singular, no inverse exists")
+    return Matrix([
+        [self.data[1][1] / det, -self.data[0][1] / det],
+        [-self.data[1][0] / det, self.data[0][0] / det]
+    ])</code></pre>
+<div class="ls-question" data-question="day10-inverse"><p class="ls-prompt">A = [[1,2],[3,4]]，det(A) = -2。按公式写出 A 的逆矩阵。</p></div>
+<p class="ls-note">手算预测，尚未运行。此方法只用于 2×2 矩阵。</p>

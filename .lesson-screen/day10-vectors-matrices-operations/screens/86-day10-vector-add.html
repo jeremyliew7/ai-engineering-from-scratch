@@ -1,0 +1,14 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · 向量加法</p>
+<div class="ls-card"><p class="ls-card-label">WSL 实际输出 · 已核验</p><pre class="ls-out">Vector([3, 4])
+2
+[99, 4]
+False</pre></div>
+<h2>让 + 调用逐元素加法</h2>
+<pre class="ls-code"><code>def __add__(self, other):
+    return Vector([a + b for a, b in zip(self.data, other.data)])
+
+def __sub__(self, other):
+    return Vector([a - b for a, b in zip(self.data, other.data)])</code></pre>
+<p>v + w 调用 v.__add__(w)。zip 按位置配对；列表推导式生成数值列表；Vector(...) 将结果封装成新的向量对象。</p>
+<div class="ls-question" data-question="day10-vector-add-predict"><p class="ls-prompt">v = Vector([3,4])，w = Vector([1,2])。v + w 的显示结果是什么？返回值是 list 还是 Vector？</p></div>
+<p class="ls-note">新方法尚未运行。当前示例使用相同长度的向量。</p>

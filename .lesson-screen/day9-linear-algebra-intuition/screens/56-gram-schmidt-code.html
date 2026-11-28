@@ -1,0 +1,17 @@
+<p class="ls-eyebrow">Day9 · 01/01 · Gram–Schmidt 实现</p>
+<h1>减去已有方向上的投影，再归一化</h1>
+<div class="ls-card"><pre>def gram_schmidt(vectors):
+    orthonormal = []
+    for v in vectors:
+        w = v
+        for u in orthonormal:
+            proj = project(w, u)
+            w = w - proj
+        if w.magnitude() &lt; 1e-10:
+            continue
+        orthonormal.append(w.normalize())
+    return orthonormal</pre></div>
+<p>orthonormal 保存已经得到的单位正交向量。外层每次处理一个输入向量；内层从剩余向量 w 中逐个减去已有方向上的投影。</p>
+<p>w = v 只让两个名字指向同一个对象。只要减法和 normalize 返回新 Vector，后续重绑定 w 就不会修改 v。减法需要 Vector.__sub__ 支持，对应分量相减并返回新向量。</p>
+<p>近零残差说明没有新方向，continue 跳过归一化，避免除以零。函数最后返回 Vector 对象组成的列表。</p>
+<div class="ls-question" data-question="gs-code"><pre>vectors = [Vector([1, 0]), Vector([1, 1])]</pre><p class="ls-prompt">处理第一个向量时，内层 for 会执行几次？第一次 append 后列表里是什么？处理第二个向量时，proj 和更新后的 w 分别是什么？最终返回的列表包含哪两个向量？</p></div>

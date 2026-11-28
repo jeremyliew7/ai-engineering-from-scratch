@@ -1,0 +1,39 @@
+<p class="ls-eyebrow">Day12 · 01/09 Information Theory · 熵的加权平均</p>
+<p class="ls-lead">把“得分”换成“信息量”，仍然按概率求平均。</p>
+<ol class="ls-rail"><li class="is-done">概率短测</li><li class="is-done">完整中文教材</li><li class="is-now">熵与交叉熵</li><li>KL 与代码</li><li>返回 DL-DKD</li></ol>
+<section class="ls-card">
+  <p class="ls-card-label">单次信息量 · 单位 bit</p>
+  <p>I(x) = −log₂ p(x)</p>
+  <table class="ls-vars">
+    <tr><th>结果</th><th>概率</th><th>单次信息量</th></tr>
+    <tr><td>A 正面</td><td>0.50</td><td>1 bit</td></tr>
+    <tr><td>A 反面</td><td>0.50</td><td>1 bit</td></tr>
+    <tr><td>B 正面</td><td>0.99</td><td>约 0.0145 bit</td></tr>
+    <tr><td>B 反面</td><td>0.01</td><td>约 6.6439 bit</td></tr>
+  </table>
+</section>
+<div class="ls-grid">
+  <section class="ls-card">
+    <p class="ls-card-label">A · 每次平均</p>
+    <p>H(A) = 0.5 × 1 + 0.5 × 1</p>
+    <p>= 1 bit</p>
+  </section>
+  <section class="ls-card">
+    <p class="ls-card-label">B · 每次平均</p>
+    <p>H(B) ≈ 0.99 × 0.0145 + 0.01 × 6.6439</p>
+    <p>≈ 0.0808 bit</p>
+  </section>
+</div>
+<section class="ls-card">
+  <p class="ls-card-label">公式中的两件事</p>
+  <p>H(P) = Σ p(x) × [−log₂ p(x)]</p>
+  <p>外面的 p(x)：这个结果出现多频繁。</p>
+  <p>里面的 −log₂ p(x)：这个结果发生时有多意外。</p>
+</section>
+<section class="ls-card">
+  <p class="ls-card-label">换一个例子</p>
+  <p>三个结果的概率为 P = [1/2, 1/4, 1/4]。</p>
+  <p>1. 三个结果各自的信息量是多少 bit？</p>
+  <p>2. 这个分布的熵是多少 bit？请写出加权算式。</p>
+</section>
+<p class="ls-note">硬币概率取自课程，数值用 log₂ 实算并四舍五入；P 为新设练习。请在聊天集中作答。</p>

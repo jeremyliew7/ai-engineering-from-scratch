@@ -1,0 +1,15 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 继续处理第二列</p>
+<h1>rank 指向下一个主元位置</h1>
+<p>第一列消元后 rank = 1。外层循环进入 col = 1，从 row = rank 开始寻找候选主元。</p>
+<div class="ls-card"><pre>rows = [[1.0, 0.0, 0.0],
+        [0,   1,   0  ],
+        [0.0, 1.0, 0.0]]
+rank = 1
+col = 1
+
+for row in range(rank, len(rows)):
+    if abs(rows[row][col]) &gt; 1e-10:
+        pivot = row
+        break</pre></div>
+<p>候选主元只从尚未安排主元的行中寻找；消元时仍遍历所有行，排除当前主元行。第二行与第三行相同，说明它们现在表达的是同一个方向。</p>
+<div class="ls-question" data-question="second-pivot"><p class="ls-prompt">本轮 pivot 是多少？交换和归一化后，用主元行消去第三行，第三行变成什么？随后 rank 是多少？</p><p>再看 col = 2：从新的 rank 开始还能找到非零主元吗？最终 return rank == n 会返回什么（n = 3）？</p></div>

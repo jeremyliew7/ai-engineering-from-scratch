@@ -1,0 +1,36 @@
+<p class="ls-eyebrow">Day12 · 01/09 Information Theory · 交叉熵</p>
+<p class="ls-lead">真实结果按 P 出现，预测用 Q 打分。</p>
+<ol class="ls-rail"><li class="is-done">概率短测</li><li class="is-done">完整中文教材</li><li class="is-now">熵与交叉熵</li><li>KL 与代码</li><li>返回 DL-DKD</li></ol>
+<section class="ls-card">
+  <p class="ls-card-label">沿用刚才的三个结果</p>
+  <table class="ls-vars">
+    <tr><th>结果</th><th>真实概率 P</th><th>预测概率 Q</th></tr>
+    <tr><td>1</td><td>1/2</td><td>1/4</td></tr>
+    <tr><td>2</td><td>1/4</td><td>1/4</td></tr>
+    <tr><td>3</td><td>1/4</td><td>1/2</td></tr>
+  </table>
+</section>
+<div class="ls-grid">
+  <section class="ls-card">
+    <p class="ls-card-label">熵 · 用 P 评价</p>
+    <p>H(P) = Σ p(x) × [−log₂ p(x)]</p>
+    <p>你已算出 H(P) = 1.5 bit。</p>
+  </section>
+  <section class="ls-card">
+    <p class="ls-card-label">交叉熵 · 用 Q 评价</p>
+    <p>H(P,Q) = Σ p(x) × [−log₂ q(x)]</p>
+    <p>外面的权重仍为 P，里面改用 Q。</p>
+  </section>
+</div>
+<section class="ls-card">
+  <p class="ls-card-label">先看第一个结果</p>
+  <p>Q 给结果 1 的概率是 1/4，所以它发生时，Q 对应的惊讶程度是 −log₂(1/4) = 2 bit。</p>
+  <p>但结果 1 实际以 1/2 的概率出现，因此这一项的权重仍是 1/2。</p>
+</section>
+<section class="ls-card">
+  <p class="ls-card-label">你来完成</p>
+  <p>1. 按 Q 计算，三个结果的惊讶程度分别是多少 bit？</p>
+  <p>2. 交叉熵 H(P,Q) 是多少 bit？请写出加权算式。</p>
+  <p>3. 它比你已经算出的 H(P) 多多少 bit？</p>
+</section>
+<p class="ls-note">P、Q 为本轮教学设定。请在聊天集中作答。</p>

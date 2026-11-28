@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 650" role="img" aria-labelledby="fig-day12-kl-title fig-day12-kl-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-day12-kl-title">FIG_901: 同一个 P 权重下，交叉熵减去熵等于 KL</title>
+  <desc id="fig-day12-kl-desc">从上到下，十个圆片表示 P 的权重，其中九个 A 和一个 B。左边计算使用 P 的惊讶值，右边计算使用 Q 的惊讶值。两边均乘以 P 的概率再相加。右边交叉熵为一比特，左边熵约为零点四六九零比特，两者之差约为零点五三一零比特。</desc>
+  <rect x="1" y="1" width="638" height="648" fill="var(--m-paper, #fafaf5)" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <text x="20" y="35" font-size="23">① 概率：用 10 格表示 P 的权重</text>
+  <circle cx="42" cy="76" r="21" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="42" y="83" font-size="21" text-anchor="middle">A</text>
+  <circle cx="102" cy="76" r="21" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="102" y="83" font-size="21" text-anchor="middle">A</text>
+  <circle cx="162" cy="76" r="21" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="162" y="83" font-size="21" text-anchor="middle">A</text>
+  <circle cx="222" cy="76" r="21" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="222" y="83" font-size="21" text-anchor="middle">A</text>
+  <circle cx="282" cy="76" r="21" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="282" y="83" font-size="21" text-anchor="middle">A</text>
+  <circle cx="342" cy="76" r="21" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="342" y="83" font-size="21" text-anchor="middle">A</text>
+  <circle cx="402" cy="76" r="21" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="402" y="83" font-size="21" text-anchor="middle">A</text>
+  <circle cx="462" cy="76" r="21" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="462" y="83" font-size="21" text-anchor="middle">A</text>
+  <circle cx="522" cy="76" r="21" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.2"/>
+  <text x="522" y="83" font-size="21" text-anchor="middle">A</text>
+  <circle cx="582" cy="76" r="21" fill="var(--m-paper, #fafaf5)" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2"/>
+  <text x="582" y="83" font-size="21" text-anchor="middle">B</text>
+  <text x="20" y="126" font-size="21">P = [0.9, 0.1]</text>
+  <text x="336" y="126" font-size="21">Q = [0.5, 0.5]</text>
+  <rect x="20" y="149" width="284" height="310" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <line x1="34" y1="196" x2="290" y2="196" stroke="var(--m-ink-soft, #4a4a4a)" stroke-width="1.2"/>
+  <line x1="34" y1="281" x2="290" y2="281" stroke="var(--m-ink-soft, #4a4a4a)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="34" y1="407" x2="290" y2="407" stroke="var(--m-ink-soft, #4a4a4a)" stroke-width="1.2"/>
+  <rect x="336" y="149" width="284" height="310" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1.2"/>
+  <line x1="350" y1="196" x2="606" y2="196" stroke="var(--m-ink-soft, #4a4a4a)" stroke-width="1.2"/>
+  <line x1="350" y1="281" x2="606" y2="281" stroke="var(--m-ink-soft, #4a4a4a)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="350" y1="407" x2="606" y2="407" stroke="var(--m-ink-soft, #4a4a4a)" stroke-width="1.2"/>
+  <text x="36" y="180" font-size="21" font-weight="700">② 按 P 计算惊讶</text>
+  <text x="352" y="180" font-size="21" font-weight="700">② 按 Q 计算惊讶</text>
+  <text x="36" y="229" font-size="18">−log₂(0.9) = 0.1520</text>
+  <text x="36" y="262" font-size="18">−log₂(0.1) = 3.3219</text>
+  <text x="352" y="229" font-size="18">−log₂(0.5) = 1.0000</text>
+  <text x="352" y="262" font-size="18">−log₂(0.5) = 1.0000</text>
+  <text x="36" y="314" font-size="22" font-weight="700">③ 都按 P 加权</text>
+  <text x="352" y="314" font-size="22" font-weight="700">③ 都按 P 加权</text>
+  <text x="36" y="350" font-size="21">0.9 × 0.1520</text>
+  <text x="36" y="386" font-size="21">+ 0.1 × 3.3219</text>
+  <text x="352" y="350" font-size="21">0.9 × 1.0000</text>
+  <text x="352" y="386" font-size="21">+ 0.1 × 1.0000</text>
+  <text x="36" y="439" font-size="19" font-weight="700">H(P) = 0.4690 bit</text>
+  <text x="352" y="439" font-size="18" font-weight="700">H(P,Q) = 1.0000 bit</text>
+  <text x="20" y="500" font-size="25" font-weight="700">④ 相减：多出的平均惊讶</text>
+  <text x="20" y="543" font-size="25">KL(P || Q) = H(P,Q) − H(P)</text>
+  <text x="20" y="586" font-size="25" font-weight="700">= 1.0000 − 0.4690 = 0.5310 bit</text>
+  <text x="20" y="627" font-size="22">左边的 P 决定用谁的概率做权重。</text>
+</svg>

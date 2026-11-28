@@ -1,0 +1,17 @@
+<p class="ls-eyebrow">Day10 · 01/02 · Build it · 矩阵乘法</p>
+<h2>i、j 选结果位置，k 遍历配对元素</h2>
+<pre class="ls-code"><code>def matmul(self, other):
+    return Matrix([
+        [
+            sum(self.data[i][k] * other.data[k][j] for k in range(self.cols))
+            for j in range(other.cols)
+        ]
+        for i in range(self.rows)
+    ])</code></pre>
+<div class="ls-card"><p>i：结果的行；j：结果的列；k：沿左矩阵的行、右矩阵的列同步移动。sum 把乘积合成一个结果元素。</p></div>
+<div class="ls-question" data-question="day10-matmul-k"><pre><code>A = [[1, 2, 3],
+     [4, 5, 6]]
+B = [[10, 20],
+     [30, 40],
+     [50, 60]]</code></pre><p class="ls-prompt">计算 C = A @ B 的 C[0][1]：固定 i=0、j=1，k 依次取哪些值？写出完整乘加算式。</p></div>
+<p class="ls-note">预测题，尚未运行。自制 Matrix 使用 A.matmul(B) 调用；这里 @ 表示数学上的矩阵乘法。</p>

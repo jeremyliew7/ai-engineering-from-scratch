@@ -1,0 +1,9 @@
+<p class="ls-eyebrow">Day11 · 01/04 · 练习 1</p>
+<h2>对“斜率函数”再求一次导数</h2>
+<div class="ls-card"><p>已有函数：输入函数 f 和位置 x，返回该位置的近似斜率。</p><pre><code>def numerical_derivative(f, x, h=1e-7):
+    return (f(x + h) - f(x - h)) / (2 * h)</code></pre>
+<p>构造 g(t)，让它返回 f 在 t 处的斜率，再求 g 在 x 处的导数。</p><pre><code>def numerical_second_derivative(f, x, h=1e-4):
+    def g(t):
+        return numerical_derivative(f, t, h)
+    return numerical_derivative(____, x, h)</code></pre>
+<p>空格应该传 g 还是 g(x)？说明原因：numerical_derivative 的第一个参数需要什么？</p></div>

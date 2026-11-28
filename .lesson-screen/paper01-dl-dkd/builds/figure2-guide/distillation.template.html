@@ -1,0 +1,57 @@
+<style>
+  .paper-focus { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .image-wrap { max-width:630px; }
+  #distill-view { max-width:940px; }
+  .kd-table { width:100%; border-collapse:collapse; font-size:.9rem; margin:8px 0; }
+  .kd-table th,.kd-table td { text-align:left; padding:6px 12px; border-bottom:1px solid var(--rule-soft); }
+  .kd-table th { background:var(--bg-surface); }
+  .kd-table td:not(:first-child) { font-family:'JetBrains Mono',monospace; }
+  .kd-note { margin:5px 0; font-size:.88rem; }
+  .kd-formula { color:var(--blueprint); }
+  .paper-steps { margin:8px 0; }
+  .paper-code pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+  @media(max-width:650px) { .kd-table { font-size:.78rem; } .kd-table th,.kd-table td { padding:5px 4px; } }
+</style>
+<p class="ls-eyebrow">Paper01 · DL-DKD · Figure 2 · 黄色蒸馏部分</p>
+<h1>让学生的逐帧匹配分布接近老师</h1>
+<p class="paper-intro">上一题得到 C<sup>s</sup> = [0.6, 0.8, 1.0]。本轮先看分布对齐，右端的衰减曲线留到下一步。</p>
+<div class="paper-controls" aria-label="原图视图选择">
+  <button type="button" id="view-full" aria-pressed="true">完整图 2</button>
+  <button type="button" id="view-distill" aria-pressed="false">放大蒸馏部分</button>
+</div>
+<figure class="paper-figure">
+  <div class="image-wrap" id="full-view"><img src="{{FIGURE2}}" alt="原论文图 2，蓝框标出老师与学生之间的黄色动态知识蒸馏区域。"/>{{FIGURE2_FOCUS}}</div>
+  <div class="image-wrap" id="distill-view" hidden><img src="{{DISTILL}}" alt="黄色动态知识蒸馏局部：学生分布、老师分布、KL 项和右侧动态衰减曲线。"/>{{DISTILL_FOCUS}}</div>
+  <figcaption>原论文图 2，PDF 第 3 页。下面的计算沿用已核对的官方代码方向。</figcaption>
+</figure>
+<p class="kd-note">教学设定：假设老师打分 C<sup>t</sup> = [0.6, 1.0, 0.8]；两边都先除以 τ = 0.2，再做 softmax。</p>
+<table class="kd-table"><thead><tr><th>视频帧</th><th>学生分数 C<sup>s</sup></th><th>老师分数 C<sup>t</sup></th><th>学生分布 S</th><th>老师分布 T</th></tr></thead><tbody>{{ROWS}}</tbody></table>
+<div class="paper-steps">
+  <div class="paper-step"><p><b>① 分数变成分布</b></p><p class="detail">学生偏向第 3 帧，老师偏向第 2 帧。每组概率都在视频的有效帧之间归一化。</p></div>
+  <div class="paper-step"><p><b>② KL 衡量差异</b></p><p class="detail">按代码计算 KL(T ∥ S) ≈ {{KL}}。比较的对象是逐帧匹配分布。</p></div>
+  <div class="paper-step"><p><b>③ 更新学生参数</b></p><p class="detail">这项损失的梯度传回学生；优化器更新可训练参数。下一次前向计算再得到新的特征、分数和分布。</p></div>
+</div>
+<div class="paper-question"><p>假如学生分布 S 已经与老师分布 T 完全相同，但双方的帧特征向量仍不同，这个 KL 蒸馏项还会惩罚这种特征差异吗？为什么？</p></div>
+<details class="paper-code"><summary>对照代码与原文公式方向</summary>
+<pre><code># p：学生的有效帧分数；q：老师的有效帧分数
+logp_x = F.log_softmax(p / self.tempeture, dim=-1)
+p_y = F.softmax(q / self.tempeture, dim=-1)
+loss += F.kl_div(logp_x, p_y, reduction='sum')</code></pre>
+<p>原图与论文式 5 写的是学生 ∥ 老师；这份 ICCV 原版代码实际计算老师 ∥ 学生。本页继续按代码解释，二者的方向差异保留。</p>
+<p>代码中的老师分数来自预提取的 CLIP 特征。这里核对的是分布蒸馏路径；数值只展示 KL 部分，尚未乘动态系数。</p>
+</details>
+<footer class="paper-footer">来源：原论文图 2、第 3.2.1 节；<a href="https://github.com/HuiGuanLab/DL-DKD/blob/8f462aee201f60367e3b3c4c2e8a98cf771f88db/method/model_components.py#L79-L97" target="_blank" rel="noopener">ICCV 原版 KL 实现</a>。数值是教学例子，由本地脚本计算，概率保留三位小数。</footer>
+<script>
+(() => {
+  const full=document.getElementById('full-view'), detail=document.getElementById('distill-view');
+  const fullButton=document.getElementById('view-full'), detailButton=document.getElementById('view-distill');
+  function show(view, notify=false) {
+    const zoom=view==='distill'; full.hidden=zoom; detail.hidden=!zoom;
+    fullButton.setAttribute('aria-pressed',String(!zoom)); detailButton.setAttribute('aria-pressed',String(zoom));
+    if(notify && window.lessonScreen) window.lessonScreen.send({type:'part',part:view,label:zoom?'放大黄色蒸馏部分':'完整图 2'});
+  }
+  fullButton.addEventListener('click',()=>show('full',true));
+  detailButton.addEventListener('click',()=>show('distill',true));
+  show(new URLSearchParams(location.search).get('view')==='distill'?'distill':'full');
+})();
+</script>

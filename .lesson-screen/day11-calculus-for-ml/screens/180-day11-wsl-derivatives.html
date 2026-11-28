@@ -1,0 +1,23 @@
+<p class="ls-eyebrow">Day11 · 01/04 面向机器学习的微积分 · WSL 实践</p>
+<h2>让代码逐个计算偏导数</h2>
+<div class="ls-trace">
+  <pre class="ls-code"><code><span class="ls-line">def numerical_gradient(f, point, h=1e-7):</span>
+<span class="ls-line">    gradient = []</span>
+<span class="ls-line">    for i in range(len(point)):</span>
+<span class="ls-line">        point_plus = list(point)</span>
+<span class="ls-line">        point_minus = list(point)</span>
+<span class="ls-line">        point_plus[i] += h</span>
+<span class="ls-line">        point_minus[i] -= h</span>
+<span class="ls-line is-now">        partial = (f(point_plus) - f(point_minus)) / (2 * h)</span>
+<span class="ls-line">        gradient.append(partial)</span>
+<span class="ls-line">    return gradient</span></code></pre>
+  <table class="ls-vars">
+    <tr><th scope="row">当前点</th><td>[1.0, 2.0]</td></tr>
+    <tr><th scope="row">差分步长</th><td>1e−7</td></tr>
+  </table>
+</div>
+<div class="ls-card">
+  <p class="ls-card-label">在 WSL 运行</p>
+  <pre><code>python phases/01-math-foundations/04-calculus-for-ml/code/derivatives.py | sed -n '1,22p'</code></pre>
+  <p>核对一维导数的 Error 列，以及二维的 Numerical gradient 和 Analytical gradient。</p>
+</div>

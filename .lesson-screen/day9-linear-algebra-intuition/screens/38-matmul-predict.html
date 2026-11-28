@@ -1,0 +1,17 @@
+<p class="ls-eyebrow">Day9 · 01/01 · 矩阵乘矩阵</p>
+<h1>左矩阵的一行 × 右矩阵的一列</h1>
+<p>A 为 m×n，B 为 n×p，则 C = AB 为 m×p。C[i][j] = Σₖ A[i][k] B[k][j]。要求 A 的列数等于 B 的行数。</p>
+<div class="ls-card"><pre>rows = []
+for i in range(self.shape[0]):
+    row = []
+    for j in range(other.shape[1]):
+        row.append(sum(
+            self.rows[i][k] * other.rows[k][j]
+            for k in range(self.shape[1])
+        ))
+    rows.append(row)
+return Matrix(rows)</pre></div>
+<p>这是 __matmul__ 的矩阵分支。i 选输出行，j 选输出列，k 遍历共同维度；row 收集当前行，rows 收集所有行。每个 i 都要新建 row。</p>
+<div class="ls-question" data-question="matmul-first-row"><pre>A = Matrix([[1, 2, 3], [4, 5, 6]])
+B = Matrix([[1, 0], [0, 1], [1, 1]])
+C = A @ B</pre><p class="ls-prompt">C.shape 是什么？i、j、k 分别遍历哪些值？先只算 C 的第一行：C.rows[0] 是什么？</p><p>本页是代码讲解与预测，尚未运行。请在聊天中回答。</p></div>

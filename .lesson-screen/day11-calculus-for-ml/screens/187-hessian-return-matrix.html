@@ -1,0 +1,13 @@
+<p class="ls-eyebrow">Day11 · 01/04 · Hessian 代码收尾</p>
+<h2>把三个计算结果放进矩阵</h2>
+<div class="ls-card">
+<pre><code>return [[fxx, fxy], [fxy, fyy]]</code></pre>
+<p>对 f(x, y) = x² + 3xy + y²，fxx = 2，fxy = 3，fyy = 2。</p>
+<table class="ls-vars">
+<tr><th>观察的斜率</th><th>移动 x</th><th>移动 y</th></tr>
+<tr><td>沿 x 的斜率</td><td>2</td><td>3</td></tr>
+<tr><td>沿 y 的斜率</td><td>3</td><td>2</td></tr>
+</table>
+<p>本例二阶偏导连续，两种交叉求导顺序的结果相等，因此两个交叉位置使用同一个 fxy。</p>
+</div>
+<div class="ls-card"><p>回到代码里的 saddle(x, y) = x² − y²。它的 fxx、fxy、fyy 各是多少？return 会返回什么列表？</p></div>
