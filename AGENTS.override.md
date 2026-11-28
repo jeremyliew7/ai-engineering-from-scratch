@@ -4,6 +4,8 @@
 
 ## 学习流程约定（跨会话）
 
+- 教学画面按课程归档：使用 `lesson-screen` 前先查看 `.lesson-screen/README.md`，为当前课程选择独立目录 `.lesson-screen/dayN-课程slug/`；同一 Day 的不同课程分别建目录，同一课程跨会话沿用原目录。论文沿用 `.lesson-screen/paperNN-论文slug/`；历史资料无法核实 Day 时使用 `阶段号-课号-课程slug`，不猜编号。该课的页面、构建、截图及运行状态分别放在目录内的 `screens/`、`builds/`、`shots/`、`state/`，其他配套资料也留在同一课程目录。所有 CLI 命令都显式传入同一个 `--dir`，不再向根级 `.lesson-screen/screens/` 或 `.lesson-screen/builds/` 写入。新增课程目录时同步本地索引；归档不改变学习进度和完成状态。
+
 - 仓库分支约定（2026-10-11 起）：日常学习、中文译文和个人调整统一保存在 `main`，跟踪个人远程 `origin/main`；`origin` 指向 `jeremyliew7/ai-engineering-from-scratch`，`upstream` 指向原作者 `rohitg00/ai-engineering-from-scratch`。同步原作者时先保存本地改动，再执行 `git fetch upstream`、检查更新并在 `main` 合并 `upstream/main`，验证后按用户授权推送。旧学习分支与迁移备份仅供回溯，不再作为日常学习入口；不自动切回 `codex/local-learning`。推送仍需用户明确授权。
 - 中文教材前置交付：每次开始新课，先读取完整课程源文件，完成或核对本课完整中文译文，并将完整译文同时展示在聊天中、保存为本地 Markdown，然后才进入分步互动教学。上一课暖身可先进行。不得以摘要、文件链接、只打开文件或分节讲解替代聊天中的完整译文；篇幅超出单次消息容量时按原文顺序分段完整呈现，交付完毕前不进入互动教学。学习者明确要求跳过或改变顺序时按其要求执行。
 - 译文完整性：保留原文章节、正文、表格、练习及代码；代码保留原样并另配中文说明。原文有错误、过时信息或适用条件不足时，以单独的“校注”说明，不静默改写原意。译文头部 YAML 只保留课程源路径 `source_path` 与源版本 `source_commit`；其他版本及校验信息维护在译文清单中。课程译文统一保存到仓库 `learning-artifacts/course-translations/`，不再使用 `Teach-Workspace` 下的旧译文作为教学来源；本目录已有译文先核对当前源文件，匹配则复用，缺失则补交、过时则更新。用户明确要求重新翻译时，从当前英文源文重新翻译，不以复制旧译文代替。维护本目录索引。

@@ -20,6 +20,6 @@
 | 00/10 | 终端与 Shell | [原文](../phases/00-setup-and-tooling/10-terminal-and-shell/docs/en.md) | [译文](course-translations/00-10-terminal-and-shell-zh.md) | [学习记录](00-10-terminal-and-shell/README.md) |
 | 00/11 | 面向 AI 的 Linux | [原文](../phases/00-setup-and-tooling/11-linux-for-ai/docs/en.md) | [译文](course-translations/00-11-linux-for-ai-zh.md) | [学习记录](00-11-linux-for-ai/README.md) |
 | 00/12 | 调试与性能分析 | [原文](../phases/00-setup-and-tooling/12-debugging-and-profiling/docs/en.md) | [译文](course-translations/00-12-debugging-and-profiling-zh.md) | [学习记录与练习](00-12-debugging-and-profiling/README.md) |
-| 00/13 | 面向 AI 工程的 Python | [原文](../phases/00-setup-and-tooling/13-python-for-ai-engineering/docs/en.md) | [译文](course-translations/00-13-python-for-ai-engineering-zh.md) | 本机临时课堂页面 |
+| 00/13 | 面向 AI 工程的 Python | [原文](../phases/00-setup-and-tooling/13-python-for-ai-engineering/docs/en.md) | [译文](course-translations/00-13-python-for-ai-engineering-zh.md) | [学习记录与练习](00-13-python-for-ai-engineering/) |
 
-00/13 的课堂页面位于本机临时目录 `.lesson-screen/screens/`，未纳入 Git；页面依赖课程屏幕环境，不能据此判断课程完成状态。
+课堂画面按课程保存在本机 `.lesson-screen/`，入口见 [课堂画面索引](../.lesson-screen/README.md)，未纳入 Git。
