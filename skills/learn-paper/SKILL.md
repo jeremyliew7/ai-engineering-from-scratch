@@ -53,6 +53,8 @@ description: >-
 
 ## 知识缺口与课程交接
 
+补课目标若属于 FPCV 成像与多视图几何路线，核对该路线材料后转给 `learn-fpcv`，由 `FPCV-LEARNING.md` 保存实际补课进度；通用课程仍交给 `learn`。在 PAPERS.md 的 Course handoff 中记录目标技能、进度文件和具体单元。返回时读取对应流程的证据，不能只查 LEARNING.md 就断定 FPCV 尚未学习。用户明确调整或撤销的旧补课要求不重新变成阻塞条件。
+
 按本地学习约定处理阻塞性知识缺口：说明具体卡点和作答证据，暂停依赖该知识的论文推进，在 PAPERS.md 保存 Course handoff，再建议使用 learn。建议必须可直接执行，例如：
 
 ```text

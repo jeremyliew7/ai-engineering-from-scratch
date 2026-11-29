@@ -81,10 +81,6 @@ interview loop for a role, route to `interview-prep`. Its source of truth is
 the bank under `interviews/`, and `INTERVIEW-LEARNING.md` belongs to
 `interview-prep`. Do not mix interview gaps into `LEARNING.md`.
 
-## FPCV 视觉几何补充路线
-
-开始或继续 FPCV、相机标定、极几何、三角化、双目立体或 SfM 补充学习时，使用本项目的 `learn-fpcv`；路线见 `learning-artifacts/04-vision-geometry/README.md`，进度为 `FPCV-LEARNING.md`。一般视觉深度学习问题仍按原课程目录路由，单纯整理 Zotero 使用 `zotero-cli`。
-
 ## How to route
 
 1. **Interpret the ask**, which arrives in one of six shapes:
