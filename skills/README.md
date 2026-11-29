@@ -2,7 +2,7 @@
 
 本目录保存 AI Engineering from Scratch 的技能源码，涵盖互动学习、论文阅读、项目实践、认证准备、图解与手册制作，以及课程仓库维护。Skill 是供 AI 助手按需读取的工作流程，可以附带参考资料、模板和脚本；注册技能本身不会启动课程、运行脚本或完成练习。
 
-截至 2026-11-24，本目录有 **21 个技能源码**，本机有对应的 **21 个项目级发现入口**。具体执行规则以各技能的 `SKILL.md` 为准，本地学习流程同时遵循 [AGENTS.md](../AGENTS.md) 和 [AGENTS.override.md](../AGENTS.override.md)。
+截至 2026-11-29，本目录有 **22 个技能源码**，本机有对应的 **22 个项目级发现入口**。具体执行规则以各技能的 `SKILL.md` 为准，本地学习流程同时遵循 [AGENTS.md](../AGENTS.md) 和 [AGENTS.override.md](../AGENTS.override.md)。
 
 ## 从哪里开始
 
@@ -10,6 +10,7 @@
 |---|---|
 | 同步上游、维护关联本地产物并说明变更 | `course-update` |
 | 从当前断点继续通用课程 | `learn` |
+| 学习 FPCV 成像、标定与多视图几何补充路线 | `learn-fpcv` |
 | 第一次制定通用课程学习计划 | `start-learning` |
 | 不确定自己的基础适合从哪里开始 | `find-your-level` |
 | 想找某个知识点对应的课程 | `course-guide` |
@@ -39,11 +40,12 @@
 
 `find-your-level` 用于判断起点，`check-understanding` 用于检验某一阶段，`learn` 则负责持续学习。`course-guide` 主要负责找路，不替代一整课的互动教学。
 
-## 2. 项目、专题、认证与面试：7 个技能
+## 2. 项目、专题、认证与面试：8 个技能
 
 | 技能 | 用途 | 进度文件 |
 |---|---|---|
 | [build-project](build-project/SKILL.md) | 按项目阶段推进：阅读任务、预测、自己编写代码、运行评分器、复盘。提供提示，不直接交付完整解答 | `PROJECTS-LEARNING.md` |
+| [learn-fpcv](learn-fpcv/SKILL.md) | 以 Zotero 讲义和 Szeliski 教材学习视觉几何，保存实际作答与实践证据 | `FPCV-LEARNING.md` |
 | [learn-mcp](learn-mcp/SKILL.md) | 专题学习 MCP 客户端、服务器、传输、安全、网关及验证；保留实际请求与响应证据 | `MCP-LEARNING.md` |
 | [learn-agent-skills](learn-agent-skills/SKILL.md) | 学习技能发现、调用、安全、评估、打包和移植；要求真实宿主上的操作证据 | `AGENT-SKILLS-LEARNING.md` |
 | [learn-reverse-engineering](learn-reverse-engineering/SKILL.md) | 学习二进制格式、反汇编、控制流、伪代码、类型恢复与验证；仅分析自己编译或获书面授权的程序 | `REVERSE-ENGINEERING-LEARNING.md` |
@@ -144,7 +146,7 @@ Codex CLI 和 IDE 扩展也支持通过 `/skills` 选择，或用 `$技能名` �
 | `.agents/skills/<name>/` | 本地 Codex 的项目级发现入口；当前为指向对应源码目录的 Windows Junction |
 | `.claude/skills/` | 仓库面向 Claude Code 的发现位置，不是本地 Codex 的注册入口 |
 
-本机的 21 个入口都指向本仓库的 `skills/`，不是另外复制的一套源码。修改或同步源码后，入口会读取对应文件；若新增一个技能目录，仍需为它建立发现入口。
+本机的 22 个入口都指向本仓库的 `skills/`，不是另外复制的一套源码。修改或同步源码后，入口会读取对应文件；若新增一个技能目录，仍需为它建立发现入口。
 
 2026-11-24 补齐 `learn-paper` 后，通过同一 `skills/list` 流程复核项目技能共 21 个；`learn-paper` 为 `scope=repo`、`enabled=true`，路径位于本项目。技能格式、文件引用和项目入口清单检查通过。
 

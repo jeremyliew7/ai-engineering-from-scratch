@@ -4,6 +4,8 @@
 
 ## 学习流程约定（跨会话）
 
+- FPCV 视觉补充路线使用 [learn-fpcv](skills/learn-fpcv/SKILL.md)，路线见 `learning-artifacts/04-vision-geometry/README.md`，独立进度记入 `FPCV-LEARNING.md`；`LEARNING.md` 仅保留入口，不改变通用课程断点。外部讲义译文保存在补充路线目录，保留附件版本与页码；不伪造课程源提交。会话命名使用 `FPCV G编号 English Topic`，教学画面使用 `.lesson-screen/fpcv-g编号-主题/`，不套用通用课程 Day 编号或网站完成标记。
+
 - 教学画面按课程归档：使用 `lesson-screen` 前先查看 `.lesson-screen/README.md`，为当前课程选择独立目录 `.lesson-screen/dayN-课程slug/`；同一 Day 的不同课程分别建目录，同一课程跨会话沿用原目录。论文沿用 `.lesson-screen/paperNN-论文slug/`；历史资料无法核实 Day 时使用 `阶段号-课号-课程slug`，不猜编号。该课的页面、构建、截图及运行状态分别放在目录内的 `screens/`、`builds/`、`shots/`、`state/`，其他配套资料也留在同一课程目录。所有 CLI 命令都显式传入同一个 `--dir`，不再向根级 `.lesson-screen/screens/` 或 `.lesson-screen/builds/` 写入。新增课程目录时同步本地索引；归档不改变学习进度和完成状态。课程页面、目录索引和配套图示源文件纳入 Git；运行状态、事件日志、预览截图及旧临时资料继续按 `.gitignore` 忽略，不再整体忽略 `.lesson-screen/`，也不强制暂存临时文件。
 
 - 仓库分支约定（2026-10-11 起）：日常学习、中文译文和个人调整统一保存在 `main`，跟踪个人远程 `origin/main`；`origin` 指向 `jeremyliew7/ai-engineering-from-scratch`，`upstream` 指向原作者 `rohitg00/ai-engineering-from-scratch`。同步原作者时先保存本地改动，再执行 `git fetch upstream`、检查更新并在 `main` 合并 `upstream/main`，验证后按用户授权推送。旧学习分支与迁移备份仅供回溯，不再作为日常学习入口；不自动切回 `codex/local-learning`。推送仍需用户明确授权。

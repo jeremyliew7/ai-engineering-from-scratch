@@ -4,6 +4,10 @@
 
 中文教材的版本和校验信息见 [译文索引](course-translations/README.md) 与 [译文清单](course-translations/translation-manifest.json)。
 
+## Phase 04 补充：成像与多视图几何
+
+[计算机视觉几何补充路线](04-vision-geometry/README.md)：FPCV 课程链接、成像与标定 → 两视图几何与三角化 → 双目立体 → 光流 → SfM 的学习顺序，配套 Zotero 中 Szeliski 第 2 版教材的章节与 PDF 页码，以及 OpenCV / COLMAP 实践。路线已建立，尚未开始学习。
+
 ## Phase 00：环境与工具
 
 | 课程 | 主题 | 英文教材 | 中文教材 | 学习记录与练习 |

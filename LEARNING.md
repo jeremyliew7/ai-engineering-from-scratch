@@ -30,6 +30,8 @@
 
 ## Path
 
+个人补充路线：[计算机视觉成像与多视图几何](learning-artifacts/04-vision-geometry/README.md)（2026-11-29 建立，未开始）。采用 FPCV 主课与 Zotero 中 Szeliski 教材配读；多帧 SfM 以教材第 11 章为主。作为 Phase 04 补充，由 [learn-fpcv](skills/learn-fpcv/SKILL.md) 教学，进度独立保存在 [FPCV-LEARNING.md](FPCV-LEARNING.md)，不改变当前通用课程断点。
+
 | Phase | Name | Status | Est. hours |
 |-------|------|--------|------------|
 | 0 | Setup & Tooling | Done | 14 |
