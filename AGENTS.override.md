@@ -8,6 +8,7 @@
 
 - 继续学习的路由：用户明确指定的目标优先；只说“继续”时，先沿用当前聊天中明确的学习路线。上下文不能确定时，核对各进度文件，有多个候选才询问，不按修改时间猜测。通用课程对应 `learn` / `LEARNING.md`，论文对应 `learn-paper` / `PAPERS.md`，FPCV 对应 `learn-fpcv` / `FPCV-LEARNING.md`；MCPA 对应 `mcpa-certification` / `MCPA-CERTIFICATION.md`。其余专项路线沿用对应技能的状态文件，不把某个已创建但尚未开始的路线自动当作当前路线。
 - 课程定位：学习者指定课程优先；否则先恢复尚未完成的 Current checkpoint，再采用 Next lesson，两者都未确定目标时才按课程顺序选择未完成课程。存在部分学习日志不等于完课；记录互相矛盾且影响选课时，先澄清，不覆盖断点。
+- 矩阵论路由：开始或继续矩阵论专项学习时使用 [learn-matrix-theory](skills/learn-matrix-theory/SKILL.md)，路线见 `learning-artifacts/matrix-theory/README.md`，独立进度为 `MATRIX-THEORY-LEARNING.md`。只配读通用课程不标记整课完成；完整通用课交给 `learn` 并保留原断点。
 - FPCV 路由：开始或继续 FPCV、相机标定、极几何、三角化、双目立体或 SfM 补充学习时，使用 `learn-fpcv` 和已有补充路线。一般视觉深度学习问题仍按原课程目录路由；单纯整理文献使用 `zotero-cli`。
 - 上游教学步骤中直接讲解、助手运行代码、逐题课后测验等通用指示，不取消下文的完整中文译文前置交付、学习者手动运行 WSL、整组课后测验、课末集中保存和网页笔记归档约定。
 - `lesson-screen` 的默认根目录及整体忽略建议不适用于本项目，使用下文的分课程归档规则；论文和 FPCV 同样适用。外部 PDF 用实际附件与页码作来源，不伪造 `docs/en.md`、`quiz.json` 或本地课程网页地址，也不对外部 PDF 调用只适用于仓库课程的 `practice`。

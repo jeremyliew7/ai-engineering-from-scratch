@@ -1,0 +1,558 @@
+{
+  "verified_date": "2026-12-01",
+  "library": "My Library",
+  "collection": {
+    "key": "BIKM9ENN",
+    "name": "工程矩阵论"
+  },
+  "source_directory": "C:\\Users\\JeremyLiew\\Downloads\\工程矩阵论-Zotero\\资料",
+  "counts": {
+    "top_level_items": 7,
+    "file_attachments": 25,
+    "native_notes": 5
+  },
+  "items": [
+    {
+      "key": "6RA9KYJF",
+      "itemType": "journalArticle",
+      "title": "Singular value decomposition and least squares solutions",
+      "creators": [
+        {
+          "firstName": "G. H.",
+          "lastName": "Golub",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "C.",
+          "lastName": "Reinsch",
+          "creatorType": "author"
+        }
+      ],
+      "date": "1970-04",
+      "DOI": "10.1007/BF02163027",
+      "url": "http://link.springer.com/10.1007/BF02163027",
+      "collections": [
+        "BIKM9ENN"
+      ],
+      "publicationTitle": "Numerische Mathematik",
+      "volume": "14",
+      "issue": "5",
+      "pages": "403-420",
+      "ISSN": "0029-599X, 0945-3245",
+      "ISBN": "",
+      "publisher": "Springer Science and Business Media LLC",
+      "edition": "",
+      "language": "en",
+      "attachments": [
+        {
+          "key": "GBEDGWMC",
+          "title": "全文（期刊版）",
+          "stored_filename": "Golub-Reinsch-1970-SVD-Least-Squares.pdf",
+          "sha256": "14b11572a9dc44b2673eb1bd5f27eb0a623f4e02aa38c4379b2d6bf7947b3ac4",
+          "bytes": 852009,
+          "content_type": "application/pdf",
+          "source_url": "https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf",
+          "pages": 18,
+          "pages_with_text": 18
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "5GU9YFQ6",
+      "itemType": "journalArticle",
+      "title": "The Approximation of One Matrix by Another of Lower Rank",
+      "creators": [
+        {
+          "firstName": "Carl",
+          "lastName": "Eckart",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Gale",
+          "lastName": "Young",
+          "creatorType": "author"
+        }
+      ],
+      "date": "1936-09",
+      "DOI": "10.1007/BF02288367",
+      "url": "https://www.cambridge.org/core/product/identifier/S0033312300051085/type/journal_article",
+      "collections": [
+        "BIKM9ENN"
+      ],
+      "publicationTitle": "Psychometrika",
+      "volume": "1",
+      "issue": "3",
+      "pages": "211-218",
+      "ISSN": "0033-3123, 1860-0980",
+      "ISBN": "",
+      "publisher": "Cambridge University Press (CUP)",
+      "edition": "",
+      "language": "en",
+      "attachments": [
+        {
+          "key": "DSLW8L7N",
+          "title": "全文（期刊版）",
+          "stored_filename": "Eckart-Young-1936-Lower-Rank-Approximation.pdf",
+          "sha256": "1db3812c26a0f13aa2e38a3b76cd4a8a41cd16c543ff93da4a65ed82045fdc52",
+          "bytes": 351355,
+          "content_type": "application/pdf",
+          "source_url": "https://ccrma.stanford.edu/~dattorro/eckart%26young.1936.pdf",
+          "pages": 8,
+          "pages_with_text": 8
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "7Y4E3QRU",
+      "itemType": "journalArticle",
+      "title": "Nineteen Dubious Ways to Compute the Exponential of a Matrix, Twenty-Five Years Later",
+      "creators": [
+        {
+          "firstName": "Cleve",
+          "lastName": "Moler",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Charles",
+          "lastName": "Van Loan",
+          "creatorType": "author"
+        }
+      ],
+      "date": "2003-01",
+      "DOI": "10.1137/S00361445024180",
+      "url": "https://epubs.siam.org/doi/10.1137/S00361445024180",
+      "collections": [
+        "BIKM9ENN"
+      ],
+      "publicationTitle": "SIAM Review",
+      "volume": "45",
+      "issue": "1",
+      "pages": "3-49",
+      "ISSN": "0036-1445, 1095-7200",
+      "ISBN": "",
+      "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+      "edition": "",
+      "language": "en",
+      "attachments": [
+        {
+          "key": "TIXV9KA9",
+          "title": "全文（期刊版）",
+          "stored_filename": "Moler-Van-Loan-2003-Matrix-Exponential.pdf",
+          "sha256": "6a91c0e5aa2a8f09ef5283fc0b34515712454890f699e20773d401614a79e063",
+          "bytes": 766077,
+          "content_type": "application/pdf",
+          "source_url": "https://cepac.cheme.cmu.edu/pasilectures/crisalle/%5BMoler_and_Van_Loan_2003%5D.pdf",
+          "pages": 47,
+          "pages_with_text": 47
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "FFSLHKXD",
+      "itemType": "journalArticle",
+      "title": "The ubiquitous Kronecker product",
+      "creators": [
+        {
+          "firstName": "Charles F.",
+          "lastName": "Van Loan",
+          "creatorType": "author"
+        }
+      ],
+      "date": "2000-11",
+      "DOI": "10.1016/S0377-0427(00)00393-9",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S0377042700003939",
+      "collections": [
+        "BIKM9ENN"
+      ],
+      "publicationTitle": "Journal of Computational and Applied Mathematics",
+      "volume": "123",
+      "issue": "1-2",
+      "pages": "85-100",
+      "ISSN": "0377-0427",
+      "ISBN": "",
+      "publisher": "Elsevier BV",
+      "edition": "",
+      "language": "en",
+      "attachments": [
+        {
+          "key": "62KQBE4D",
+          "title": "全文（期刊版）",
+          "stored_filename": "Van-Loan-2000-Ubiquitous-Kronecker-Product.pdf",
+          "sha256": "253561f2b40a3ef1cde4a4093b51b4d36d1dca2e3a3a249f2fede2f128861725",
+          "bytes": 133452,
+          "content_type": "application/pdf",
+          "source_url": "https://vigo.ime.unicamp.br/mt404/82128039.pdf",
+          "pages": 16,
+          "pages_with_text": 16
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "9ZKEHHHD",
+      "itemType": "journalArticle",
+      "title": "A generalized inverse for matrices",
+      "creators": [
+        {
+          "firstName": "R.",
+          "lastName": "Penrose",
+          "creatorType": "author"
+        }
+      ],
+      "date": "1955-07",
+      "DOI": "10.1017/S0305004100030401",
+      "url": "https://www.cambridge.org/core/product/identifier/S0305004100030401/type/journal_article",
+      "collections": [
+        "BIKM9ENN"
+      ],
+      "publicationTitle": "Mathematical Proceedings of the Cambridge Philosophical Society",
+      "volume": "51",
+      "issue": "3",
+      "pages": "406-413",
+      "ISSN": "0305-0041, 1469-8064",
+      "ISBN": "",
+      "publisher": "Cambridge University Press (CUP)",
+      "edition": "",
+      "language": "en",
+      "attachments": [
+        {
+          "key": "VQL23JIV",
+          "title": "全文（期刊版）",
+          "stored_filename": "Penrose-1955-Generalized-Inverse.pdf",
+          "sha256": "02a6d62705451d44bd3f99ffd6ff9e8429023e834c493cce43e0963c70edd5ae",
+          "bytes": 404432,
+          "content_type": "application/pdf",
+          "source_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5F4516D6B9989BB6563A4B267CC7D615/S0305004100030401a.pdf/div-class-title-a-generalized-inverse-for-matrices-div.pdf",
+          "pages": 8,
+          "pages_with_text": 8
+        }
+      ],
+      "notes": []
+    },
+    {
+      "key": "NJCCZFP9",
+      "itemType": "book",
+      "title": "矩阵分析",
+      "creators": [
+        {
+          "name": "史荣昌",
+          "creatorType": "author"
+        },
+        {
+          "name": "魏丰",
+          "creatorType": "author"
+        }
+      ],
+      "date": "2010-06",
+      "DOI": "",
+      "url": "",
+      "collections": [
+        "BIKM9ENN"
+      ],
+      "publicationTitle": "",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "ISSN": "",
+      "ISBN": "978-7-5640-3189-3",
+      "publisher": "北京理工大学出版社",
+      "edition": "3",
+      "language": "zh-CN",
+      "attachments": [
+        {
+          "key": "SRFBXXTH",
+          "title": "MIT 18.065 — 第07讲 — 最优低秩近似（文字稿）",
+          "stored_filename": "MIT_18.065_第7讲_低秩近似_文字稿.pdf",
+          "sha256": "45cb1866b3e292334d04b536334a55d065a23b042b91104271137ceebfd27dc3",
+          "bytes": 52381,
+          "content_type": "application/pdf",
+          "source_file": "参考资料/公开课文字稿/MIT_18.065_第7讲_低秩近似_文字稿.pdf",
+          "pages": 12,
+          "pages_with_text": 12
+        },
+        {
+          "key": "6U34SLTJ",
+          "title": "Stanford EE263 — 第11讲 — 矩阵指数（文字稿）",
+          "stored_filename": "Boyd_Stanford EE263 — Introduction to Linear Dynamical Systems.pdf",
+          "sha256": "db53841b2b908ed3b15b8843c333eefdad5358c53c6cc20f27be9fff62de3d16",
+          "bytes": 70397,
+          "content_type": "application/pdf",
+          "source_file": "参考资料/公开课文字稿/Stanford_EE263_第11讲_矩阵指数_文字稿.pdf",
+          "pages": 23,
+          "pages_with_text": 23
+        },
+        {
+          "key": "2852N6KB",
+          "title": "Stanford EE263 — 第17讲 — SVD 与伪逆（文字稿）",
+          "stored_filename": "Stanford_EE263_第17讲_SVD与伪逆_文字稿.pdf",
+          "sha256": "dc438234d8dd58e72169746bc356280ed83d74a7027d5e1ad368a49466f8be55",
+          "bytes": 66708,
+          "content_type": "application/pdf",
+          "source_file": "参考资料/公开课文字稿/Stanford_EE263_第17讲_SVD与伪逆_文字稿.pdf",
+          "pages": 18,
+          "pages_with_text": 18
+        },
+        {
+          "key": "79TMA7UF",
+          "title": "MIT 18.06 — 第33讲 — 左逆、右逆与伪逆（文字稿）",
+          "stored_filename": "MIT_18.06_第33讲_伪逆_文字稿.pdf",
+          "sha256": "e2b0b4798f45298753540c8cbadcc0de3bebe4dc226817d6424f56bb2fffdd4b",
+          "bytes": 81610,
+          "content_type": "application/pdf",
+          "source_file": "参考资料/公开课文字稿/MIT_18.06_第33讲_伪逆_文字稿.pdf",
+          "pages": 10,
+          "pages_with_text": 10
+        },
+        {
+          "key": "JPVLTASF",
+          "title": "MIT 18.06SC — 第28讲 — 相似矩阵与 Jordan 标准形（文字稿）",
+          "stored_filename": "2011_Strang_MIT 18.06SC — Linear Algebra (Fall 2011).pdf",
+          "sha256": "0ce7866f61e245904e41650d937745bf68ba3577c664b8265110963995f0f043",
+          "bytes": 57926,
+          "content_type": "application/pdf",
+          "source_file": "参考资料/公开课文字稿/MIT_18.06SC_第28讲_Jordan_文字稿.pdf",
+          "pages": 21,
+          "pages_with_text": 21
+        },
+        {
+          "key": "WB32GEG6",
+          "title": "MIT 18.06SC — 第29讲 — SVD（文字稿）",
+          "stored_filename": "MIT_18.06SC_第29讲_SVD_文字稿.pdf",
+          "sha256": "83c762bd6fbdfa0413469bbbca7b1dc157cb35d7d3be343c088a9ef6e9e27253",
+          "bytes": 51702,
+          "content_type": "application/pdf",
+          "source_file": "参考资料/公开课文字稿/MIT_18.06SC_第29讲_SVD_文字稿.pdf",
+          "pages": 18,
+          "pages_with_text": 18
+        },
+        {
+          "key": "PPSAC5AR",
+          "title": "MIT 18.06SC — 第29讲 — SVD（习题）",
+          "stored_filename": "MIT_18.06SC_第29讲_SVD_习题.pdf",
+          "sha256": "72de9a6d7bd810dc12669c20e8d028a58ee9bc43a68134031fd76d92628ec85b",
+          "bytes": 93837,
+          "content_type": "application/pdf",
+          "source_file": "参考资料/补充习题/MIT_18.06SC_第29讲_SVD_习题.pdf",
+          "pages": 2,
+          "pages_with_text": 2
+        },
+        {
+          "key": "HZT75PH8",
+          "title": "MIT 18.06SC — 第29讲 — SVD（答案）",
+          "stored_filename": "MIT_18.06SC_第29讲_SVD_答案.pdf",
+          "sha256": "e3344a245724e864d3ceab109372ebb6cad0250970b525342c896bf43cc7a36a",
+          "bytes": 117914,
+          "content_type": "application/pdf",
+          "source_file": "参考资料/补充习题/MIT_18.06SC_第29讲_SVD_答案.pdf",
+          "pages": 3,
+          "pages_with_text": 3
+        },
+        {
+          "key": "S4DAKM3V",
+          "title": "第01章 — 线性空间和线性映射",
+          "stored_filename": "工程矩阵论：课程课件（第1–9章）.pdf",
+          "sha256": "ae6dec1f8403027bc6229cd4203225e6fc728b5db8f58c94513b6148398ba37f",
+          "bytes": 1751253,
+          "content_type": "application/pdf",
+          "source_file": "课件/课件_第1章_线性空间和线性映射.pdf",
+          "pages": 66,
+          "pages_with_text": 66
+        },
+        {
+          "key": "2B5I7CH6",
+          "title": "第02章 — 内积空间、正规矩阵与 Hermite 阵",
+          "stored_filename": "课件_第2章_内积空间、正规矩阵、Hermite阵.pdf",
+          "sha256": "5801c416575c732cbd0b6c3ec0c70994e14b9d03e70872e2089f14943366f272",
+          "bytes": 1592875,
+          "content_type": "application/pdf",
+          "source_file": "课件/课件_第2章_内积空间、正规矩阵、Hermite阵.pdf",
+          "pages": 45,
+          "pages_with_text": 45
+        },
+        {
+          "key": "IC6VGD65",
+          "title": "第03章 — λ-矩阵与 Jordan 标准形",
+          "stored_filename": "课件_第3章_λ-矩阵与矩阵的Jordan标准形.pdf",
+          "sha256": "fd0bf2640ab03833bacc168a20aa26fa062f665d63eb50fc012273aa22a89b09",
+          "bytes": 1526395,
+          "content_type": "application/pdf",
+          "source_file": "课件/课件_第3章_λ-矩阵与矩阵的Jordan标准形.pdf",
+          "pages": 52,
+          "pages_with_text": 52
+        },
+        {
+          "key": "LKBDPHA6",
+          "title": "第04章 — 矩阵分解",
+          "stored_filename": "课件_第4章_矩阵分解.pdf",
+          "sha256": "1db7b84ca57acb765f575670eb6c31c200025f58ce37d0368e91b7c17e6ec4d3",
+          "bytes": 908960,
+          "content_type": "application/pdf",
+          "source_file": "课件/课件_第4章_矩阵分解.pdf",
+          "pages": 31,
+          "pages_with_text": 31
+        },
+        {
+          "key": "VFKJMGD9",
+          "title": "第05章 — 特征值的估计",
+          "stored_filename": "课件_第5章_特征值的估计.pdf",
+          "sha256": "da9a427f02204d72183b5ce2f62db9aea00d9eee3ef04e58b957362faa609d6c",
+          "bytes": 908274,
+          "content_type": "application/pdf",
+          "source_file": "课件/课件_第5章_特征值的估计.pdf",
+          "pages": 24,
+          "pages_with_text": 24
+        },
+        {
+          "key": "YIZIIP2N",
+          "title": "第06章 — 矩阵范数及矩阵级数",
+          "stored_filename": "课件_第6章_矩阵范数及矩阵级数.pdf",
+          "sha256": "68b96a2a14179542bcd3fcbde21cc47500eab4be3a41977a4e196973da82bb57",
+          "bytes": 326587,
+          "content_type": "application/pdf",
+          "source_file": "课件/课件_第6章_矩阵范数及矩阵级数.pdf",
+          "pages": 36,
+          "pages_with_text": 36
+        },
+        {
+          "key": "K28R4ERN",
+          "title": "第07章 — 矩阵函数及函数矩阵",
+          "stored_filename": "课件_第7章_矩阵函数及函数矩阵.pdf",
+          "sha256": "1d32d7731fa220bd68e0b16455918cc15a1055061386d6ed934d50ecc88a9234",
+          "bytes": 327450,
+          "content_type": "application/pdf",
+          "source_file": "课件/课件_第7章_矩阵函数及函数矩阵.pdf",
+          "pages": 39,
+          "pages_with_text": 39
+        },
+        {
+          "key": "YUYD4HD2",
+          "title": "第08章 — 矩阵的广义逆",
+          "stored_filename": "课件_第8章_矩阵的广义逆.pdf",
+          "sha256": "2b1d30b61d2e01cc21beba6ef0130029493a7194d34486a279deced6f90d5e97",
+          "bytes": 878863,
+          "content_type": "application/pdf",
+          "source_file": "课件/课件_第8章_矩阵的广义逆.pdf",
+          "pages": 36,
+          "pages_with_text": 36
+        },
+        {
+          "key": "VJAKVVKU",
+          "title": "第09章 — 矩阵的 Kronecker 积",
+          "stored_filename": "课件_第9章_矩阵的Kronecker积.pdf",
+          "sha256": "bf2cff7b98b7748901124ac1334a71dfb463e534937483f143c63bc7c5b39cb6",
+          "bytes": 898166,
+          "content_type": "application/pdf",
+          "source_file": "课件/课件_第9章_矩阵的Kronecker积.pdf",
+          "pages": 25,
+          "pages_with_text": 25
+        },
+        {
+          "key": "CMDMAH6D",
+          "title": "矩阵分析（第3版）— 教材全文",
+          "stored_filename": "书籍_矩阵分析_第3版_史荣昌.pdf",
+          "sha256": "00792821f477aff95de8360122c67e2a4cafaefeb009266857162c0d6f25ef49",
+          "bytes": 6907064,
+          "content_type": "application/pdf",
+          "source_file": "教材/书籍_矩阵分析_第3版_史荣昌.pdf",
+          "pages": 285,
+          "pages_with_text": 0
+        }
+      ],
+      "notes": [
+        {
+          "key": "VEUAM7KU",
+          "title": "公开课来源与附件导航",
+          "format": "Zotero HTML",
+          "sha256": "04c9de98fef0b94ca0bec9bb756d461df214b756d54d23b16c2f89105f2c5e34"
+        },
+        {
+          "key": "M9LY8RMD",
+          "title": "工程矩阵论：课件目录",
+          "format": "Zotero HTML",
+          "sha256": "fec7a7e489d830bfffb249d91f28799b790f4eff293e851e8997a0bc1c98f672"
+        },
+        {
+          "key": "4SWLP2DF",
+          "title": "矩阵分析（第3版）：教材目录与页码",
+          "format": "Zotero HTML",
+          "sha256": "3d0ded4632926db4ef1031e691a19bfffb364da6296d95692b12d01185bf2cc3"
+        }
+      ]
+    },
+    {
+      "key": "MA4AKEEQ",
+      "itemType": "document",
+      "title": "工程矩阵论：学习地图与资料指南",
+      "creators": [],
+      "date": "",
+      "DOI": "",
+      "url": "",
+      "collections": [
+        "BIKM9ENN"
+      ],
+      "publicationTitle": "",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "ISSN": "",
+      "ISBN": "",
+      "publisher": "",
+      "edition": "",
+      "language": "zh-CN",
+      "attachments": [
+        {
+          "key": "WN6BR448",
+          "title": "学习图 — 同一个变换的两端",
+          "stored_filename": "矩阵分析-同一个变换的两端.png",
+          "sha256": "5a08c2cc5ecbaf78a3f42b0c26c58d3732aefdd1df95073a2322c9b60f944f87",
+          "bytes": 62528,
+          "content_type": "image/png",
+          "source_file": "矩阵分析-同一个变换的两端.png"
+        },
+        {
+          "key": "QWMXCCDD",
+          "title": "学习图 — 五个思维框架",
+          "stored_filename": "矩阵分析-五个思维框架.png",
+          "sha256": "c5adb2dd3572c0c2a3e5c4641dd38e76d57a9566baf490fa28ced6a51740cca8",
+          "bytes": 229074,
+          "content_type": "image/png",
+          "source_file": "矩阵分析-五个思维框架.png"
+        }
+      ],
+      "notes": [
+        {
+          "key": "Q2TB27BJ",
+          "title": "工程矩阵论：公开课阅读入口",
+          "format": "Zotero HTML",
+          "sha256": "d1bbdf63f2e002edadd496d0e5d9c55cbefee4889b2dea0f21e7fe63e965240c"
+        },
+        {
+          "key": "MUHESIMH",
+          "title": "工程矩阵论：学习地图与资料索引",
+          "format": "Zotero HTML",
+          "sha256": "56f57016ccf7fc63cdd16e4a0bbe05cb6005a0f1c31eda0aa34634d665be3bbe"
+        }
+      ]
+    }
+  ],
+  "converted_sources": [
+    {
+      "file": "工程矩阵论-学习地图与资料索引.md",
+      "sha256": "e17a44b075665a560160bc941b3e2cad6fc0379026d0a3812eb03d20f0ddd104",
+      "note_key": "MUHESIMH"
+    },
+    {
+      "file": "参考资料/00_阅读入口.md",
+      "sha256": "af780e51f12b522e5f97d5366a6b3d61025c25cfc7b2c4112a84905e6e37fca3",
+      "note_key": "Q2TB27BJ"
+    },
+    {
+      "file": "教材/书籍索引_矩阵分析_第3版.txt",
+      "sha256": "d6082393aec97df0b80b9ab4e6bba36a0058a8cdb0e022cabbce7aa90229f0d2",
+      "note_key": "4SWLP2DF"
+    }
+  ]
+}
