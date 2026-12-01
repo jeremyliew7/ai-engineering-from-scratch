@@ -7,7 +7,7 @@
   },
   "source_directory": "C:\\Users\\JeremyLiew\\Downloads\\工程矩阵论-Zotero\\资料",
   "counts": {
-    "top_level_items": 7,
+    "top_level_items": 6,
     "file_attachments": 25,
     "native_notes": 5
   },
@@ -263,6 +263,24 @@
       "language": "zh-CN",
       "attachments": [
         {
+          "key": "WN6BR448",
+          "title": "学习图 — 同一个变换的两端",
+          "stored_filename": "矩阵分析-同一个变换的两端.png",
+          "sha256": "5a08c2cc5ecbaf78a3f42b0c26c58d3732aefdd1df95073a2322c9b60f944f87",
+          "bytes": 62528,
+          "content_type": "image/png",
+          "source_file": "矩阵分析-同一个变换的两端.png"
+        },
+        {
+          "key": "QWMXCCDD",
+          "title": "学习图 — 五个思维框架",
+          "stored_filename": "矩阵分析-五个思维框架.png",
+          "sha256": "c5adb2dd3572c0c2a3e5c4641dd38e76d57a9566baf490fa28ced6a51740cca8",
+          "bytes": 229074,
+          "content_type": "image/png",
+          "source_file": "矩阵分析-五个思维框架.png"
+        },
+        {
           "key": "SRFBXXTH",
           "title": "MIT 18.065 — 第07讲 — 最优低秩近似（文字稿）",
           "stored_filename": "MIT_18.065_第7讲_低秩近似_文字稿.pdf",
@@ -463,6 +481,18 @@
       ],
       "notes": [
         {
+          "key": "Q2TB27BJ",
+          "title": "工程矩阵论：公开课阅读入口",
+          "format": "Zotero HTML",
+          "sha256": "90c4cdd6bd5c1328f3c9ab44bc87f1bdbd94c8d0dde6d71b2bd47de91feedf50"
+        },
+        {
+          "key": "MUHESIMH",
+          "title": "工程矩阵论：学习地图与资料索引",
+          "format": "Zotero HTML",
+          "sha256": "56f57016ccf7fc63cdd16e4a0bbe05cb6005a0f1c31eda0aa34634d665be3bbe"
+        },
+        {
           "key": "VEUAM7KU",
           "title": "公开课来源与附件导航",
           "format": "Zotero HTML",
@@ -479,61 +509,6 @@
           "title": "矩阵分析（第3版）：教材目录与页码",
           "format": "Zotero HTML",
           "sha256": "3d0ded4632926db4ef1031e691a19bfffb364da6296d95692b12d01185bf2cc3"
-        }
-      ]
-    },
-    {
-      "key": "MA4AKEEQ",
-      "itemType": "document",
-      "title": "工程矩阵论：学习地图与资料指南",
-      "creators": [],
-      "date": "",
-      "DOI": "",
-      "url": "",
-      "collections": [
-        "BIKM9ENN"
-      ],
-      "publicationTitle": "",
-      "volume": "",
-      "issue": "",
-      "pages": "",
-      "ISSN": "",
-      "ISBN": "",
-      "publisher": "",
-      "edition": "",
-      "language": "zh-CN",
-      "attachments": [
-        {
-          "key": "WN6BR448",
-          "title": "学习图 — 同一个变换的两端",
-          "stored_filename": "矩阵分析-同一个变换的两端.png",
-          "sha256": "5a08c2cc5ecbaf78a3f42b0c26c58d3732aefdd1df95073a2322c9b60f944f87",
-          "bytes": 62528,
-          "content_type": "image/png",
-          "source_file": "矩阵分析-同一个变换的两端.png"
-        },
-        {
-          "key": "QWMXCCDD",
-          "title": "学习图 — 五个思维框架",
-          "stored_filename": "矩阵分析-五个思维框架.png",
-          "sha256": "c5adb2dd3572c0c2a3e5c4641dd38e76d57a9566baf490fa28ced6a51740cca8",
-          "bytes": 229074,
-          "content_type": "image/png",
-          "source_file": "矩阵分析-五个思维框架.png"
-        }
-      ],
-      "notes": [
-        {
-          "key": "Q2TB27BJ",
-          "title": "工程矩阵论：公开课阅读入口",
-          "format": "Zotero HTML",
-          "sha256": "d1bbdf63f2e002edadd496d0e5d9c55cbefee4889b2dea0f21e7fe63e965240c"
-        },
-        {
-          "key": "MUHESIMH",
-          "title": "工程矩阵论：学习地图与资料索引",
-          "format": "Zotero HTML",
-          "sha256": "56f57016ccf7fc63cdd16e4a0bbe05cb6005a0f1c31eda0aa34634d665be3bbe"
         }
       ]
     }
