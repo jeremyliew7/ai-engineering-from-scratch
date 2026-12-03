@@ -1,0 +1,3 @@
+# Rebuilt from book.tex and build.py; keep the local preview only.
+generated/
+__pycache__/

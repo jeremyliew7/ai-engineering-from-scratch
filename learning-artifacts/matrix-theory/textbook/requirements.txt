@@ -1,0 +1,4 @@
+typst==0.15.2
+pypandoc_binary==1.17
+matplotlib==3.10.6
+numpy==2.3.5

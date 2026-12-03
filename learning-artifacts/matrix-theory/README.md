@@ -4,6 +4,11 @@
 
 入口：[learn-matrix-theory](../../skills/learn-matrix-theory/SKILL.md)；独立进度：[MATRIX-THEORY-LEARNING.md](../../MATRIX-THEORY-LEARNING.md)。
 
+## 已编写教材
+
+- [学习教材 PDF](textbook/矩阵论-从具体例子到结构与应用.pdf)：52 页，思源字体与宽松间距版。
+- [源稿与构建说明](textbook/README.md)：正文、10 幅矢量图、字体及生成脚本，供后续修改。
+
 ## 材料
 
 本机 Zotero：My Library → 工程矩阵论（BIKM9ENN）。[资料清单](materials.json)记录实际父条目、附件键、文件哈希与 PDF 页数。

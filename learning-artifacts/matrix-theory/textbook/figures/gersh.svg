@@ -1,0 +1,831 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="441.575625pt" height="112.316667pt" viewBox="0 0 441.575625 112.316667" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T19:40:50.633278</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 112.316667
+L 441.575625 112.316667
+L 441.575625 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 53.815625 69.516667
+L 427.715625 69.516667
+L 427.715625 7.2
+L 53.815625 7.2
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 95.360069 48.744444
+C 97.563613 48.744444 99.677201 47.868967 101.235341 46.310827
+C 102.793481 44.752687 103.668958 42.639099 103.668958 40.435556
+C 103.668958 38.232012 102.793481 36.118424 101.235341 34.560284
+C 99.677201 33.002144 97.563613 32.126667 95.360069 32.126667
+C 93.156526 32.126667 91.042938 33.002144 89.484798 34.560284
+C 87.926658 36.118424 87.051181 38.232012 87.051181 40.435556
+C 87.051181 42.639099 87.926658 44.752687 89.484798 46.310827
+C 91.042938 47.868967 93.156526 48.744444 95.360069 48.744444
+z
+" clip-path="url(#pbcf45958eb)" style="fill: #e6ebff; stroke: #3553ff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 219.993403 48.744444
+C 222.196946 48.744444 224.310534 47.868967 225.868674 46.310827
+C 227.426815 44.752687 228.302292 42.639099 228.302292 40.435556
+C 228.302292 38.232012 227.426815 36.118424 225.868674 34.560284
+C 224.310534 33.002144 222.196946 32.126667 219.993403 32.126667
+C 217.78986 32.126667 215.676271 33.002144 214.118131 34.560284
+C 212.559991 36.118424 211.684514 38.232012 211.684514 40.435556
+C 211.684514 42.639099 212.559991 44.752687 214.118131 46.310827
+C 215.676271 47.868967 217.78986 48.744444 219.993403 48.744444
+z
+" clip-path="url(#pbcf45958eb)" style="fill: #e6ebff; stroke: #3553ff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 386.171181 48.744444
+C 388.374724 48.744444 390.488312 47.868967 392.046452 46.310827
+C 393.604592 44.752687 394.480069 42.639099 394.480069 40.435556
+C 394.480069 38.232012 393.604592 36.118424 392.046452 34.560284
+C 390.488312 33.002144 388.374724 32.126667 386.171181 32.126667
+C 383.967637 32.126667 381.854049 33.002144 380.295909 34.560284
+C 378.737769 36.118424 377.862292 38.232012 377.862292 40.435556
+C 377.862292 42.639099 378.737769 44.752687 380.295909 46.310827
+C 381.854049 47.868967 383.967637 48.744444 386.171181 48.744444
+z
+" clip-path="url(#pbcf45958eb)" style="fill: #e6ebff; stroke: #3553ff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mfa94b475ab" d="M 0 0
+L 0 3.5
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mfa94b475ab" x="53.815625" y="69.516667" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <!-- 1 -->
+      <g transform="translate(50.485625 86.067917) scale(0.12 -0.12)">
+       <defs>
+        <path id="SourceHanSansSC-Regular-31" d="M 563 0
+L 3136 0
+L 3136 486
+L 2195 486
+L 2195 4691
+L 1747 4691
+C 1491 4544 1190 4435 774 4358
+L 774 3987
+L 1613 3987
+L 1613 486
+L 563 486
+L 563 0
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#SourceHanSansSC-Regular-31"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mfa94b475ab" x="95.360069" y="69.516667" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <!-- 2 -->
+      <g transform="translate(92.030069 86.067917) scale(0.12 -0.12)">
+       <defs>
+        <path id="SourceHanSansSC-Regular-32" d="M 282 0
+L 3232 0
+L 3232 506
+L 1894 506
+C 1658 506 1376 480 1126 461
+C 2240 1504 3008 2445 3008 3398
+C 3008 4230 2477 4774 1638 4774
+C 1050 4774 646 4493 269 4077
+L 595 3757
+C 858 4070 1184 4301 1568 4301
+C 2150 4301 2432 3910 2432 3373
+C 2432 2573 1773 1632 282 371
+L 282 0
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#SourceHanSansSC-Regular-32"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mfa94b475ab" x="136.904514" y="69.516667" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <!-- 3 -->
+      <g transform="translate(133.574514 86.067917) scale(0.12 -0.12)">
+       <defs>
+        <path id="SourceHanSansSC-Regular-33" d="M 1683 -83
+C 2522 -83 3194 416 3194 1254
+C 3194 1901 2752 2310 2202 2445
+L 2202 2477
+C 2701 2650 3034 3034 3034 3603
+C 3034 4346 2458 4774 1664 4774
+C 1126 4774 710 4538 358 4218
+L 672 3846
+C 941 4115 1267 4301 1645 4301
+C 2138 4301 2438 4006 2438 3558
+C 2438 3053 2112 2662 1139 2662
+L 1139 2214
+C 2227 2214 2598 1843 2598 1274
+C 2598 736 2208 403 1645 403
+C 1114 403 762 659 486 941
+L 186 563
+C 493 224 954 -83 1683 -83
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#SourceHanSansSC-Regular-33"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mfa94b475ab" x="178.448958" y="69.516667" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <!-- 4 -->
+      <g transform="translate(175.118958 86.067917) scale(0.12 -0.12)">
+       <defs>
+        <path id="SourceHanSansSC-Regular-34" d="M 2176 0
+L 2726 0
+L 2726 1293
+L 3354 1293
+L 3354 1760
+L 2726 1760
+L 2726 4691
+L 2080 4691
+L 128 1677
+L 128 1293
+L 2176 1293
+L 2176 0
+z
+M 2176 1760
+L 736 1760
+L 1805 3360
+C 1939 3590 2067 3827 2182 4051
+L 2208 4051
+C 2195 3814 2176 3430 2176 3200
+L 2176 1760
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#SourceHanSansSC-Regular-34"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mfa94b475ab" x="219.993403" y="69.516667" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <!-- 5 -->
+      <g transform="translate(216.663403 86.067917) scale(0.12 -0.12)">
+       <defs>
+        <path id="SourceHanSansSC-Regular-35" d="M 1677 -83
+C 2464 -83 3213 499 3213 1523
+C 3213 2560 2573 3021 1798 3021
+C 1517 3021 1306 2950 1094 2835
+L 1216 4192
+L 2982 4192
+L 2982 4691
+L 704 4691
+L 550 2502
+L 864 2304
+C 1133 2483 1331 2579 1645 2579
+C 2234 2579 2618 2182 2618 1510
+C 2618 826 2176 403 1619 403
+C 1075 403 730 653 467 922
+L 173 538
+C 493 224 941 -83 1677 -83
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#SourceHanSansSC-Regular-35"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mfa94b475ab" x="261.537847" y="69.516667" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <!-- 6 -->
+      <g transform="translate(258.207847 86.067917) scale(0.12 -0.12)">
+       <defs>
+        <path id="SourceHanSansSC-Regular-36" d="M 1926 -83
+C 2656 -83 3277 531 3277 1440
+C 3277 2426 2765 2912 1971 2912
+C 1606 2912 1197 2701 909 2349
+C 934 3802 1466 4294 2118 4294
+C 2400 4294 2682 4154 2861 3936
+L 3194 4294
+C 2931 4576 2579 4774 2093 4774
+C 1184 4774 358 4077 358 2240
+C 358 691 1030 -83 1926 -83
+z
+M 922 1882
+C 1229 2317 1587 2477 1875 2477
+C 2445 2477 2720 2074 2720 1440
+C 2720 800 2374 378 1926 378
+C 1338 378 986 909 922 1882
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#SourceHanSansSC-Regular-36"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mfa94b475ab" x="303.082292" y="69.516667" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <!-- 7 -->
+      <g transform="translate(299.752292 86.067917) scale(0.12 -0.12)">
+       <defs>
+        <path id="SourceHanSansSC-Regular-37" d="M 1267 0
+L 1875 0
+C 1952 1837 2150 2931 3251 4339
+L 3251 4691
+L 314 4691
+L 314 4192
+L 2592 4192
+C 1670 2912 1350 1779 1267 0
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#SourceHanSansSC-Regular-37"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mfa94b475ab" x="344.626736" y="69.516667" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <!-- 8 -->
+      <g transform="translate(341.296736 86.067917) scale(0.12 -0.12)">
+       <defs>
+        <path id="SourceHanSansSC-Regular-38" d="M 1792 -83
+C 2669 -83 3258 448 3258 1126
+C 3258 1773 2880 2125 2470 2362
+L 2470 2394
+C 2746 2611 3091 3034 3091 3526
+C 3091 4250 2605 4762 1805 4762
+C 1075 4762 518 4282 518 3571
+C 518 3078 813 2726 1152 2490
+L 1152 2464
+C 723 2234 294 1792 294 1165
+C 294 442 922 -83 1792 -83
+z
+M 2112 2547
+C 1555 2765 1050 3014 1050 3571
+C 1050 4026 1363 4326 1798 4326
+C 2298 4326 2592 3962 2592 3494
+C 2592 3149 2426 2829 2112 2547
+z
+M 1798 352
+C 1235 352 813 717 813 1216
+C 813 1664 1082 2035 1459 2278
+C 2125 2010 2701 1779 2701 1146
+C 2701 678 2342 352 1798 352
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#SourceHanSansSC-Regular-38"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mfa94b475ab" x="386.171181" y="69.516667" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <!-- 9 -->
+      <g transform="translate(382.841181 86.067917) scale(0.12 -0.12)">
+       <defs>
+        <path id="SourceHanSansSC-Regular-39" d="M 1504 -83
+C 2381 -83 3206 646 3206 2547
+C 3206 4038 2528 4774 1626 4774
+C 896 4774 282 4166 282 3251
+C 282 2285 794 1779 1574 1779
+C 1965 1779 2368 2003 2656 2349
+C 2611 896 2086 403 1485 403
+C 1178 403 896 538 691 762
+L 371 397
+C 634 122 992 -83 1504 -83
+z
+M 2650 2842
+C 2336 2394 1984 2214 1670 2214
+C 1114 2214 832 2624 832 3251
+C 832 3898 1178 4320 1632 4320
+C 2227 4320 2586 3808 2650 2842
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#SourceHanSansSC-Regular-39"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mfa94b475ab" x="427.715625" y="69.516667" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <!-- 10 -->
+      <g transform="translate(421.055625 86.067917) scale(0.12 -0.12)">
+       <defs>
+        <path id="SourceHanSansSC-Regular-30" d="M 1779 -83
+C 2669 -83 3238 723 3238 2362
+C 3238 3987 2669 4774 1779 4774
+C 883 4774 320 3987 320 2362
+C 320 723 883 -83 1779 -83
+z
+M 1779 390
+C 1248 390 883 986 883 2362
+C 883 3731 1248 4314 1779 4314
+C 2310 4314 2675 3731 2675 2362
+C 2675 986 2310 390 1779 390
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#SourceHanSansSC-Regular-31"/>
+       <use xlink:href="#SourceHanSansSC-Regular-30" transform="translate(55.499985 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_11">
+     <!-- 实部 -->
+     <g style="fill: #20242b" transform="translate(228.765625 102.367917) scale(0.12 -0.12)">
+      <defs>
+       <path id="SourceHanSansSC-Regular-5b9e" d="M 3674 1037
+L 3443 685
+C 4294 365 5146 -83 5664 -474
+L 5958 -102
+C 5427 282 4531 723 3674 1037
+z
+M 1824 3872
+L 1536 3565
+C 1882 3360 2291 3040 2477 2816
+L 2784 3168
+C 2586 3392 2170 3686 1824 3872
+z
+M 1184 2886
+L 896 2566
+C 1261 2368 1690 2054 1894 1824
+L 2189 2182
+C 1978 2406 1542 2701 1184 2886
+z
+M 5837 4646
+L 3642 4646
+C 3552 4870 3373 5178 3219 5421
+L 2746 5274
+C 2861 5082 2982 4851 3072 4646
+L 576 4646
+L 576 3347
+L 1056 3347
+L 1056 4198
+L 5344 4198
+L 5344 3347
+L 5837 3347
+L 5837 4646
+z
+M 5984 1638
+L 3462 1638
+C 3648 2259 3693 3002 3718 3878
+L 3219 3878
+C 3194 2970 3155 2234 2950 1638
+L 454 1638
+L 454 1222
+L 2765 1222
+C 2406 602 1747 186 518 -70
+C 621 -179 742 -365 794 -493
+C 2234 -160 2950 403 3315 1222
+L 5984 1222
+L 5984 1638
+z
+" transform="scale(0.015625)"/>
+       <path id="SourceHanSansSC-Regular-90e8" d="M 1318 4128
+L 902 4019
+C 1075 3674 1242 3213 1299 2912
+L 1741 3040
+C 1677 3334 1510 3782 1318 4128
+z
+M 5664 5037
+L 4013 5037
+L 4013 -499
+L 4442 -499
+L 4442 4595
+L 5472 4595
+C 5299 4090 5050 3411 4806 2867
+C 5382 2291 5542 1818 5542 1421
+C 5549 1197 5504 992 5376 915
+C 5306 870 5210 851 5114 845
+C 4986 845 4806 845 4621 864
+C 4698 730 4742 531 4749 410
+C 4934 397 5139 397 5299 416
+C 5453 435 5594 474 5696 544
+C 5907 691 5990 998 5990 1376
+C 5990 1818 5850 2323 5274 2925
+C 5549 3520 5843 4250 6067 4845
+L 5741 5056
+L 5664 5037
+z
+M 2010 5402
+L 1581 5286
+C 1677 5082 1779 4832 1843 4621
+L 512 4621
+L 512 4186
+L 3539 4186
+L 3539 4621
+L 2342 4621
+C 2272 4838 2138 5158 2010 5402
+z
+M 3251 4038
+L 2771 4147
+C 2669 3782 2477 3251 2310 2893
+L 326 2893
+L 326 2451
+L 3674 2451
+L 3674 2893
+L 2771 2893
+C 2931 3226 3104 3661 3251 4038
+z
+M 1152 269
+L 1152 1427
+L 2906 1427
+L 2906 269
+L 1152 269
+z
+M 3386 1862
+L 698 1862
+L 698 -467
+L 1152 -467
+L 1152 -166
+L 2906 -166
+L 2906 -422
+L 3386 -422
+L 3386 1862
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#SourceHanSansSC-Regular-5b9e"/>
+      <use xlink:href="#SourceHanSansSC-Regular-90e8" transform="translate(99.999985 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11">
+      <defs>
+       <path id="m2ce11608db" d="M 0 0
+L -3.5 0
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2ce11608db" x="53.815625" y="61.207778" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <!-- −0.5 -->
+      <g transform="translate(23.5 65.983403) scale(0.12 -0.12)">
+       <defs>
+        <path id="SourceHanSansSC-Regular-2212" d="M 243 2144
+L 3315 2144
+L 3315 2579
+L 243 2579
+L 243 2144
+z
+" transform="scale(0.015625)"/>
+        <path id="SourceHanSansSC-Regular-2e" d="M 890 -83
+C 1120 -83 1312 96 1312 358
+C 1312 627 1120 806 890 806
+C 653 806 467 627 467 358
+C 467 96 653 -83 890 -83
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#SourceHanSansSC-Regular-2212"/>
+       <use xlink:href="#SourceHanSansSC-Regular-30" transform="translate(55.499985 0)"/>
+       <use xlink:href="#SourceHanSansSC-Regular-2e" transform="translate(110.999969 0)"/>
+       <use xlink:href="#SourceHanSansSC-Regular-35" transform="translate(138.799957 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m2ce11608db" x="53.815625" y="40.435556" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <!-- 0.0 -->
+      <g transform="translate(30.16 45.211181) scale(0.12 -0.12)">
+       <use xlink:href="#SourceHanSansSC-Regular-30"/>
+       <use xlink:href="#SourceHanSansSC-Regular-2e" transform="translate(55.499985 0)"/>
+       <use xlink:href="#SourceHanSansSC-Regular-30" transform="translate(83.299973 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m2ce11608db" x="53.815625" y="19.663333" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <!-- 0.5 -->
+      <g transform="translate(30.16 24.438958) scale(0.12 -0.12)">
+       <use xlink:href="#SourceHanSansSC-Regular-30"/>
+       <use xlink:href="#SourceHanSansSC-Regular-2e" transform="translate(55.499985 0)"/>
+       <use xlink:href="#SourceHanSansSC-Regular-35" transform="translate(83.299973 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_15">
+     <!-- 虚部 -->
+     <g style="fill: #20242b" transform="translate(16.75125 50.358333) rotate(-90) scale(0.12 -0.12)">
+      <defs>
+       <path id="SourceHanSansSC-Regular-865a" d="M 1907 1587
+L 1517 1453
+C 1728 1094 1939 608 2016 307
+L 2432 467
+C 2355 768 2125 1235 1907 1587
+z
+M 5581 1472
+L 5114 1632
+C 4966 1280 4685 768 4467 448
+L 4813 307
+C 5043 608 5338 1075 5581 1472
+z
+M 5555 4064
+L 3366 4064
+L 3366 4486
+L 5562 4486
+L 5562 4883
+L 3366 4883
+L 3366 5376
+L 2893 5376
+L 2893 4064
+L 826 4064
+L 826 2528
+C 826 1709 774 563 269 -256
+C 384 -301 589 -429 678 -506
+C 1210 352 1299 1638 1299 2528
+L 1299 3654
+L 2893 3654
+L 2893 3174
+L 1606 3059
+L 1645 2707
+L 2893 2822
+L 2893 2662
+C 2893 2202 3078 2093 3782 2093
+C 3936 2093 5094 2093 5261 2093
+C 5773 2093 5914 2227 5971 2752
+C 5850 2771 5670 2829 5568 2893
+C 5536 2522 5491 2464 5216 2464
+C 4966 2464 3987 2464 3802 2464
+C 3411 2464 3341 2496 3341 2662
+L 3341 2861
+L 4915 3008
+L 4883 3347
+L 3341 3213
+L 3341 3654
+L 5382 3654
+C 5325 3462 5261 3277 5203 3136
+L 5626 2995
+C 5754 3251 5888 3635 5997 3981
+L 5638 4083
+L 5555 4064
+z
+M 4288 1875
+L 3840 1875
+L 3840 32
+L 3110 32
+L 3110 1875
+L 2656 1875
+L 2656 32
+L 1171 32
+L 1171 -378
+L 5952 -378
+L 5952 32
+L 4288 32
+L 4288 1875
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#SourceHanSansSC-Regular-865a"/>
+      <use xlink:href="#SourceHanSansSC-Regular-90e8" transform="translate(99.999985 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_14">
+    <defs>
+     <path id="mc077eb3a65" d="M -3 0
+L 3 0
+M 0 3
+L 0 -3
+" style="stroke: #3553ff"/>
+    </defs>
+    <g clip-path="url(#pbcf45958eb)">
+     <use xlink:href="#mc077eb3a65" x="95.360069" y="40.435556" style="fill: #3553ff; stroke: #3553ff"/>
+    </g>
+   </g>
+   <g id="line2d_15">
+    <g clip-path="url(#pbcf45958eb)">
+     <use xlink:href="#mc077eb3a65" x="219.993403" y="40.435556" style="fill: #3553ff; stroke: #3553ff"/>
+    </g>
+   </g>
+   <g id="line2d_16">
+    <g clip-path="url(#pbcf45958eb)">
+     <use xlink:href="#mc077eb3a65" x="386.171181" y="40.435556" style="fill: #3553ff; stroke: #3553ff"/>
+    </g>
+   </g>
+   <g id="line2d_17">
+    <path d="M 53.815625 40.435556
+L 427.715625 40.435556
+" clip-path="url(#pbcf45958eb)" style="fill: none; stroke: #657080; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 53.815625 69.516667
+L 53.815625 7.2
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 53.815625 69.516667
+L 427.715625 69.516667
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <!-- 圆心 2 -->
+    <g style="fill: #20242b" transform="translate(78.685694 25.479556) scale(0.12 -0.12)">
+     <defs>
+      <path id="SourceHanSansSC-Regular-5706" d="M 2157 3552
+L 2157 4038
+L 4198 4038
+L 4198 3552
+L 2157 3552
+z
+M 4653 4378
+L 1734 4378
+L 1734 3213
+L 4653 3213
+L 4653 4378
+z
+M 3437 1869
+L 3437 2253
+L 3008 2253
+L 3008 1882
+C 3008 1510 2867 986 1165 659
+C 1261 563 1376 397 1427 294
+C 3219 710 3437 1357 3437 1869
+z
+M 3526 1344
+L 3334 1030
+C 3846 806 4525 474 4870 269
+L 5069 621
+C 4710 819 4032 1133 3526 1344
+z
+M 4806 2829
+L 1574 2829
+L 1574 1171
+L 2010 1171
+L 2010 2451
+L 4358 2451
+L 4358 1203
+L 4806 1203
+L 4806 2829
+z
+M 986 134
+L 986 4710
+L 5402 4710
+L 5402 134
+L 986 134
+z
+M 5882 5114
+L 518 5114
+L 518 -506
+L 986 -506
+L 986 -262
+L 5402 -262
+L 5402 -506
+L 5882 -506
+L 5882 5114
+z
+" transform="scale(0.015625)"/>
+      <path id="SourceHanSansSC-Regular-5fc3" d="M 2387 416
+L 2387 3590
+L 1888 3590
+L 1888 416
+C 1888 -218 2093 -397 2784 -397
+C 2931 -397 3917 -397 4077 -397
+C 4794 -397 4947 -38 5018 1178
+C 4883 1216 4678 1306 4557 1395
+C 4512 282 4454 58 4058 58
+C 3834 58 2995 58 2822 58
+C 2458 58 2387 115 2387 416
+z
+M 1325 3021
+L 864 3110
+C 768 2349 557 1350 282 691
+L 762 486
+C 1030 1178 1229 2259 1325 3021
+z
+M 5318 3277
+L 4870 3104
+C 5229 2349 5581 1331 5709 672
+L 6182 864
+C 6048 1523 5690 2509 5318 3277
+z
+M 2515 5152
+L 2189 4838
+C 2797 4410 3552 3776 3910 3373
+L 4256 3738
+C 3878 4141 3117 4742 2515 5152
+z
+" transform="scale(0.015625)"/>
+      <path id="SourceHanSansSC-Regular-20" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#SourceHanSansSC-Regular-5706"/>
+     <use xlink:href="#SourceHanSansSC-Regular-5fc3" transform="translate(99.999985 0)"/>
+     <use xlink:href="#SourceHanSansSC-Regular-20" transform="translate(199.999969 0)"/>
+     <use xlink:href="#SourceHanSansSC-Regular-32" transform="translate(222.399963 0)"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <!-- 圆心 5 -->
+    <g style="fill: #20242b" transform="translate(203.319028 25.479556) scale(0.12 -0.12)">
+     <use xlink:href="#SourceHanSansSC-Regular-5706"/>
+     <use xlink:href="#SourceHanSansSC-Regular-5fc3" transform="translate(99.999985 0)"/>
+     <use xlink:href="#SourceHanSansSC-Regular-20" transform="translate(199.999969 0)"/>
+     <use xlink:href="#SourceHanSansSC-Regular-35" transform="translate(222.399963 0)"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <!-- 圆心 9 -->
+    <g style="fill: #20242b" transform="translate(369.496806 25.479556) scale(0.12 -0.12)">
+     <use xlink:href="#SourceHanSansSC-Regular-5706"/>
+     <use xlink:href="#SourceHanSansSC-Regular-5fc3" transform="translate(99.999985 0)"/>
+     <use xlink:href="#SourceHanSansSC-Regular-20" transform="translate(199.999969 0)"/>
+     <use xlink:href="#SourceHanSansSC-Regular-39" transform="translate(222.399963 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pbcf45958eb">
+   <rect x="53.815625" y="7.2" width="373.9" height="62.316667"/>
+  </clipPath>
+ </defs>
+</svg>
