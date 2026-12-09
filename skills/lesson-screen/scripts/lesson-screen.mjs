@@ -101,7 +101,7 @@ function listScreens(dir) {
     } catch {}
     return { name, title: screenTitle(full, name), mtime };
   });
-  rows.sort((a, b) => a.mtime - b.mtime || a.name.localeCompare(b.name));
+  rows.sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
   return rows;
 }
 
@@ -691,7 +691,7 @@ export function createServer(opts = {}) {
           const st = fs.statSync(full);
           return { name, mtime: st.mtimeMs, size: st.size };
         })
-        .sort((a, b) => a.mtime - b.mtime || a.name.localeCompare(b.name));
+        .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
     } catch {
       rows = [];
     }
