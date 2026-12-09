@@ -121,6 +121,12 @@
 
 2026-11-24 将 ResHub 已安装版本的 `SKILL.md` 和 `reference.md` 完整安装到本项目，作为独立维护的技能源码。项目发现入口只指向本项目的 `skills/zotero-cli/`；此版本不会随 ResHub 技能修改而自动更新。运行时使用本机已有的 `zotero-cli`，已加载的 Zotero MCP 也可按需使用。
 
+2026-12-09 将本项目与 ResHub 的两份技能源码同步至官方 [Zotero MCP v0.17.5](https://github.com/54yyyu/zotero-mcp/tree/v0.17.5/src/zotero_mcp/skills/zotero-cli)，保留上游 `SKILL.md` 与 `reference.md` 原文。更新涵盖读取权限核验、PDF 页内定位与标注、笔记格式及本地 PDF 导入等操作说明。
+
+CLI 与 MCP 由同一个 `zotero-mcp-server[semantic,pdf]` 安装包提供，本机版本为 `0.17.5`。项目 `.codex/config.toml` 通过 `zotero-mcp` 命令复用该安装，不在课程虚拟环境另装一份。更新程序后，已启动的 MCP 连接需要重新加载；以新进程的握手和文献读取结果确认可用。
+
+本次验证通过：依赖一致性检查、CLI 文献检索与 PDF 单页读取，以及新 MCP 进程的 `0.17.5` 版本握手、38 个工具发现和真实文献检索。项目发现入口与两份官方技能文件的 SHA-256 一致。
+
 `learn-paper` 负责论文学习流程，按需调用 `zotero-cli` 读取文献来源，使用 `course-guide` 定位补课内容，再交给 `learn` 完成课程学习。确认阻塞性缺口时保存论文断点，补课完成并通过返回核验后继续。
 
 Zotero 管理文献、PDF 与原始批注；论文学习准备度、读码进度、补课交接与断点保存在 [PAPERS.md](../PAPERS.md)。会话按 `PaperNN-论文短标题` 命名，同篇沿用编号，新论文递增。具体学习约定见 [AGENTS.override.md](../AGENTS.override.md)。
